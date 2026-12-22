@@ -25,9 +25,9 @@ const PROJECTS = [
     contextPill: "Premiere · After Effects · InDesign",
     tools: ["Premiere Pro", "After Effects", "DaVinci Resolve", "Adobe InDesign", "Celtx"],
     title: "La última mudanza · Reportaje documental",
-    subtitle: "Dirección, cámara, postproducción y edición editorial en InDesign",
+    subtitle: "Dirección, cámara, posproducción y edición editorial en InDesign",
     description:
-      "Dirigí, rodé y postproduje este reportaje documental transmedia (pieza audiovisual y edición editorial interactiva) sobre la crisis habitacional en Madrid. Desarrollé el guion en Celtx, realicé la captación multicámara con Canon EOS R8, microfonía Røde e iluminación Manfrotto, ejecuté el montaje narrativo, <em>motion graphics</em>, mezcla sonora y etalonaje en Premiere Pro, After Effects y DaVinci Resolve, y maqueté la publicación digital complementaria en Adobe InDesign."
+      "Dirigí, rodé y posproduje este reportaje documental transmedia (pieza audiovisual y edición editorial interactiva) sobre la crisis habitacional en Madrid. Desarrollé el guion en Celtx, realicé la captación multicámara con Canon EOS R8, microfonía RØDE e iluminación Manfrotto, ejecuté el montaje narrativo, <em>motion graphics</em>, mezcla sonora y etalonaje en Premiere Pro, After Effects y DaVinci Resolve, y maqueté la publicación digital complementaria en Adobe InDesign."
   },
   {
     id: 2,
@@ -47,7 +47,7 @@ const PROJECTS = [
     youtubeId: "R4-8S6nYyEU",
     category: "edicion",
     contextPill: "Premiere · After Effects",
-    tools: ["Premiere Pro", "After Effects", "Photoshop"],
+    tools: ["Premiere Pro", "After Effects"],
     title: "El Intermedio · ¿Quién es Felipe González?",
     subtitle: "Montaje narrativo diario en <em>prime time</em> · Globomedia",
     description:
@@ -135,7 +135,7 @@ const PROJECTS = [
     title: "<em>ELEKAESE Talks 000</em> · Diseño de paquete gráfico",
     subtitle: "Grafista y <em>motion grapher</em> · Paquete gráfico completo y cámara",
     description:
-      "Participé como diseñador de grafismos, <em>motion grapher</em> y operador de cámara en la entrevista a San Tosielo para <em>ELEKAESE MAG</em>. El sistema visual incluye cortinilla animada, careta cinética, tercios inferiores legibles, etiquetas de redes y cierre musical."
+      "Participé como diseñador de grafismos, <em>motion grapher</em> y operador de cámara en la entrevista a San Tosielo para <em>ELEKAESE Magazine</em>. El sistema visual incluye cortinilla animada, careta cinética, tercios inferiores legibles, etiquetas de redes y cierre musical."
   },
   {
     id: 14,
@@ -191,11 +191,11 @@ const PROJECTS = [
     youtubeId: "J93fQAXQkd4",
     category: "edicion",
     contextPill: "Montaje rítmico · Etalonaje",
-    tools: ["Montaje narrativo", "Etalonaje", "Postproducción"],
-    title: "Audi R8 4.2 TSI 2020",
+    tools: ["Montaje narrativo", "Etalonaje", "Posproducción"],
+    title: "Audi R8 4.2 FSI",
     subtitle: "Montaje dinámico y etalonaje cinematográfico · Proyecto audiovisual",
     description:
-      "Pieza audiovisual centrada en el ritmo de montaje, la sincronización musical y el acabado de color. Dirección de montaje, tratamiento cromático y flujo completo de postproducción orientado a destacar el diseño y carácter del vehículo."
+      "Pieza audiovisual centrada en el ritmo de montaje, la sincronización musical y el acabado de color. Dirección de montaje, tratamiento cromático y flujo completo de posproducción orientado a destacar el diseño y carácter del vehículo."
   },
   {
     id: 101,
@@ -322,7 +322,7 @@ const PROJECTS = [
     "contextPill": "La hora inesperada",
     "formatLabel": "Artículo",
     "shortDate": "18 ago 2026",
-    "dateFull": "18.08.2026 · 08:00",
+    "dateFull": "18 ago 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260818/pastora-soler-confiesa-norma-salvo-carrera-anuncia-final-gira-madrid/17192914.shtml",
     "coverUrl": "https://img.rtve.es/n/17192914/?w=1200",
@@ -333,13 +333,13 @@ const PROJECTS = [
       "Entrevista"
     ],
     "title": "Pastora Soler confiesa la norma que salvó su carrera y anuncia el final de su gira en Madrid",
-    "subtitle": "Redacción digital · RNE Audio · La hora inesperada · 18.08.2026",
+    "subtitle": "Redacción digital · RNE Audio · La hora inesperada",
     "highlights": [
-      "La artista presenta su nuevo sencillo, \"Mi salvavidas\", y cuenta cómo su hija Estrella la sacó de la oscuridad tras su retirada en 2014.",
-      "La cantante culminará su espectáculo biográfico Rosas y espinas el próximo 10 de octubre en el Teatro Real de Madrid."
+      "La artista presenta su nuevo sencillo, «Mi salvavidas», y cuenta cómo su hija Estrella la sacó de la oscuridad tras su retirada en 2014.",
+      "La cantante culminará su espectáculo biográfico <em>Rosas y espinas</em> el próximo 10 de octubre en el Teatro Real de Madrid."
     ],
-    "excerpt": "Hay momentos en los que el éxito choca de frente con la salud mental. En 2014, tras su paso por Eurovisión con \"Quédate conmigo\", el miedo escénico obligó a Pastora Soler a parar tras Sevilla y Málaga. Tres años después logró reconstruir su confianza y volver al directo.",
-    "description": "Redacción, edición y publicación en el CMS de RTVE de este artículo para RNE Audio a partir de La hora inesperada (RNE). Aborda la gestión del miedo escénico, la regla de los tres conciertos, el homenaje familiar en \"Mi salvavidas\" y el cierre de la gira Rosas y espinas en el Teatro Real de Madrid."
+    "excerpt": "Hay momentos en los que el éxito choca de frente con la salud mental. En 2014, tras su paso por Eurovisión con «Quédate conmigo», el miedo escénico obligó a Pastora Soler a parar tras Sevilla y Málaga. Tres años después logró reconstruir su confianza y volver al directo.",
+    "description": "Redacción, edición y publicación en el CMS de RTVE de este artículo para RNE Audio a partir de <em>La hora inesperada</em> (RNE). Aborda la gestión del miedo escénico, la regla de los tres conciertos, el homenaje familiar en «Mi salvavidas» y el cierre de la gira <em>Rosas y espinas</em> en el Teatro Real de Madrid."
   },
   {
     "id": 202,
@@ -351,7 +351,7 @@ const PROJECTS = [
     "contextPill": "Imanes de nevera",
     "formatLabel": "Reportaje",
     "shortDate": "14 ago 2026",
-    "dateFull": "14.08.2026 · 13:22",
+    "dateFull": "14 ago 2026 · 13:22",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260814/hamburguesa-nueva-york-triunfa-madrid-secretos-gran-manzana/17190884.shtml",
     "coverUrl": "https://img.rtve.es/n/17190884/?w=1200",
@@ -362,13 +362,13 @@ const PROJECTS = [
       "Crónica"
     ],
     "title": "La hamburguesa de Nueva York que triunfa en Madrid y los secretos de la Gran Manzana",
-    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera · 14.08.2026",
+    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera",
     "highlights": [
       "Gabriel Peña revela la receta de su plato premiado y Jon Salvador cuenta la reacción de George Bush en directo durante el 11S.",
-      "Paloma Moro, guía turística, desvela la gran trampa del viajero y desmonta el falso mito sobre la serie Friends."
+      "Paloma Moro, guía turística, desvela la gran trampa del viajero y desmonta el falso mito sobre la serie <em>Friends</em>."
     ],
-    "excerpt": "Más allá de los taxis amarillos y los rascacielos, Imanes de nevera —dirigido por Imanol Durán— recorre la cara B de los cinco distritos neoyorquinos: de su comida callejera al análisis histórico de la mañana del 11S.",
-    "description": "Redacción digital y publicación en el CMS de RTVE de esta crónica cultural y gastronómica basada en Imanes de nevera (RNE), dirigido por Imanol Durán. Recoge las intervenciones de Gabriel Peña, Jon Salvador (El Orden Mundial) y la guía turística Paloma Moro."
+    "excerpt": "Más allá de los taxis amarillos y los rascacielos, <em>Imanes de nevera</em> —dirigido por Imanol Durán— recorre la cara B de los cinco distritos neoyorquinos: de su comida callejera al análisis histórico de la mañana del 11S.",
+    "description": "Redacción digital y publicación en el CMS de RTVE de esta crónica cultural y gastronómica basada en <em>Imanes de nevera</em> (RNE), dirigido por Imanol Durán. Recoge las intervenciones de Gabriel Peña, Jon Salvador (<em>El Orden Mundial</em>) y la guía turística Paloma Moro."
   },
   {
     "id": 203,
@@ -380,7 +380,7 @@ const PROJECTS = [
     "contextPill": "Frente al espejo",
     "formatLabel": "Reportaje",
     "shortDate": "12 ago 2026",
-    "dateFull": "12.08.2026 · 08:00",
+    "dateFull": "12 ago 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260812/santero-muchachos-huyen-grandes-festivales-secreto-encontrar-felicidad/17186285.shtml",
     "coverUrl": "https://img.rtve.es/n/17186285/?w=1200",
@@ -391,13 +391,13 @@ const PROJECTS = [
       "Música y psicología"
     ],
     "title": "Por qué Santero y los Muchachos huyen de los grandes festivales y su secreto para encontrar la felicidad",
-    "subtitle": "Redacción digital · RNE Audio · Frente al espejo · 12.08.2026",
+    "subtitle": "Redacción digital · RNE Audio · Frente al espejo",
     "highlights": [
       "La banda revela el origen callejero de sus canciones y cómo una gira en furgoneta rescató su carrera durante la pandemia.",
-      "Frente al espejo analiza cómo la alegría puede transformarse en una peligrosa euforia que te desconecta de la realidad."
+      "<em>Frente al espejo</em> analiza cómo la alegría puede transformarse en una peligrosa euforia que te desconecta de la realidad."
     ],
-    "excerpt": "Con Yolanda Pintor al frente, Frente al espejo explora la emoción de la alegría junto a las psicólogas de Psiquesonora Ana Díez Aguilar y Sonia Martín y la música en directo de Santero y los Muchachos, que interpretan temas como \"Muros\" antes de su parada en La Riviera.",
-    "description": "Elaboración, edición y publicación en RNE Audio de este reportaje cultural y divulgativo a partir de Frente al espejo (RNE), dirigido por Yolanda Pintor. Combina la visión psicológica de Ana Díez Aguilar y Sonia Martín con la conversación de Miguel Ángel Escrivá y su banda."
+    "excerpt": "Con Yolanda Pintor al frente, <em>Frente al espejo</em> explora la emoción de la alegría junto a las psicólogas de Psiquesonora Ana Díez Aguilar y Sonia Martín y la música en directo de Santero y los Muchachos, que interpretan temas como «Muros» antes de su parada en La Riviera.",
+    "description": "Elaboración, edición y publicación en RNE Audio de este reportaje cultural y divulgativo a partir de <em>Frente al espejo</em> (RNE), dirigido por Yolanda Pintor. Combina la visión psicológica de Ana Díez Aguilar y Sonia Martín con la conversación de Miguel Ángel Escrivá y su banda."
   },
   {
     "id": 204,
@@ -409,7 +409,7 @@ const PROJECTS = [
     "contextPill": "La hora inesperada",
     "formatLabel": "Artículo",
     "shortDate": "11 ago 2026",
-    "dateFull": "11.08.2026 · 08:00",
+    "dateFull": "11 ago 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260811/limpiar-jeringuillas-parque-a-luchar-contra-bullying-combate-definitivo-jero-garcia/17185491.shtml",
     "coverUrl": "https://img.rtve.es/n/17185491/?w=1200",
@@ -420,13 +420,13 @@ const PROJECTS = [
       "Entrevista"
     ],
     "title": "De limpiar jeringuillas en el parque a luchar contra el bullying: el combate definitivo de Jero García",
-    "subtitle": "Redacción digital · RNE Audio · La hora inesperada · 11.08.2026",
+    "subtitle": "Redacción digital · RNE Audio · La hora inesperada",
     "highlights": [
-      "El exboxeador confiesa su pasado como acosador escolar y desvela la cruda realidad del bullying en su nueva novela, Camino de vuelta.",
-      "Descubre por qué exige condenar a los padres de los agresores y cómo el deporte es \"la vacuna contra la frustración\"."
+      "El exboxeador confiesa su pasado como acosador escolar y desvela la cruda realidad del bullying en su nueva novela, <em>Camino de vuelta</em>.",
+      "Descubre por qué exige condenar a los padres de los agresores y cómo el deporte es «la vacuna contra la frustración»."
     ],
-    "excerpt": "El exboxeador y educador social Jero García repasa en La hora inesperada su transformación vital —desde el Parque San Isidro hasta su etapa en Hermano mayor— y cómo la paternidad y el boxeo redefinieron su camino frente a la violencia juvenil y el acoso escolar.",
-    "description": "Redacción digital, titulación y publicación en el CMS de RTVE de este artículo para RNE Audio basado en La hora inesperada (RNE). Incluye el testimonio personal de Jero García sobre Camino de vuelta, el impacto de las redes sociales en el bullying y el papel educativo del deporte de contacto."
+    "excerpt": "El exboxeador y educador social Jero García repasa en <em>La hora inesperada</em> su transformación vital —desde el Parque San Isidro hasta su etapa en <em>Hermano mayor</em>— y cómo la paternidad y el boxeo redefinieron su camino frente a la violencia juvenil y el acoso escolar.",
+    "description": "Redacción digital, titulación y publicación en el CMS de RTVE de este artículo para RNE Audio basado en <em>La hora inesperada</em> (RNE). Incluye el testimonio personal de Jero García sobre <em>Camino de vuelta</em>, el impacto de las redes sociales en el bullying y el papel educativo del deporte de contacto."
   },
   {
     "id": 205,
@@ -438,7 +438,7 @@ const PROJECTS = [
     "contextPill": "Imanes de nevera",
     "formatLabel": "Reportaje",
     "shortDate": "6 ago 2026",
-    "dateFull": "06.08.2026 · 16:53",
+    "dateFull": "6 ago 2026 · 16:53",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260806/mas-antigua-roma-capital-derroco-dictadura-con-dos-canciones-radio/17182043.shtml",
     "coverUrl": "https://img.rtve.es/n/17182043/?w=1200",
@@ -449,13 +449,13 @@ const PROJECTS = [
       "Historia y viajes"
     ],
     "title": "Más antigua que Roma: la capital que derrocó una dictadura con dos canciones en la radio",
-    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera · 06.08.2026",
+    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera",
     "highlights": [
-      "La guía Sandra Esteban revela los verdaderos secretos de Lisboa: del devastador terremoto de 1755 a la regla de las 'tres efes'.",
-      "Descubre por qué los pasteles de Belém no existen fuera de su barrio: escúchalo en Imanes de nevera de RNE."
+      "La guía Sandra Esteban revela los verdaderos secretos de Lisboa: del devastador terremoto de 1755 a la regla de las «tres efes».",
+      "Descubre por qué los pasteles de Belém no existen fuera de su barrio: escúchalo en <em>Imanes de nevera</em> de RNE."
     ],
-    "excerpt": "Conocida como la ciudad de las siete colinas y marcada por la saudade, Lisboa protagoniza este episodio de Imanes de nevera: de la Revolución de los Claveles a Amália Rodrigues, Fernando Pessoa y José Saramago.",
-    "description": "Redacción y edición en el CMS de RTVE de esta crónica de viajes e historia sobre Lisboa a partir de Imanes de nevera (RNE). Aborda el terremoto de 1755, la Revolución de los Claveles, el fado bajo el salazarismo y el patrimonio literario de la capital portuguesa."
+    "excerpt": "Conocida como la ciudad de las siete colinas y marcada por la <em>saudade</em>, Lisboa protagoniza este episodio de <em>Imanes de nevera</em>: de la Revolución de los Claveles a Amália Rodrigues, Fernando Pessoa y José Saramago.",
+    "description": "Redacción y edición en el CMS de RTVE de esta crónica de viajes e historia sobre Lisboa a partir de <em>Imanes de nevera</em> (RNE). Aborda el terremoto de 1755, la Revolución de los Claveles, el fado bajo el salazarismo y el patrimonio literario de la capital portuguesa."
   },
   {
     "id": 206,
@@ -467,7 +467,7 @@ const PROJECTS = [
     "contextPill": "La hora inesperada",
     "formatLabel": "Artículo",
     "shortDate": "4 ago 2026",
-    "dateFull": "04.08.2026 · 08:00",
+    "dateFull": "4 ago 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260804/atleta-corre-sin-estomago-ni-colon-evito-muerte-tres-veces-asombrosa-leccion-juan-dual/17177536.shtml",
     "coverUrl": "https://img.rtve.es/n/17177536/?w=1200",
@@ -478,13 +478,13 @@ const PROJECTS = [
       "Perfil y salud"
     ],
     "title": "El atleta que corre sin estómago ni colon y evitó la muerte tres veces: la asombrosa lección de Juan Dual",
-    "subtitle": "Redacción digital · RNE Audio · La hora inesperada · 04.08.2026",
+    "subtitle": "Redacción digital · RNE Audio · La hora inesperada",
     "highlights": [
       "Tras perder gran parte de su sistema digestivo por una enfermedad rara, el atleta valenciano encontró su salvavidas en la ultradistancia.",
-      "Descubre cómo perder el miedo a la muerte para empezar a vivir de forma plena: escucha La hora inesperada en RNE."
+      "Descubre cómo perder el miedo a la muerte para empezar a vivir de forma plena: escucha <em>La hora inesperada</em> en RNE."
     ],
-    "excerpt": "Con solo 13 años diagnosticaron a Juan Dual poliposis múltiple. Tras varias cirugías en las que le extirparon colon, recto, estómago y vesícula biliar, el deportista valenciano transformó la adversidad en una filosofía de vida impulsada por el running de ultradistancia.",
-    "description": "Redacción y publicación en el CMS de RTVE de este perfil testimonial para RNE Audio a partir de La hora inesperada (RNE). Relata la superación personal de Juan Dual frente a la poliposis múltiple y el cáncer, y su vínculo con el deporte de ultradistancia."
+    "excerpt": "Con solo 13 años diagnosticaron a Juan Dual poliposis múltiple. Tras varias cirugías en las que le extirparon colon, recto, estómago y vesícula biliar, el deportista valenciano transformó la adversidad en una filosofía de vida impulsada por el <em>running</em> de ultradistancia.",
+    "description": "Redacción y publicación en el CMS de RTVE de este perfil testimonial para RNE Audio a partir de <em>La hora inesperada</em> (RNE). Relata la superación personal de Juan Dual frente a la poliposis múltiple y el cáncer, y su vínculo con el deporte de ultradistancia."
   },
   {
     "id": 207,
@@ -496,7 +496,7 @@ const PROJECTS = [
     "contextPill": "Imanes de nevera",
     "formatLabel": "Reportaje",
     "shortDate": "31 jul 2026",
-    "dateFull": "31.07.2026 · 08:43",
+    "dateFull": "31 jul 2026 · 08:43",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260731/guia-irlanda-oculta-destapa-dublin-tenebroso-del-origen-dracula-a-balas-correos/17174275.shtml",
     "coverUrl": "https://img.rtve.es/n/17174275/?w=1200",
@@ -507,13 +507,13 @@ const PROJECTS = [
       "Historia y viajes"
     ],
     "title": "El guía «Irlanda Oculta» destapa el Dublín más tenebroso: del origen de Drácula a las balas en Correos",
-    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera · 31.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera",
     "highlights": [
       "Álvaro Ordóñez desvela la verdadera historia de Halloween y las consecuencias de la Primera Guerra Mundial.",
-      "Descubre qué fue lo que inspiró a U2 a componer himnos como \"Where the Streets Have No Name\"."
+      "Descubre qué fue lo que inspiró a U2 a componer himnos como «Where the Streets Have No Name»."
     ],
-    "excerpt": "El episodio dublinés de Imanes de nevera recorre los rincones más oscuros y literarios de la capital irlandesa junto a Álvaro Ordóñez (Irlanda Oculta), conectando mitología celta, historia bélica y memoria musical.",
-    "description": "Redacción digital y publicación en el CMS de RTVE de esta pieza cultural y de viajes basada en Imanes de nevera (RNE). Resume el recorrido histórico por Dublín guiado por Álvaro Ordóñez, desde el origen de Drácula y Halloween hasta el legado de U2."
+    "excerpt": "El episodio dublinés de <em>Imanes de nevera</em> recorre los rincones más oscuros y literarios de la capital irlandesa junto a Álvaro Ordóñez (Irlanda Oculta), conectando mitología celta, historia bélica y memoria musical.",
+    "description": "Redacción digital y publicación en el CMS de RTVE de esta pieza cultural y de viajes basada en <em>Imanes de nevera</em> (RNE). Resume el recorrido histórico por Dublín guiado por Álvaro Ordóñez, desde el origen de Drácula y Halloween hasta el legado de U2."
   },
   {
     "id": 208,
@@ -525,7 +525,7 @@ const PROJECTS = [
     "contextPill": "Frente al espejo",
     "formatLabel": "Reportaje",
     "shortDate": "29 jul 2026",
-    "dateFull": "29.07.2026 · 08:00",
+    "dateFull": "29 jul 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260729/trastienda-videoclub-erotico-riesgo-sufrir-herpes-por-tu-cuerpo-exige-enfades/17171394.shtml",
     "coverUrl": "https://img.rtve.es/n/17171394/?w=1200",
@@ -536,13 +536,13 @@ const PROJECTS = [
       "Cultura y psicología"
     ],
     "title": "De la trastienda de un videoclub erótico al riesgo de sufrir un herpes: por qué tu cuerpo te exige que te enfades",
-    "subtitle": "Redacción digital · RNE Audio · Frente al espejo · 29.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · Frente al espejo",
     "highlights": [
       "La actriz Raquel Pérez y la cantante Sofía Comas te demuestran por qué la rabia es tu mayor instinto de supervivencia.",
-      "Descubre el método psicológico para poner límites sin culpa: cada miércoles Frente al espejo a la 01.00 h en RNE."
+      "Descubre el método psicológico para poner límites sin culpa: cada miércoles <em>Frente al espejo</em> a la 1:00 h en RNE."
     ],
-    "excerpt": "Frente al espejo viaja hasta el Valladolid de los años 90 con la comedia Cochinas y la actriz Raquel Pérez para analizar el enfado como motor vital, acompañado de la cantante Sofía Comas y el enfoque psicológico para establecer límites sanos.",
-    "description": "Redacción y edición digital en el CMS de RTVE para RNE Audio a partir de Frente al espejo (RNE). Aborda la función biológica y psicológica del enfado mediante las voces de la actriz Raquel Pérez y la cantante Sofía Comas."
+    "excerpt": "<em>Frente al espejo</em> viaja hasta el Valladolid de los años 90 con la comedia <em>Cochinas</em> y la actriz Raquel Pérez para analizar el enfado como motor vital, acompañado de la cantante Sofía Comas y el enfoque psicológico para establecer límites sanos.",
+    "description": "Redacción y edición digital en el CMS de RTVE para RNE Audio a partir de <em>Frente al espejo</em> (RNE). Aborda la función biológica y psicológica del enfado mediante las voces de la actriz Raquel Pérez y la cantante Sofía Comas."
   },
   {
     "id": 209,
@@ -554,7 +554,7 @@ const PROJECTS = [
     "contextPill": "El despertador de RNE",
     "formatLabel": "Divulgación",
     "shortDate": "28 jul 2026",
-    "dateFull": "28.07.2026 · 12:35",
+    "dateFull": "28 jul 2026 · 12:35",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260728/nutricionista-dieta-cojea-dicta-sentencia-sobre-leche-falso-mito-tres-vasos-dia/17171626.shtml",
     "coverUrl": "https://img.rtve.es/n/17171626/?w=1200",
@@ -565,13 +565,13 @@ const PROJECTS = [
       "Divulgación y salud"
     ],
     "title": "El nutricionista de <em>Mi dieta cojea</em> dicta sentencia sobre la leche: el falso mito de los tres vasos al día",
-    "subtitle": "Redacción digital · RNE Audio · El despertador de RNE · 28.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · El despertador de RNE",
     "highlights": [
       "Aitor Sánchez desmonta los bulos de la industria y advierte de que el exceso de leche roba espacio a alimentos más sanos.",
-      "Descubre el método real para cuidar tus huesos sin depender de los lácteos en El despertador de RNE."
+      "Descubre el método real para cuidar tus huesos sin depender de los lácteos en <em>El despertador de RNE</em>."
     ],
-    "excerpt": "El dietista y tecnólogo alimentario Aitor Sánchez despeja en El despertador de RNE los extremos y mitos en torno a los lácteos, explicando con rigor qué efectos reales tiene su consumo y cómo mantener la salud ósea.",
-    "description": "Redacción digital y publicación en el CMS de RTVE de esta pieza de divulgación nutricional basada en la intervención de Aitor Sánchez (Mi dieta cojea) en El despertador de RNE, orientada a desmentir mitos frecuentes sobre los lácteos."
+    "excerpt": "El dietista y tecnólogo alimentario Aitor Sánchez despeja en <em>El despertador de RNE</em> los extremos y mitos en torno a los lácteos, explicando con rigor qué efectos reales tiene su consumo y cómo mantener la salud ósea.",
+    "description": "Redacción digital y publicación en el CMS de RTVE de esta pieza de divulgación nutricional basada en la intervención de Aitor Sánchez (<em>Mi dieta cojea</em>) en <em>El despertador de RNE</em>, orientada a desmentir mitos frecuentes sobre los lácteos."
   },
   {
     "id": 210,
@@ -583,7 +583,7 @@ const PROJECTS = [
     "contextPill": "La hora inesperada",
     "formatLabel": "Reportaje",
     "shortDate": "28 jul 2026",
-    "dateFull": "28.07.2026 · 08:00",
+    "dateFull": "28 jul 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260728/batacazo-millonario-michael-jackson-broma-a-capela-hizo-historia-musica/17170174.shtml",
     "coverUrl": "https://img.rtve.es/n/17170174/?w=1200",
@@ -593,14 +593,14 @@ const PROJECTS = [
       "Periodismo digital",
       "Música"
     ],
-    "title": "El batacazo millonario de Michael Jackson y la broma a capela que hizo historia en la música",
-    "subtitle": "Redacción digital · RNE Audio · La hora inesperada · 28.07.2026",
+    "title": "El batacazo millonario de Michael Jackson y la broma <em>a capela</em> que hizo historia en la música",
+    "subtitle": "Redacción digital · RNE Audio · La hora inesperada",
     "highlights": [
       "De himnos que nacieron al azar a superproducciones fallidas: los mayores giros de guion de la industria.",
       "Rap, ópera y gaitas: el experimento científico que diseñó a propósito la peor canción del mundo."
     ],
-    "excerpt": "El doctor en filología y DJ Alberto Rodríguez (DJ Teto) repasa en La hora inesperada cómo el azar, la improvisación y los giros imprevistos han marcado la historia del pop y el rock frente a los presupuestos millonarios.",
-    "description": "Redacción y edición en el CMS de RTVE de esta pieza cultural y musical para RNE Audio basada en La hora inesperada (RNE). Recoge el repaso de Alberto Rodríguez (DJ Teto) por éxitos nacidos de la casualidad, fracasos comerciales y experimentos sonoros."
+    "excerpt": "El doctor en filología y DJ Alberto Rodríguez (DJ Teto) repasa en <em>La hora inesperada</em> cómo el azar, la improvisación y los giros imprevistos han marcado la historia del pop y el rock frente a los presupuestos millonarios.",
+    "description": "Redacción y edición en el CMS de RTVE de esta pieza cultural y musical para RNE Audio basada en <em>La hora inesperada</em> (RNE). Recoge el repaso de Alberto Rodríguez (DJ Teto) por éxitos nacidos de la casualidad, fracasos comerciales y experimentos sonoros."
   },
   {
     "id": 211,
@@ -612,7 +612,7 @@ const PROJECTS = [
     "contextPill": "Imanes de nevera",
     "formatLabel": "Estreno",
     "shortDate": "24 jul 2026",
-    "dateFull": "24.07.2026 · 08:00",
+    "dateFull": "24 jul 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260724/crimen-carbonara-asesinato-enmudecio-a-roma-rne-estrena-imanes-nevera/17159985.shtml",
     "coverUrl": "https://img.rtve.es/n/17159985/?w=1200",
@@ -623,13 +623,13 @@ const PROJECTS = [
       "Lanzamiento"
     ],
     "title": "El crimen de la carbonara y el asesinato que enmudeció a Roma: RNE estrena <em>Imanes de nevera</em>",
-    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera · 24.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · Imanes de nevera",
     "highlights": [
       "Una guía y un chef local detallan cómo esquivar la masificación para entender el valor de las ruinas y saborear la auténtica gastronomía.",
       "Imanol Durán revive el caos del último cónclave papal y la histórica tensión política tras el atentado contra Aldo Moro."
     ],
-    "excerpt": "Con Roma como primer destino nace Imanes de nevera, el formato de RNE dirigido por Imanol Durán concebido para atrapar la memoria sonora, gastronómica e histórica de las grandes ciudades.",
-    "description": "Redacción digital y publicación en el CMS de RTVE de la pieza de lanzamiento de Imanes de nevera (RNE), dirigido por Imanol Durán. Resume el estreno dedicado a Roma, con testimonios locales sobre patrimonio, cocina romana e historia política reciente."
+    "excerpt": "Con Roma como primer destino nace <em>Imanes de nevera</em>, el formato de RNE dirigido por Imanol Durán concebido para atrapar la memoria sonora, gastronómica e histórica de las grandes ciudades.",
+    "description": "Redacción digital y publicación en el CMS de RTVE de la pieza de lanzamiento de <em>Imanes de nevera</em> (RNE), dirigido por Imanol Durán. Resume el estreno dedicado a Roma, con testimonios locales sobre patrimonio, cocina romana e historia política reciente."
   },
   {
     "id": 212,
@@ -641,7 +641,7 @@ const PROJECTS = [
     "contextPill": "Frente al espejo",
     "formatLabel": "Estreno",
     "shortDate": "22 jul 2026",
-    "dateFull": "22.07.2026 · 08:30",
+    "dateFull": "22 jul 2026 · 08:30",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260722/miedo-jesus-terres-leo-mateos-frente-espejo/17163156.shtml",
     "coverUrl": "https://img.rtve.es/n/17163156/?w=1200",
@@ -652,13 +652,13 @@ const PROJECTS = [
       "Psicología y cultura"
     ],
     "title": "Jesús Terrés y Leo Mateos se sientan en <em>Frente al espejo</em> para dialogar con el miedo",
-    "subtitle": "Redacción digital · RNE Audio · Frente al espejo · 22.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · Frente al espejo",
     "highlights": [
       "Yolanda Pintor estrena un formato inmersivo que transforma la ansiedad en una herramienta de ayuda y creatividad.",
-      "Acompaña a la psicóloga Ana Díez y recorre los laberintos de la mente en Frente al espejo."
+      "Acompaña a la psicóloga Ana Díez y recorre los laberintos de la mente en <em>Frente al espejo</em>."
     ],
-    "excerpt": "En el arranque de Frente al espejo, la psicóloga Ana Díez Aguilar explica la base biológica del pánico mediante el método alba emotion y Jesús Terrés (Vivir sin miedo) comparte su experiencia conviviendo con el miedo sin cederle el volante.",
-    "description": "Redacción y edición digital en el CMS de RTVE de la noticia de estreno de Frente al espejo (RNE), presentado por Yolanda Pintor. Sintetiza el diálogo entre Jesús Terrés, Leo Mateos (Nudozurdo) y la psicóloga Ana Díez Aguilar en torno al miedo y la ansiedad."
+    "excerpt": "En el arranque de <em>Frente al espejo</em>, la psicóloga Ana Díez Aguilar explica la base biológica del pánico mediante el método <em>alba emotion</em> y Jesús Terrés (<em>Vivir sin miedo</em>) comparte su experiencia conviviendo con el miedo sin cederle el volante.",
+    "description": "Redacción y edición digital en el CMS de RTVE de la noticia de estreno de <em>Frente al espejo</em> (RNE), presentado por Yolanda Pintor. Sintetiza el diálogo entre Jesús Terrés, Leo Mateos (Nudozurdo) y la psicóloga Ana Díez Aguilar en torno al miedo y la ansiedad."
   },
   {
     "id": 213,
@@ -670,7 +670,7 @@ const PROJECTS = [
     "contextPill": "Atlantic Express",
     "formatLabel": "Análisis",
     "shortDate": "21 jul 2026",
-    "dateFull": "21.07.2026 · 12:27",
+    "dateFull": "21 jul 2026 · 12:27",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260721/asombroso-hilo-entre-amenaza-trump-seleccion-espanola-paella-hollywood/17151698.shtml",
     "coverUrl": "https://img.rtve.es/n/17151698/?w=1200",
@@ -681,13 +681,13 @@ const PROJECTS = [
       "Actualidad y cultura"
     ],
     "title": "El asombroso hilo entre la amenaza de Trump, la selección española y una paella en Hollywood",
-    "subtitle": "Redacción digital · RNE Audio · Atlantic Express · 21.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · Atlantic Express",
     "highlights": [
-      "El pódcast Atlantic Express de RNE Audio descubre la historia de los creadores españoles que conquistaron Hollywood.",
-      "La última cumbre de la OTAN refleja cómo el entretenimiento consigue mantener las relaciones entre España y EEUU."
+      "El pódcast <em>Atlantic Express</em> de RNE Audio descubre la historia de los creadores españoles que conquistaron Hollywood.",
+      "La última cumbre de la OTAN refleja cómo el entretenimiento consigue mantener las relaciones entre España y EE. UU."
     ],
     "excerpt": "Del pulso diplomático entre Donald Trump y Pedro Sánchez en la cumbre de la OTAN de Ankara a la huella de Jardiel Poncela, López Rubio, Antonio de Lara y Edgar Neville en el Hollywood de los años veinte y treinta, repasada por Paco Reyero y Alfonso Vázquez.",
-    "description": "Redacción digital y publicación en el CMS de RTVE de esta pieza que conecta actualidad geopolítica e historia cultural a partir del pódcast Atlantic Express (RNE Audio), con la entrevista de Paco Reyero al escritor Alfonso Vázquez (Una paella para Charlie Chaplin)."
+    "description": "Redacción digital y publicación en el CMS de RTVE de esta pieza que conecta actualidad geopolítica e historia cultural a partir del pódcast <em>Atlantic Express</em> (RNE Audio), con la entrevista de Paco Reyero al escritor Alfonso Vázquez (<em>Una paella para Charlie Chaplin</em>)."
   },
   {
     "id": 214,
@@ -699,7 +699,7 @@ const PROJECTS = [
     "contextPill": "La hora inesperada",
     "formatLabel": "Estreno",
     "shortDate": "21 jul 2026",
-    "dateFull": "21.07.2026 · 08:00",
+    "dateFull": "21 jul 2026 · 08:00",
     "byline": "Carlos Delgado",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260721/eduardo-strauch-sobre-tragedia-andes-54-anos-despues-nuestra-historia-salvado-suicidios/17158529.shtml",
     "coverUrl": "https://img.rtve.es/n/17158529/?w=1200",
@@ -710,13 +710,13 @@ const PROJECTS = [
       "Entrevista"
     ],
     "title": "Eduardo Strauch, sobre la tragedia de los Andes 54 años después: «Nuestra historia ha salvado de suicidios»",
-    "subtitle": "Redacción digital · RNE Audio · La hora inesperada · 21.07.2026",
+    "subtitle": "Redacción digital · RNE Audio · La hora inesperada",
     "highlights": [
-      "El superviviente del accidente detalla en La hora inesperada el liderazgo silencioso que los mantuvo con vida durante 72 días.",
+      "El superviviente del accidente detalla en <em>La hora inesperada</em> el liderazgo silencioso que los mantuvo con vida durante 72 días.",
       "Strauch repasa su asombrosa reconexión con la montaña y anuncia tres nuevos libros, incluido un cuento infantil."
     ],
-    "excerpt": "Con la premisa de explorar los instantes en los que la vida se sale del guion nace La hora inesperada (RNE), dirigido por Antonio Rodríguez de Ramos. Su primera emisión reúne el testimonio de Eduardo Strauch, uno de los 16 supervivientes de los Andes en 1972.",
-    "description": "Redacción, edición y publicación en el CMS de RTVE de la pieza de estreno de La hora inesperada (RNE), presentado y dirigido por Antonio Rodríguez de Ramos. Recoge el testimonio de Eduardo Strauch 54 años después del accidente de los Andes y sus nuevos proyectos editoriales."
+    "excerpt": "Con la premisa de explorar los instantes en los que la vida se sale del guion nace <em>La hora inesperada</em> (RNE), dirigido por Antonio Rodríguez de Ramos. Su primera emisión reúne el testimonio de Eduardo Strauch, uno de los 16 supervivientes de los Andes en 1972.",
+    "description": "Redacción, edición y publicación en el CMS de RTVE de la pieza de estreno de <em>La hora inesperada</em> (RNE), presentado y dirigido por Antonio Rodríguez de Ramos. Recoge el testimonio de Eduardo Strauch 54 años después del accidente de los Andes y sus nuevos proyectos editoriales."
   },
   {
     "id": 215,
@@ -728,7 +728,7 @@ const PROJECTS = [
     "contextPill": "RNE Audio",
     "formatLabel": "Selección",
     "shortDate": "13 jul 2026",
-    "dateFull": "13.07.2026 · 09:00",
+    "dateFull": "13 jul 2026 · 09:00",
     "byline": "RNE Audio",
     "rtveUrl": "https://www.rtve.es/play/noticias/20260713/mejores-podcast-verano-maleta-rne-audio/17148011.shtml",
     "coverUrl": "https://img.rtve.es/n/17148011/?w=1200",
@@ -738,13 +738,13 @@ const PROJECTS = [
       "Periodismo digital",
       "Curaduría"
     ],
-    "title": "Los mejores podcast para escuchar este verano: ¡Tú eliges cuál metes en la maleta!",
-    "subtitle": "Redacción digital · RNE Audio · Firma editorial: RNE Audio · 13.07.2026",
+    "title": "Los mejores pódcast para escuchar este verano: ¡Tú eliges cuál metes en la maleta!",
+    "subtitle": "Redacción digital · RNE Audio · Firma editorial: RNE Audio",
     "highlights": [
       "Refresca tus conocimientos y disfruta de los mejores pódcast de RNE Audio en tus vacaciones.",
       "Relatos de terror para adultos, contenidos educativos para los más pequeños, música y humor."
     ],
-    "excerpt": "Una guía curada con el catálogo veraniego de RNE Audio —de Influ-realismo mágico con Lorena Macías a Terror en blanco con Juan Gómez— pensada para descubrir pódcast de misterio, humor, cultura y contenido familiar.",
+    "excerpt": "Una guía curada con el catálogo veraniego de RNE Audio —de <em>Influ-realismo mágico</em> con Lorena Macías a <em>Terror en blanco</em> con Juan Gómez— pensada para descubrir pódcast de misterio, humor, cultura y contenido familiar.",
     "description": "Edición y publicación en el CMS de RTVE de esta guía curada del catálogo de RNE Audio para el verano de 2026. Publicada bajo firma editorial genérica «RNE Audio», recopila pódcast de terror, humor, divulgación y público infantil."
   },
   {
@@ -776,35 +776,35 @@ const PROJECTS = [
     "blocks": [
       {
         "type": "p",
-        "text": "Bajo un cielo que amenazó con oscurecerse al ritmo de Tormenta —canción de su álbum Black Mode— pero que finalmente se convirtió en una tarde primaveral donde solo llovieron pétalos, Zetazen transformó La Riviera en un templo emocional el pasado domingo, donde el dolor de Black Mode y la esperanza de y cuando nos crucemos, qué? se fundieron en dos horas de pura adrenalina."
+        "text": "Bajo un cielo que amenazó con oscurecerse al ritmo de «Tormenta» —canción de su álbum <em>Black Mode</em>— pero que finalmente se convirtió en una tarde primaveral donde solo llovieron pétalos, Zetazen transformó La Riviera en un templo emocional el pasado domingo, donde el dolor de <em>Black Mode</em> y la esperanza de <em>y cuando nos crucemos, qué?</em> se fundieron en dos horas de pura adrenalina."
       },
       {
         "type": "p",
-        "text": "A las cinco de la tarde, una fila serpenteante rodeaba La Riviera, evocando la imagen del famoso jardín floral de Hamamatsu en Japón. Cientos de seguidores, con ramos en mano, respondían al reclamo de Zetazen: «Traed flores». Esta tradición, que nació en 2023 cuando el público comenzó a lanzarle pétalos durante la estrofa final de la canción 29, se ha convertido en un símbolo de conexión con el artista. En esta ocasión, el gesto se intensificó: rosas alfombraron el escenario y, en el clímax de Hipernova, un ramo llegó a las manos del cantante, consolidando así un ritual que trasciende generaciones. La diversidad de la multitud —padres con hijas adolescentes, jóvenes de estética gótica, urbana o refinada— reflejó el alcance universal de su música."
+        "text": "A las cinco de la tarde, una fila serpenteante rodeaba La Riviera, evocando la imagen del famoso jardín floral de Hamamatsu en Japón. Cientos de seguidores, con ramos en mano, respondían al reclamo de Zetazen: «Traed flores». Esta tradición, que nació en 2023 cuando el público comenzó a lanzarle pétalos durante la estrofa final de la canción «29», se ha convertido en un símbolo de conexión con el artista. En esta ocasión, el gesto se intensificó: rosas alfombraron el escenario y, en el clímax de «Hipernova», un ramo llegó a las manos del cantante, consolidando así un ritual que trasciende generaciones. La diversidad de la multitud —padres con hijas adolescentes, jóvenes de estética gótica, urbana o refinada— reflejó el alcance universal de su música."
       },
       {
         "type": "p",
-        "text": "La velada comenzó con el telonero Liz Forte, con su música para overthinkers, calentando el ambiente con temas como Ansiedad 3 y Britney, mezclando su humor irónico con la vulnerabilidad de sus canciones. Pero fue a las ocho en punto —tras una cuenta atrás que homenajeó su icónico 3:43— cuando Zetazen emergió en el escenario vestido con una sudadera roja, camiseta negra de tirantes y el icónico colgante con su isotipo. Desde el primer acorde de Día Cero, el concierto se transformó en una sesión de terapia colectiva. «No vine a brillar, sino a dar luz a otros», recordó Zetazen antes de subir al escenario, citando al conferenciante Mario Alonso Puig para calmar su nerviosismo. Y lo cumplió. Durante las dos horas afrontó un viaje sentimental a través de 30 canciones que recorrieron toda su discografía y mantuvieron al público en un in crescendo emocional. La setlist confirmó la versatilidad del artista, oscilando entre el rap clásico de Lealtad —dedicada a los fans que llevan apoyándolo desde 2011—, el funk brasileño de no sé., el dancehall de Me Mato o el UK Garage de Vantablack. «Hoy estamos de celebración», anunció al alzar una copa de champán durante Chin Chin, mientras el público saltaba al unísono."
+        "text": "La velada comenzó con el telonero Liz Forte, con su música para overthinkers, calentando el ambiente con temas como «Ansiedad 3» y «Britney», mezclando su humor irónico con la vulnerabilidad de sus canciones. Pero fue a las ocho en punto —tras una cuenta atrás que homenajeó su icónico 3:43— cuando Zetazen emergió en el escenario vestido con una sudadera roja, camiseta negra de tirantes y el icónico colgante con su isotipo. Desde el primer acorde de «Día Cero», el concierto se transformó en una sesión de terapia colectiva. «No vine a brillar, sino a dar luz a otros», recordó Zetazen antes de subir al escenario, citando al conferenciante Mario Alonso Puig para calmar su nerviosismo. Y lo cumplió. Durante las dos horas afrontó un viaje sentimental a través de 30 canciones que recorrieron toda su discografía y mantuvieron al público en un in crescendo emocional. La setlist confirmó la versatilidad del artista, oscilando entre el rap clásico de «Lealtad» —dedicada a los fans que llevan apoyándolo desde 2011—, el funk brasileño de «no sé.», el <em>dancehall</em> de «Me Mato» o el UK Garage de «Vantablack». «Hoy estamos de celebración», anunció al alzar una copa de champán durante «Chin Chin», mientras el público saltaba al unísono."
       },
       {
         "type": "p",
-        "text": "En Vente, Zetazen transformó el dolor de Elegant Pain —simbolizado por una rosa atravesada por un puñal— en un momento de redención. Mientras las flores lanzadas por el público cubrían el escenario, un fan de las Islas Canarias rompió el silencio con un emocionado «¡Rubén! ¡Te quiero!». El artista, con una rosa en la oreja y otra en el micrófono, le devolvió el gesto: «Yo también te quiero», reflejando así la complicidad única entre él y sus seguidores. Pero en Islandia, el calor del público que dejó a Zetazen empapado en sudor se transformó en una ventisca gélida al cantar el estribillo —«Vivo rápido, muero lento»—, erizando las pieles y desatando las lágrimas que resbalaban por las mejillas de los fans."
+        "text": "En «Vente», Zetazen transformó el dolor de <em>Elegant Pain</em> —simbolizado por una rosa atravesada por un puñal— en un momento de redención. Mientras las flores lanzadas por el público cubrían el escenario, un fan de las Islas Canarias rompió el silencio con un emocionado «¡Rubén! ¡Te quiero!». El artista, con una rosa en la oreja y otra en el micrófono, le devolvió el gesto: «Yo también te quiero», reflejando así la complicidad única entre él y sus seguidores. Pero en «Islandia», el calor del público que dejó a Zetazen empapado en sudor se transformó en una ventisca gélida al cantar el estribillo —«Vivo rápido, muero lento»—, erizando las pieles y desatando las lágrimas que resbalaban por las mejillas de los fans."
       },
       {
         "type": "p",
-        "text": "Tras una breve pausa, reapareció con un pasamontañas al estilo de la portada de Black Mode para interpretar Altitud y Vantablack. Pero el momento más emotivo llegó con Anxiety. Zetazen, sentado en un sofá, convirtió el escenario en un refugio. El público, entre abrazos y manos en forma de corazón, lloró al identificarse con una letra introspectiva que ejemplifica los síntomas de la ansiedad."
+        "text": "Tras una breve pausa, reapareció con un pasamontañas al estilo de la portada de <em>Black Mode</em> para interpretar «Altitud» y «Vantablack». Pero el momento más emotivo llegó con «Anxiety». Zetazen, sentado en un sofá, convirtió el escenario en un refugio. El público, entre abrazos y manos en forma de corazón, lloró al identificarse con una letra introspectiva que ejemplifica los síntomas de la ansiedad."
       },
       {
         "type": "p",
-        "text": "La energía resurgió con el funk de no sé. entrelazado magistralmente con Supernova. En ese momento, Rubén lanzó camisetas al público, pero el gesto más íntimo llegó después: regaló su libro Manos frías a un fan que viajó desde Costa Rica, un detalle que refleja cómo su música traspasa fronteras."
+        "text": "La energía resurgió con el funk de «no sé.» entrelazado magistralmente con «Supernova». En ese momento, Rubén lanzó camisetas al público, pero el gesto más íntimo llegó después: regaló su libro <em>Manos frías</em> a un fan que viajó desde Costa Rica, un detalle que refleja cómo su música traspasa fronteras."
       },
       {
         "type": "p",
-        "text": "La improvisación la marcó Derramo el Licor, cuando Rubén bajó del escenario y se subió a la barra del bar de La Riviera, sumergido entre el público. En 3:43 —interpretada a capela con el tic-tac de un reloj como acompañamiento—, artista y fans mostraron sus tatuajes del reloj declarando: «Gracias por llevarme en la tinta. Me llevo a la tumba esta conexión». Y en Llórame, el público improvisó un bis que culminó con un «Madrid es Elegant Pain»."
+        "text": "La improvisación la marcó «Derramo el Licor», cuando Rubén bajó del escenario y se subió a la barra del bar de La Riviera, sumergido entre el público. En «3:43» —interpretada a capela con el tic-tac de un reloj como acompañamiento—, artista y fans mostraron sus tatuajes del reloj declarando: «Gracias por llevarme en la tinta. Me llevo a la tumba esta conexión». Y en «Llórame», el público improvisó un bis que culminó con un «Madrid es <em>Elegant Pain</em>»."
       },
       {
         "type": "p",
-        "text": "El clímax emocional llegó con 29, interpretada por Zetazen en lengua de signos como homenaje a sus padres sordos: «Apostaron por mi música sin escucharla. No hay nada que tenga mayor valor para mí». Tras repasar su trayectoria —desde las casas okupas hasta agotar entradas en La Riviera—, cerró con 170 km/h, ovacionado por un público que coreó su nombre hasta el último segundo. Aunque se echó de menos la presencia de invitados como KYOTTO o Hens, la noche demostró que Zetazen brilla como solista: convirtió sus nervios en alegría, sus canciones en abrazos y un domingo gris en una primavera inolvidable. Madrid, ciudad que lo ha visto crecer, vibró al ritmo de su música. Y entre los ecos del último acorde, quedó en el aire un sueño: llevar su música a México y Latinoamérica."
+        "text": "El clímax emocional llegó con «29», interpretada por Zetazen en lengua de signos como homenaje a sus padres sordos: «Apostaron por mi música sin escucharla. No hay nada que tenga mayor valor para mí». Tras repasar su trayectoria —desde las casas okupas hasta agotar entradas en La Riviera—, cerró con «170 km/h», ovacionado por un público que coreó su nombre hasta el último segundo. Aunque se echó de menos la presencia de invitados como KYOTTO o Hens, la noche demostró que Zetazen brilla como solista: convirtió sus nervios en alegría, sus canciones en abrazos y un domingo gris en una primavera inolvidable. Madrid, ciudad que lo ha visto crecer, vibró al ritmo de su música. Y entre los ecos del último acorde, quedó en el aire un sueño: llevar su música a México y Latinoamérica."
       }
     ]
   },
@@ -837,7 +837,7 @@ const PROJECTS = [
     "blocks": [
       {
         "type": "p",
-        "text": "Bajo un cielo gris que amenazaba nieve y descargaba lluvias intensas, Madrid se iluminó con los dos espectáculos en vivo de Rels B, el artista español más escuchado del mundo en 2024. Los días 1 y 2 de marzo de 2025 quedaron grabados en la historia musical española: el Movistar Arena vibró con dos conciertos con aforo completo —15.000 entradas por noche— que marcaron el inicio de la gira mundial A New Star World Tour, donde Skinny Flakk presentó su último álbum, a new star (1993)."
+        "text": "Bajo un cielo gris que amenazaba nieve y descargaba lluvias intensas, Madrid se iluminó con los dos espectáculos en vivo de Rels B, el artista español más escuchado del mundo en 2024. Los días 1 y 2 de marzo de 2025 quedaron grabados en la historia musical española: el Movistar Arena vibró con dos conciertos con aforo completo —15.000 entradas por noche— que marcaron el inicio de la gira mundial <em>A New Star World Tour</em>, donde Skinny Flakk presentó su último álbum, <em>a new star (1993)</em>."
       },
       {
         "type": "p",
@@ -845,27 +845,27 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Después de un vídeo introductorio en el que Rels B celebraba la Nochevieja 2023 en una playa de Puntacana, compartiendo el tradicional rito de las doce uvas con sus amigos, las luces se apagaron a las 21:10 el primer día y a las 21:03 el segundo. En un momento íntimo tras el vídeo inicial, Rels B salió del camerino despidiéndose de su equipo y recorrió los pasillos del backstage junto a su pareja, la influencer colombiana Nicole Betancur, antes de llegar al escenario. El cantante, que admitió haber sentido cierto nerviosismo en su primera noche, se mostró notablemente más suelto en la siguiente. Con un estilo casual de su propia gira —camiseta negra y bermudas el sábado; blanca y pantalones claros el domingo—, inició su actuación con 1 de Enero, Puntacana, mientras un cilindro de luces LED ascendía desde el suelo para formar un púlpito futurista desde el que interpretó los temas más emblemáticos de sus más de diez años de carrera."
+        "text": "Después de un vídeo introductorio en el que Rels B celebraba la Nochevieja 2023 en una playa de Puntacana, compartiendo el tradicional rito de las doce uvas con sus amigos, las luces se apagaron a las 21:10 el primer día y a las 21:03 el segundo. En un momento íntimo tras el vídeo inicial, Rels B salió del camerino despidiéndose de su equipo y recorrió los pasillos del backstage junto a su pareja, la influencer colombiana Nicole Betancur, antes de llegar al escenario. El cantante, que admitió haber sentido cierto nerviosismo en su primera noche, se mostró notablemente más suelto en la siguiente. Con un estilo casual de su propia gira —camiseta negra y bermudas el sábado; blanca y pantalones claros el domingo—, inició su actuación con «1 de Enero, Puntacana», mientras un cilindro de luces LED ascendía desde el suelo para formar un púlpito futurista desde el que interpretó los temas más emblemáticos de sus más de diez años de carrera."
       },
       {
         "type": "p",
-        "text": "La puesta en escena fue una oda a la versatilidad, fusionando la energía vibrante del reguetón en «Un Rodeooo» y Sin Gato (MIAU!) con la intimidad de las baladas cómo dormiste? y La Vida Sin Ti. La noche alcanzó su clímax emotivo con Te Regalo, donde Rels B y J Abecia deleitaron al público con una conmovedora interpretación a capela, acompañados por el guitarrista Omar Alcaide. Fue en ese preciso instante cuando un fan, conmovido por la letra, aprovechó la emoción del ambiente en la pista para pedir matrimonio a su pareja. El vídeo de esta escena, difundido en las historias de Instagram de Rels B, se viralizó en cuestión de minutos."
+        "text": "La puesta en escena fue una oda a la versatilidad, fusionando la energía vibrante del reguetón en «Un Rodeooo» y «Sin Gato (MIAU!)» con la intimidad de las baladas «cómo dormiste?» y «La Vida Sin Ti». La noche alcanzó su clímax emotivo con «Te Regalo», donde Rels B y J Abecia deleitaron al público con una conmovedora interpretación a capela, acompañados por el guitarrista Omar Alcaide. Fue en ese preciso instante cuando un fan, conmovido por la letra, aprovechó la emoción del ambiente en la pista para pedir matrimonio a su pareja. El vídeo de esta escena, difundido en las historias de Instagram de Rels B, se viralizó en cuestión de minutos."
       },
       {
         "type": "p",
-        "text": "El mallorquín no evitó profundizar en su lado más vulnerable. Al interpretar se apaga // me apago, confesó: «La escribí en un momento complicado, pero de todo se aprende. Si estás atravesando una situación difícil, es normal. A todos nos pasa y de todo se sale. Te la dedico». La proyección de luces cálidas avivó la emoción del momento y provocó que muchos asistentes no pudieran contener las lágrimas. En Tienes el Don, Rels B sorprendió con un vídeo detrás de escenas dedicado a sus seguidores más fieles, proyectando momentos íntimos de los ensayos y preparativos. Pero el clímax llegó con La Prisión, escrita en plena depresión durante la cuarentena de 2020 y que calificó como su «canción favorita». «La música es lo más bonito que me ha pasado», afirmó, mientras el público coreaba cada palabra como un himno de superación."
+        "text": "El mallorquín no evitó profundizar en su lado más vulnerable. Al interpretar «se apaga // me apago», confesó: «La escribí en un momento complicado, pero de todo se aprende. Si estás atravesando una situación difícil, es normal. A todos nos pasa y de todo se sale. Te la dedico». La proyección de luces cálidas avivó la emoción del momento y provocó que muchos asistentes no pudieran contener las lágrimas. En «Tienes el Don», Rels B sorprendió con un vídeo detrás de escenas dedicado a sus seguidores más fieles, proyectando momentos íntimos de los ensayos y preparativos. Pero el clímax llegó con «La Prisión», escrita en plena depresión durante la cuarentena de 2020 y que calificó como su «canción favorita». «La música es lo más bonito que me ha pasado», afirmó, mientras el público coreaba cada palabra como un himno de superación."
       },
       {
         "type": "p",
-        "text": "El Día de las Islas Baleares (1 de marzo) no pasó desapercibido. Durante balearico y Un Verano en Mallorca, vídeos de sus veranos en barco inundaron las pantallas mientras ondeaba una bandera de las Islas, lanzada desde el público. La nostalgia se fusionó con la innovación en un interludio audiovisual inspirado en el cielo de la portada de Happy Birthday FLAKKO. Seis coristas elevaron la atmósfera con armonías gospel antes de irrumpir con Dilemma de Nelly y Kelly Rowland, transformando el Movistar Arena en una catedral del R&B de los 2000. Bajo sonidos de tormenta y lluvia, sincronizados con proyecciones y luces, Rels B presentó un verso inédito de Sin Mirar Las Señales (Baladita 2000) –«Está lloviendo mucho amor»– y cerró el tema a capela, haciendo vibrar el recinto. Poco después, desató la energía al subir una mesa de mezclas e interpretar en playback Detrás del DJ. En Shorty que te vaya BN, un piano irrumpió en escena y, junto a su pianista Omar Alcaide, culminó la actuación con un solo que desató ovaciones ensordecedoras."
+        "text": "El Día de las Islas Baleares (1 de marzo) no pasó desapercibido. Durante «balearico» y «Un Verano en Mallorca», vídeos de sus veranos en barco inundaron las pantallas mientras ondeaba una bandera de las Islas, lanzada desde el público. La nostalgia se fusionó con la innovación en un interludio audiovisual inspirado en el cielo de la portada de <em>Happy Birthday FLAKKO</em>. Seis coristas elevaron la atmósfera con armonías gospel antes de irrumpir con «Dilemma» de Nelly y Kelly Rowland, transformando el Movistar Arena en una catedral del R&B de los 2000. Bajo sonidos de tormenta y lluvia, sincronizados con proyecciones y luces, Rels B presentó un verso inédito de «Sin Mirar Las Señales (Baladita 2000)» —«Está lloviendo mucho amor»— y cerró el tema a capela, haciendo vibrar el recinto. Poco después, desató la energía al subir una mesa de mezclas e interpretar en <em>playback</em> «Detrás del DJ». En «Shorty que te vaya BN», un piano irrumpió en escena y, junto a su pianista Omar Alcaide, culminó la actuación con un solo que desató ovaciones ensordecedoras."
       },
       {
         "type": "p",
-        "text": "Me Gustas Natural ofreció un espectáculo inolvidable: globos gigantes surcaban el cielo, mientras Rels B y sus bailarines lanzaban camisetas de la gira al público como regalos, y un coro masivo entonaba «lololo» tras un vibrante concurso de baile, protagonizado por el equipo del artista en plena pasarela. La segunda noche sorprendió con la incorporación de RVFV como segundo invitado, tras J Abecia, en Mi Luz, respondiendo al clamor de Rels B: «¿Dónde está Rafa?», compensando su ausencia en la primera velada. Por su parte, aunque Dellafuente no repitió su aparición de 2023 en Buenos Genes, las pantallas en monocromo y los aplausos del público supieron llenar el vacío, reafirmando el lema del artista: «Sin público no hay show»."
+        "text": "«Me Gustas Natural» ofreció un espectáculo inolvidable: globos gigantes surcaban el cielo, mientras Rels B y sus bailarines lanzaban camisetas de la gira al público como regalos, y un coro masivo entonaba «lololo» tras un vibrante concurso de baile, protagonizado por el equipo del artista en plena pasarela. La segunda noche sorprendió con la incorporación de RVFV como segundo invitado, tras J Abecia, en «Mi Luz», respondiendo al clamor de Rels B: «¿Dónde está Rafa?», compensando su ausencia en la primera velada. Por su parte, aunque Dellafuente no repitió su aparición de 2023 en «Buenos Genes», las pantallas en monocromo y los aplausos del público supieron llenar el vacío, reafirmando el lema del artista: «Sin público no hay show»."
       },
       {
         "type": "p",
-        "text": "Con El último del contrato, la canción que más ansiaba interpretar y celebrando con entusiasmo un «¡que viva el hip-hop!», se acercaba el final de la noche. Rels B expresó su agradecimiento: «Gracias por aguantar la lluvia y esperar. Sois un publicazo», mientras recorría la pasarela, rodeado de cámaras que proyectaban un videoclip con un estilo retro de grabación. Los fans le devolvieron el cariño con expresiones como: «Nunca le he dicho a nadie te quiero, pero, ¡te amo, Dani!». Cada función tuvo un cierre único: el primer día concluyó con a new star (2 0 2 4) sin Pretty Girl, y en la segunda velada, tras un «¿me quedo o no?», inició el bis interpretando la canción dedicada a su prometida, dejando claro que esto es solo el comienzo. La gira continuará en Barcelona (7 y 8 de marzo), recorrerá Latinoamérica y culminará el 28 de junio en el Estadi Son Moix de Palma de Mallorca, su tierra natal. Al concluir subrayó que, aunque su show en el Movistar Arena de 2023 había sido su actuación favorita, esta nueva gira ya lo ha superado, elevando su estrella al firmamento de Madrid."
+        "text": "Con «El último del contrato», la canción que más ansiaba interpretar y celebrando con entusiasmo un «¡que viva el hip-hop!», se acercaba el final de la noche. Rels B expresó su agradecimiento: «Gracias por aguantar la lluvia y esperar. Sois un publicazo», mientras recorría la pasarela, rodeado de cámaras que proyectaban un videoclip con un estilo retro de grabación. Los fans le devolvieron el cariño con expresiones como: «Nunca le he dicho a nadie te quiero, pero, ¡te amo, Dani!». Cada función tuvo un cierre único: el primer día concluyó con «a new star (2 0 2 4)» sin «Pretty Girl», y en la segunda velada, tras un «¿me quedo o no?», inició el bis interpretando la canción dedicada a su prometida, dejando claro que esto es solo el comienzo. La gira continuará en Barcelona (7 y 8 de marzo), recorrerá Latinoamérica y culminará el 28 de junio en el Estadi Son Moix de Palma de Mallorca, su tierra natal. Al concluir subrayó que, aunque su show en el Movistar Arena de 2023 había sido su actuación favorita, esta nueva gira ya lo ha superado, elevando su estrella al firmamento de Madrid."
       }
     ]
   },
@@ -939,7 +939,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Muchísimo. Mi hermana era bailarina y fue quien reproducía en nuestra casa los grandes temas de R&B de los 2000, muchos de los cuales me sé gracias a ella. Recuerdo que cuando era niño tenía un ordenador con Windows 94, de esos de pantalla enorme, y me encantaba escuchar su música. Me ponía frente al espejo con un peine en la mano, como si fuera un micrófono, y cantaba una canción que tengo grabada en la memoria: Still Not a Player de Big Pun con Joe. Siempre hacía la parte cantada del estribillo y me miraba al espejo imaginándome como un cantante. Fue en ese momento cuando pensé: Bueno, pues nada, ¡vamos a ser artista! [Risas]."
+        "text": "Muchísimo. Mi hermana era bailarina y fue quien reproducía en nuestra casa los grandes temas de R&B de los 2000, muchos de los cuales me sé gracias a ella. Recuerdo que cuando era niño tenía un ordenador con Windows 95, de esos de pantalla enorme, y me encantaba escuchar su música. Me ponía frente al espejo con un peine en la mano, como si fuera un micrófono, y cantaba una canción que tengo grabada en la memoria: «Still Not a Player» de Big Pun con Joe. Siempre hacía la parte cantada del estribillo y me miraba al espejo imaginándome como un cantante. Fue en ese momento cuando pensé: «Bueno, pues nada, ¡vamos a ser artista!» [Risas]."
       },
       {
         "type": "quote",
@@ -1039,7 +1039,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Del R&B y hiphop de los 2000, me han influido muchísimo artistas como Joe, D’Angelo, Fabolous, Mariah Carey, Beyoncé y TLC. De la escena actual, me gusta mucho el estilo de Bryson Tiller, Ty Dolla $ign, Leon Thomas, 6LACK y, por supuesto, The Weeknd, especialmente en sus etapas de Starboy, Dear Melancholy y House of Balloons. Es como una fusión de todo ese universo musical. [Risas]."
+        "text": "Del R&B y hiphop de los 2000, me han influido muchísimo artistas como Joe, D’Angelo, Fabolous, Mariah Carey, Beyoncé y TLC. De la escena actual, me gusta mucho el estilo de Bryson Tiller, Ty Dolla $ign, Leon Thomas, 6LACK y, por supuesto, The Weeknd, especialmente en sus etapas de <em>Starboy</em>, <em>Dear Melancholy</em> y <em>House of Balloons</em>. Es como una fusión de todo ese universo musical. [Risas]."
       },
       {
         "type": "quote",
@@ -1073,7 +1073,7 @@ const PROJECTS = [
     "recognitionImage": "assets/elekaese/dailos-reconocimiento.jpg",
     "recognitionAlt": "Historia de Instagram de Dailos MB (@dailosmb) compartiendo la crónica publicada en ELEKAESE Magazine",
     "recognitionCaption": "Dailos MB compartió la crónica en sus historias de Instagram mencionando a @elekaese_mag.",
-    "title": "Dailos MB hace vibrar Madrid con su poderosa voz en una inolvidable ‘Party 2000’ de R&B",
+    "title": "Dailos MB hace vibrar Madrid con su poderosa voz en una inolvidable «Party 2000» de R&B",
     "subtitle": "El cantante tinerfeño brilla en un espectáculo íntimo y envolvente, donde su voz fusionada con la guitarra, invitados especiales y la energía del público nos brindan el mejor concierto del género en los últimos años",
     "shortDate": "28 nov 2024",
     "dateFull": "28 nov 2024",
@@ -1093,7 +1093,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Vestido con una gorra roja hacia atrás, cadenas brillantes con sus iniciales, gafas Cartier y un atuendo perfectamente sincronizado con las luces, Dailos transportó al público a una época dorada del R&B mientras presentaba su último trabajo, Amor y Malos Hábitos."
+        "text": "Vestido con una gorra roja hacia atrás, cadenas brillantes con sus iniciales, gafas Cartier y un atuendo perfectamente sincronizado con las luces, Dailos transportó al público a una época dorada del R&B mientras presentaba su último trabajo, <em>Amor y Malos Hábitos</em>."
       },
       {
         "type": "p",
@@ -1101,11 +1101,11 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "El calor de la velada se intensificó con la presencia de invitados especiales que compartieron escenario con Dailos. Daniela Garsal emocionó con Ojitos las Lágrimas, Astrid Canales brilló en la versión en acústico de A Mí, Elena Alberdi añadió su talento a Amor Tóxico y Svarez encendió la sala con Contando a 100. Dailos y Svarez involucraron al público en los coros del estribillo, dando paso al momento cómico de la noche cuando Svarez bromeó diciendo que no se sabía la letra, lo que provocó las carcajadas de la centena de asistentes."
+        "text": "El calor de la velada se intensificó con la presencia de invitados especiales que compartieron escenario con Dailos. Daniela Garsal emocionó con «Ojitos las Lágrimas», Astrid Canales brilló en la versión en acústico de «A Mí», Elena Alberdi añadió su talento a «Amor Tóxico» y Svarez encendió la sala con «Contando a 100». Dailos y Svarez involucraron al público en los coros del estribillo, dando paso al momento cómico de la noche cuando Svarez bromeó diciendo que no se sabía la letra, lo que provocó las carcajadas de la centena de asistentes."
       },
       {
         "type": "p",
-        "text": "Hubo espacio también para momentos especiales como la versión de Maria Maria de Santana y The Product G&B, en la que destacó la guitarra de Nikkito, el cómplice musical de Dailos a lo largo del concierto, que aportó matices únicos a cada tema con los solos y acordes que enriquecían la voz del cantante canario. Además, Dailos emocionó al público con versiones acústicas de clásicos de su repertorio como Slow Motion y Gangsta Luv, donde su voz brilló especialmente en los tonos agudos, arrancando ovaciones y erizando la piel de todos los presentes."
+        "text": "Hubo espacio también para momentos especiales como la versión de «Maria Maria» de Santana y The Product G&B, en la que destacó la guitarra de Nikkito, el cómplice musical de Dailos a lo largo del concierto, que aportó matices únicos a cada tema con los solos y acordes que enriquecían la voz del cantante canario. Además, Dailos emocionó al público con versiones acústicas de clásicos de su repertorio como «Slow Motion» y «Gangsta Luv», donde su voz brilló especialmente en los tonos agudos, arrancando ovaciones y erizando la piel de todos los presentes."
       },
       {
         "type": "p",
@@ -1113,7 +1113,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Dailos MB demostró que ha hecho honor en la capital de España a su lema: “R&B isn’t dead”. El tinerfeño demostró que el rhythm and blues está más vivo que nunca en la escena urbana española, llevando su energía y talento desde Los Realejos hasta el corazón de Madrid. Una velada que no solo reivindicó el género, sino que consolidó a Dailos MB como uno de sus máximos exponentes en el país."
+        "text": "Dailos MB demostró que ha hecho honor en la capital de España a su lema: «R&B isn’t dead». El tinerfeño demostró que el rhythm and blues está más vivo que nunca en la escena urbana española, llevando su energía y talento desde Los Realejos hasta el corazón de Madrid. Una velada que no solo reivindicó el género, sino que consolidó a Dailos MB como uno de sus máximos exponentes en el país."
       }
     ]
   },
@@ -1131,6 +1131,7 @@ const PROJECTS = [
     "coverUrl": "assets/elekaese/dellafuente-torii-yama.jpg",
     "coverPos": "50% 0%",
     "coverAlt": "Portada del álbum Torii Yama de DELLAFUENTE",
+    "photoCredit": "Portada oficial del álbum Torii Yama (DELLAFUENTE)",
     "heroFit": "contain",
     "recognitionImage": "assets/elekaese/dellafuente-reconocimiento.jpg",
     "recognitionAlt": "Historia de Instagram de DELLAFUENTE (@dellafuente) compartiendo la reseña de Torii Yama publicada en ELEKAESE Magazine",
@@ -1151,11 +1152,11 @@ const PROJECTS = [
     "blocks": [
       {
         "type": "h5",
-        "text": "«Los escritos de Torii Yama»"
+        "text": "<em>Los escritos de Torii Yama</em>"
       },
       {
         "type": "p",
-        "text": "El pasado martes 21 de mayo, Dellafuente presentó «Los escritos de Torii Yama» en un evento exclusivo en el Centro Cultural Condeduque de Madrid. Quinientos seguidores pudieron descubrir en primicia el misterio que rodeaba este título tan llamativo que fue adelantado a través de varias publicaciones en las redes sociales del artista granadino, las cuales no proporcionaban muchos indicios sobre lo que podía ser. Los pocos afortunados que pudieron asistir, quienes consiguieron obtener alguno de los dos pases con entradas a la venta que se agotaron en cuestión de minutos, pudieron ver que se trataba de un libro recopilación de letras inéditas de Dellafuente, adaptadas para ser presentadas en forma de poemario."
+        "text": "El pasado martes 21 de mayo, Dellafuente presentó <em>Los escritos de Torii Yama</em> en un evento exclusivo en el Centro Cultural Condeduque de Madrid. Quinientos seguidores pudieron descubrir en primicia el misterio que rodeaba este título tan llamativo que fue adelantado a través de varias publicaciones en las redes sociales del artista granadino, las cuales no proporcionaban muchos indicios sobre lo que podía ser. Los pocos afortunados que pudieron asistir, quienes consiguieron obtener alguno de los dos pases con entradas a la venta que se agotaron en cuestión de minutos, pudieron ver que se trataba de un libro recopilación de letras inéditas de Dellafuente, adaptadas para ser presentadas en forma de poemario."
       },
       {
         "type": "p",
@@ -1163,11 +1164,11 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "El evento contó con la participación de otros artistas como Irene Domínguez, galardonada con el accésit del prestigioso Premio Adonáis, y Aroa Fernández, colaboradora habitual de Dellafuente. Luis María Maínez fue el conductor del recital poético. Ahora, estaremos atentos para ver si «Los escritos de Torii Yama» tendrán otra edición disponible para los fans del artista."
+        "text": "El evento contó con la participación de otros artistas como Irene Domínguez, galardonada con el accésit del prestigioso Premio Adonáis, y Aroa Fernández, colaboradora habitual de Dellafuente. Luis María Maínez fue el conductor del recital poético. Ahora, estaremos atentos para ver si <em>Los escritos de Torii Yama</em> tendrán otra edición disponible para los fans del artista."
       },
       {
         "type": "p",
-        "text": "Poco después de que se anunciara este evento, los seguidores del artista granadino comenzaron a especular sobre un nuevo proyecto próximamente. Los deseos de los fans han sido escuchados y este trabajo finalmente ha visto la luz aproximadamente un año después de ‘Lágrimas pa’ otro día’ y pocos meses después de ‘Zizou’, su colaboración con Morad publicada el pasado noviembre."
+        "text": "Poco después de que se anunciara este evento, los seguidores del artista granadino comenzaron a especular sobre un nuevo proyecto próximamente. Los deseos de los fans han sido escuchados y este trabajo finalmente ha visto la luz aproximadamente un año después de «Lágrimas pa’ otro día» y pocos meses después de «Zizou», su colaboración con Morad publicada el pasado noviembre."
       },
       {
         "type": "h5",
@@ -1175,11 +1176,11 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Akira Toriyama fue un influyente diseñador de mangas o cómics japoneses, conocido por crear las populares series Dr. Slump y Dragon Ball, que falleció hace apenas tres meses. Dellafuente, reconocido fan de la cultura japonesa que ha influenciado toda su trayectoria artística, quiso realizar un bonito homenaje a uno de los autores más importantes de la historia del manga y nombrar este álbum en su honor."
+        "text": "Akira Toriyama fue un influyente diseñador de mangas o cómics japoneses, conocido por crear las populares series <em>Dr. Slump</em> y <em>Dragon Ball</em>, que falleció hace apenas tres meses. Dellafuente, reconocido fan de la cultura japonesa que ha influenciado toda su trayectoria artística, quiso realizar un bonito homenaje a uno de los autores más importantes de la historia del manga y nombrar este álbum en su honor."
       },
       {
         "type": "p",
-        "text": "El título ‘Torii Yama’ también es un juego de palabras que alude, en primer lugar, al término japonés ‘torii’, una puerta japonesa tradicional que se encuentra comúnmente en la entrada de un santuario sintoísta cuya función simbólica es marcar la transición de lo mundano a lo sagrado, y se cree que los kami (espíritus) viajan a través de él. En segundo lugar, ‘Yama’ hace referencia al Monte Fuji, conocido como Fujiyama, la montaña más alta de Japón y un sitio de gran importancia religiosa, el cual alberga en su cumbre un santuario dedicado a varias deidades sintoístas y se le considera el lugar donde habitan los dioses. Desde tiempos ancestrales, ha sido visto como un elemento místico, debido a su singular forma, su innegable belleza, su prominencia y las nieves perpetuas que adornan su cima. En la mitología, el Fuji siempre se muestra junto a la diosa Sengen-Sama."
+        "text": "El título «Torii Yama» también es un juego de palabras que alude, en primer lugar, al término japonés «torii», una puerta japonesa tradicional que se encuentra comúnmente en la entrada de un santuario sintoísta cuya función simbólica es marcar la transición de lo mundano a lo sagrado, y se cree que los kami (espíritus) viajan a través de él. En segundo lugar, «Yama» hace referencia al Monte Fuji, conocido como Fujiyama, la montaña más alta de Japón y un sitio de gran importancia religiosa, el cual alberga en su cumbre un santuario dedicado a varias deidades sintoístas y se le considera el lugar donde habitan los dioses. Desde tiempos ancestrales, ha sido visto como un elemento místico, debido a su singular forma, su innegable belleza, su prominencia y las nieves perpetuas que adornan su cima. En la mitología, el Fuji siempre se muestra junto a la diosa Sengen-Sama."
       },
       {
         "type": "p",
@@ -1191,15 +1192,15 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "‘Torii Yama’ se ha transformado de unas letras profundas en papel a un álbum de música que se puede definir como una montaña rusa de emociones experimentada en cada una de las 10 canciones del álbum. Si en una canción la melancolía, la nostalgia y la tristeza invade todo tu cuerpo hasta hacerte llorar, donde el artista reflexiona sobre los momentos vividos en el pasado, en la siguiente pista la fuerza de esos sentimientos se transforman en la felicidad actual y en la adrenalina necesaria para bailar durante toda una noche de verano en las playas de Andalucía."
+        "text": "«Torii Yama» se ha transformado de unas letras profundas en papel a un álbum de música que se puede definir como una montaña rusa de emociones experimentada en cada una de las 10 canciones del álbum. Si en una canción la melancolía, la nostalgia y la tristeza invade todo tu cuerpo hasta hacerte llorar, donde el artista reflexiona sobre los momentos vividos en el pasado, en la siguiente pista la fuerza de esos sentimientos se transforman en la felicidad actual y en la adrenalina necesaria para bailar durante toda una noche de verano en las playas de Andalucía."
       },
       {
         "type": "p",
-        "text": "El tercer proyecto musical lanzado por Dellafuente en apenas un año cuenta con las destacadas colaboraciones de Judeline en ‘Romero Santo’, una de las artistas más versátiles y con mayor proyección actual en el panorama musical español, con AMORE en ‘Malicia’, con un vídeo íntegro en blanco y negro que posiblemente haga referencia a los orígenes del artista en las montañas granadinas, y con Lia Kali en ‘Fosforito’, una cantante con un timbre de voz áspero y grave tan característico que ha cautivado a compositores tan destacados como Rels B, con quien colaboró en su último álbum."
+        "text": "El tercer proyecto musical lanzado por Dellafuente en apenas un año cuenta con las destacadas colaboraciones de Judeline en «Romero Santo», una de las artistas más versátiles y con mayor proyección actual en el panorama musical español, con AMORE en «Malicia», con un vídeo íntegro en blanco y negro que posiblemente haga referencia a los orígenes del artista en las montañas granadinas, y con Lia Kali en «Fosforito», una cantante con un timbre de voz áspero y grave tan característico que ha cautivado a compositores tan destacados como Rels B, con quien colaboró en su último álbum."
       },
       {
         "type": "p",
-        "text": "Dellafuente ha vuelto a hacer honor al lema que inunda sus redes sociales: «Música Folklórica Atemporal». El artista granadino ha creado un conjunto de costumbres tradicionales y populares con la fusión de géneros que ha generado en este álbum y ha creado una identidad cultural propia que traspasa las fronteras de Andalucía, las diferentes tribus urbanas, el flamenco, la poesía o incluso la moda, con su marca DELLAFUENTE F.C. El cantante armillero ha vuelto a derramar todos sus sentimientos en un disco que ha roto los esquemas de la música urbana al fusionar el flamenco, el techno o el reguetón. Canciones como ‘Malicia’, donde mezcla el flamenco con el techno, el deep house o el trance, o ’13 Preguntas’, en la que combina el flamenco con el reguetón, son una brisa de verano refrescante y revolucionaria para una escena urbana encasillada muchas veces en un mismo concepto musical."
+        "text": "Dellafuente ha vuelto a hacer honor al lema que inunda sus redes sociales: «Música Folklórica Atemporal». El artista granadino ha creado un conjunto de costumbres tradicionales y populares con la fusión de géneros que ha generado en este álbum y ha creado una identidad cultural propia que traspasa las fronteras de Andalucía, las diferentes tribus urbanas, el flamenco, la poesía o incluso la moda, con su marca DELLAFUENTE F.C. El cantante armillero ha vuelto a derramar todos sus sentimientos en un disco que ha roto los esquemas de la música urbana al fusionar el flamenco, el techno o el reguetón. Canciones como «Malicia», donde mezcla el flamenco con el techno, el deep house o el trance, o «13 Preguntas», en la que combina el flamenco con el reguetón, son una brisa de verano refrescante y revolucionaria para una escena urbana encasillada muchas veces en un mismo concepto musical."
       },
       {
         "type": "p",
@@ -1207,7 +1208,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Con ‘Torii Yama’ los fans ansían que Dellafuente vuelva a los escenarios tras el parón de los últimos meses y anuncie una nueva gira de conciertos y festivales para promocionar el álbum y poder disfrutar de su trabajo más completo hasta la fecha, sin duda candidato a mejor disco del año por calidad y contenido. Con producciones de este nivel, Dellafuente dejará un legado sempiterno en la música española al mismo grado que el pueblo tartésico lo dejó en la cultura de la Península Ibérica."
+        "text": "Con «Torii Yama» los fans ansían que Dellafuente vuelva a los escenarios tras el parón de los últimos meses y anuncie una nueva gira de conciertos y festivales para promocionar el álbum y poder disfrutar de su trabajo más completo hasta la fecha, sin duda candidato a mejor disco del año por calidad y contenido. Con producciones de este nivel, Dellafuente dejará un legado sempiterno en la música española al mismo grado que el pueblo tartésico lo dejó en la cultura de la Península Ibérica."
       }
     ]
   },
@@ -1222,7 +1223,8 @@ const PROJECTS = [
     "formatLabel": "Crónica",
     "coverUrl": "assets/elekaese/maikel-delacalle-cronica.jpg",
     "coverPos": "50% 24%",
-    "coverAlt": "Maikel Delacalle en directo en la Sala Paqui bajo focos violeta y azul",
+    "coverAlt": "Maikel Delacalle en directo en la Sala Paqui bajo focos violeta y azul (foto: FanFestiventos)",
+    "photoCredit": "Foto: FanFestiventos",
     "heroFit": "contain",
     "title": "Maikel Delacalle conquista la capital: «El público de Madrid es mi favorito»",
     "subtitle": "El cantante canario hace <em>sold out</em> y devuelve el R&B a la escena urbana madrileña",
@@ -1240,47 +1242,47 @@ const PROJECTS = [
     "blocks": [
       {
         "type": "p",
-        "text": "«Voy a decir una cosa que no he dicho nunca, el público de Madrid es mi favorito”, afirmó Maikel a mitad de concierto, después de que casi 1.000 fans le hiciesen sentir como en casa."
+        "text": "«Voy a decir una cosa que no he dicho nunca, el público de Madrid es mi favorito», afirmó Maikel a mitad de concierto, después de que casi 1.000 fans le hiciesen sentir como en casa."
       },
       {
         "type": "p",
-        "text": "Horas antes, a las siete de la tarde de una noche fría de jueves 29 de febrero, con 10 grados de temperatura ambiente, casi 1.000 personas rodeaban la Sala Paqui, al lado del icónico Teatro Barceló de Madrid, situado en pleno centro de la capital española. El final de la cola para entrar a ver al cantante canario se situaba a una manzana del local de conciertos. Se notaban las ganas en el ambiente por ver al cantante tinerfeño en su primer show de la gira Códigos. Desde antes de la pandemia de COVID-19 no actuaba en una sala madrileña, cuando presentó su EP Calle y Fe en la Sala La Riviera cuatro años atrás. Ahora, ha colgado el cartel de “no hay más entradas” para presenciar en directo su nuevo álbum Códigos, en el que el de San Isidro ha vuelto a sus orígenes con un sonido R&B contemporáneo."
+        "text": "Horas antes, a las siete de la tarde de una noche fría de jueves 29 de febrero, con 10 grados de temperatura ambiente, casi 1.000 personas rodeaban la Sala Paqui, al lado del icónico Teatro Barceló de Madrid, situado en pleno centro de la capital española. El final de la cola para entrar a ver al cantante canario se situaba a una manzana del local de conciertos. Se notaban las ganas en el ambiente por ver al cantante tinerfeño en su primer show de la gira <em>Códigos</em>. Desde antes de la pandemia de COVID-19 no actuaba en una sala madrileña, cuando presentó su EP <em>Calle y Fe</em> en la Sala La Riviera cuatro años atrás. Ahora, ha colgado el cartel de «no hay más entradas» para presenciar en directo su nuevo álbum <em>Códigos</em>, en el que el de San Isidro ha vuelto a sus orígenes con un sonido R&B contemporáneo."
       },
       {
         "type": "p",
-        "text": "El ambiente era heterogéneo, desde chicas “pijas” hasta chicos jóvenes con camisetas del cantante 2Pac y pantalones anchos. También había padres con sus hijas pequeñas subidas a los hombros o niñas de 8 años bailando las canciones de Maikel Delacalle. Si de algo puede estar orgulloso Maikel es de haber creado una subcultura singular que unifica las identidades de diversas tribus urbanas con una estética única. Su música incorpora elementos del rhythm and blues contemporáneo, hip hop, <em>dancehall</em> y reguetón, que enamoran a varias generaciones, y ha creado una comunidad unida que desafía las etiquetas."
+        "text": "El ambiente era heterogéneo, desde chicas «pijas» hasta chicos jóvenes con camisetas del cantante 2Pac y pantalones anchos. También había padres con sus hijas pequeñas subidas a los hombros o niñas de 8 años bailando las canciones de Maikel Delacalle. Si de algo puede estar orgulloso Maikel es de haber creado una subcultura singular que unifica las identidades de diversas tribus urbanas con una estética única. Su música incorpora elementos del rhythm and blues contemporáneo, hip hop, <em>dancehall</em> y reguetón, que enamoran a varias generaciones, y ha creado una comunidad unida que desafía las etiquetas."
       },
       {
         "type": "p",
-        "text": "Pronto ese frío vivido en la cola se transformaría en hora y media de calor intenso de fans arropando al cantante tinerfeño, haciéndole sentir el clima y el apoyo que viviría en su isla tropical. Poco más tarde de las nueve de la noche comenzaría un show inolvidable. Los fans coreaban el nombre de Maikel mientras se proyectaba en la pantalla del escenario un resumen con los momentos más emotivos de sus conciertos, destacando las imágenes de las fans llorando emocionadas mientras cantaban sus canciones. Melodías producidas por el teclista, el guitarrista y el batería de la banda de Delacalle situada en el escenario acompañaban la instrumental del vídeo; hasta que se escuchó de fondo: “¿Madrid tiene los códigos o no?”. La Sala Paqui se cayó y Maikel apareció cantando la canción que da nombre al álbum. Con su característico pelo teñido de rubio, un pañuelo beige en la frente, una chaqueta negra agujereada que dejaba su torso descubierto y sus icónicas gafas negras, el rapero representaba su estilo dentro de la cultura suburbana que ha creado."
+        "text": "Pronto ese frío vivido en la cola se transformaría en hora y media de calor intenso de fans arropando al cantante tinerfeño, haciéndole sentir el clima y el apoyo que viviría en su isla tropical. Poco más tarde de las nueve de la noche comenzaría un show inolvidable. Los fans coreaban el nombre de Maikel mientras se proyectaba en la pantalla del escenario un resumen con los momentos más emotivos de sus conciertos, destacando las imágenes de las fans llorando emocionadas mientras cantaban sus canciones. Melodías producidas por el teclista, el guitarrista y el batería de la banda de Delacalle situada en el escenario acompañaban la instrumental del vídeo; hasta que se escuchó de fondo: «¿Madrid tiene los códigos o no?». La Sala Paqui se cayó y Maikel apareció cantando la canción que da nombre al álbum. Con su característico pelo teñido de rubio, un pañuelo beige en la frente, una chaqueta negra agujereada que dejaba su torso descubierto y sus icónicas gafas negras, el rapero representaba su estilo dentro de la cultura suburbana que ha creado."
       },
       {
         "type": "p",
-        "text": "En ‘I like it’ apareció por sorpresa en escena Eva Ruiz. La cantante de soul de Lanzarote, que se dio a conocer por su participación en el programa La voz kids, impresionó al público con sus coros y su timbre de voz. En ‘Como antes’, “una de mis canciones preferidas”, We$t Dubai acompañó a un Maikel que firmaba pancartas a los fans del público y se colgaba al cuello una bufanda de Canarias."
+        "text": "En «I Like It» apareció por sorpresa en escena Eva Ruiz. La cantante de soul de Lanzarote, que se dio a conocer por su participación en el programa <em>La Voz Kids</em>, impresionó al público con sus coros y su timbre de voz. En «Como antes», «una de mis canciones preferidas», We$t Dubai acompañó a un Maikel que firmaba pancartas a los fans del público y se colgaba al cuello una bufanda de Canarias."
       },
       {
         "type": "p",
-        "text": "Entonces, llegó el momento más esperado de la noche, cuando sonó ‘Or Nah’, la versión en español que el rapero subió a YouTube en 2016 y que lo lanzó al estrellato de la música. Y todo el cariño del público fue devuelto con creces por el artista. Maikel se acercó a los fans y comenzó a lanzarles besos y a ofrecerles el micrófono para cantar con él."
+        "text": "Entonces, llegó el momento más esperado de la noche, cuando sonó «Or Nah», la versión en español que el rapero subió a YouTube en 2016 y que lo lanzó al estrellato de la música. Y todo el cariño del público fue devuelto con creces por el artista. Maikel se acercó a los fans y comenzó a lanzarles besos y a ofrecerles el micrófono para cantar con él."
       },
       {
         "type": "p",
-        "text": "“Yo siempre he sido un chaval que cantaba en el coche y grabé esta canción con un móvil”. “Si yo en mi peor momento pude hacer esto y llegar adonde estoy, cualquiera de ustedes también”, afirmaba mirando al público emocionado, mientras se escuchaba ‘No quiero llorar’."
+        "text": "«Yo siempre he sido un chaval que cantaba en el coche y grabé esta canción con un móvil». «Si yo en mi peor momento pude hacer esto y llegar adonde estoy, cualquiera de ustedes también», afirmaba mirando al público emocionado, mientras se escuchaba «No quiero llorar»."
       },
       {
         "type": "p",
-        "text": "Con ‘Room 302’, la Sala Paqui comenzó a temblar. Delacalle subió al escenario a una niña y cantaron juntos la canción intercambiando el micrófono y varios bailes. “¿Quién te regaló esas gafas tan bonitas que llevas puestas?”, dijo Maikel. “El mejor cantante del mundo”, respondió la niña con una sonrisa de oreja a oreja. “Un ruido fuerte para la princesa”, finalizó Delacalle; y la sala elevó los decibelios al máximo."
+        "text": "Con «Room 302», la Sala Paqui comenzó a temblar. Delacalle subió al escenario a una niña y cantaron juntos la canción intercambiando el micrófono y varios bailes. «¿Quién te regaló esas gafas tan bonitas que llevas puestas?», dijo Maikel. «El mejor cantante del mundo», respondió la niña con una sonrisa de oreja a oreja. «Un ruido fuerte para la princesa», finalizó Delacalle; y la sala elevó los decibelios al máximo."
       },
       {
         "type": "p",
-        "text": "Con ‘QTPASO’, el cantante canario demostró todo su talento para la improvisación y le dedicó un ruido fuerte a toda su gente de Añaza localizada en los balcones. “Chacho te acuerdas ese pibe de canarias”, «los que son como yo», cantaba mientras sonaba ‘MP6’ y señalaba a sus familiares y amigos situados en la zona VIP."
+        "text": "Con «QTPASO», el cantante canario demostró todo su talento para la improvisación y le dedicó un ruido fuerte a toda su gente de Añaza localizada en los balcones. «Chacho, te acuerdas ese pibe de Canarias», «los que son como yo», cantaba mientras sonaba «MP6» y señalaba a sus familiares y amigos situados en la zona VIP."
       },
       {
         "type": "p",
-        "text": "Finalmente, y para desilusión de los presentes en la sala, llegó la recta final del show. Pero antes, Maikel quiso tener un último detalle con sus fans y les preguntó cuál era la última canción que querían vivir, mientras se hacía una foto con sus seguidores y espetando un “yo soy más «real» que ese «BeReal»”. ‘Condiciones’ fue la elección de un público entregado desde el minuto uno del concierto."
+        "text": "Finalmente, y para desilusión de los presentes en la sala, llegó la recta final del show. Pero antes, Maikel quiso tener un último detalle con sus fans y les preguntó cuál era la última canción que querían vivir, mientras se hacía una foto con sus seguidores y espetando un «yo soy más “real” que ese “BeReal”». «Condiciones» fue la elección de un público entregado desde el minuto uno del concierto."
       },
       {
         "type": "p",
-        "text": "Cuando todo parecía finalizado y la gente se preguntaba por qué no cantaba su canción más icónica, apareció fugazmente el rapero para cantar ‘Mi Nena Remix’ y terminar el concierto. Pero antes, quiso agradecer que el público presenciase un show diferente, tras muchos meses de ensayos; le dedicó un corazón y una reverencia a toda la sala y, un “saca buenas notas” a su mayor fan, la niña que salió al escenario a cantar ‘Room 302’."
+        "text": "Cuando todo parecía finalizado y la gente se preguntaba por qué no cantaba su canción más icónica, apareció fugazmente el rapero para cantar «Mi Nena Remix» y terminar el concierto. Pero antes, quiso agradecer que el público presenciase un show diferente, tras muchos meses de ensayos; le dedicó un corazón y una reverencia a toda la sala y, un «saca buenas notas» a su mayor fan, la niña que salió al escenario a cantar «Room 302»."
       },
       {
         "type": "p",
@@ -1310,7 +1312,7 @@ const PROJECTS = [
       {
         "label": "Página 61",
         "src": "assets/diseno/rb-magazine-p61.jpg",
-        "alt": "R&B Magazine, junio 2020, página 61: proceso en Adobe Photoshop y maqueta de vinilo de Aleluya"
+        "alt": "R&B Magazine, junio 2020, página 61: proceso en Adobe Photoshop y maqueta de vinilo de «Aleluya»"
       }
     ],
     "tools": [
@@ -1424,8 +1426,8 @@ const COVER_META = {
   2: { pill: "Atresmedia" },
   3: { pill: "Globomedia" },
   4: { pill: "EVS LSM XT" },
-  5: { pill: "GV Kahuna" },
-  6: { pill: "HRC Playout" },
+  5: { pill: "GV Kahuna Maverik" },
+  6: { pill: "HRC Playout CG" },
   7: { pill: "Pixel art 2D" },
   8: { pill: "Identidad visual" },
   9: { pill: "Iluminación 3D" },
@@ -1455,7 +1457,15 @@ function renderNetflixRails() {
       .map((project) => {
         const isAudio = project.mediaType === "audio";
         const isArticle = project.mediaType === "article";
+        const isEmbeddedArticle = isArticle && Array.isArray(project.blocks) && project.blocks.length > 0;
         const isDesign = project.mediaType === "design";
+        const mediaActionLabel = isEmbeddedArticle
+          ? "Leer artículo"
+          : isArticle
+          ? "Leer resumen"
+          : isDesign
+          ? "Ver diseño"
+          : "Reproducir";
         const safeTitle = escapeHtml(stripEm(project.title));
         const cardTitleHtml = formatInlineEm(project.title);
 
@@ -1476,8 +1486,8 @@ function renderNetflixRails() {
               class="nf-circle-btn nf-play-btn${isArticle || isDesign ? " nf-read-btn" : ""}"
               data-action="media"
               data-project-id="${project.id}"
-              aria-label="${isArticle ? "Leer resumen" : isDesign ? "Ver diseño" : "Reproducir"}: ${safeTitle}"
-              title="${isArticle ? "Leer resumen" : isDesign ? "Ver diseño" : "Reproducir"}"
+              aria-label="${mediaActionLabel}: ${safeTitle}"
+              title="${mediaActionLabel}"
             >
               ${
                 isArticle
@@ -1504,7 +1514,7 @@ function renderNetflixRails() {
         );
         const coverThemeClass = escapeHtml(meta.artTheme || project.programTheme || "la-hora");
         const recognitionChip = project.recognitionBadge
-          ? `<span class="nf-article-award-chip" title="${escapeHtml(project.recognitionNote || project.recognitionBadge)}">★ Reconocida</span>`
+          ? `<span class="nf-article-award-chip" title="${escapeHtml(stripEm(project.recognitionNote || project.recognitionBadge))}">★ Reconocida</span>`
           : "";
         const articleCoverUrl = project.coverUrl || meta.cover || "";
         const articleCoverPos = project.coverPos || meta.coverPos || "50% 35%";
@@ -1547,7 +1557,7 @@ function renderNetflixRails() {
                   <div class="nf-audio-meta">
                     <div class="nf-audio-text-block">
                       <span class="nf-audio-kicker">${escapeHtml(meta.eyebrow || `Capítulo ${project.episodeNumber || ""}`)}</span>
-                      <h3 class="nf-audio-title">${escapeHtml(project.shortTitle || project.title)}</h3>
+                      <h3 class="nf-audio-title">${formatInlineEm(project.shortTitle || project.title)}</h3>
                     </div>
                     ${cardActionsHtml}
                   </div>
@@ -1994,10 +2004,27 @@ function setActiveSection(sectionId, instant = false) {
   }
 }
 
-function navigateToSection(sectionId) {
-  activeSheetRailCat = null;
+function navigateToSection(sectionId, options = {}) {
+  const { skipHistory = false } = options;
+  if (sectionId !== "portfolio") {
+    activeSheetRailCat = null;
+  }
+  lastKnownSectionId = sectionId || "inicio";
   setActiveSection(sectionId, false);
   closeBottomSheet(false, true);
+  if (!skipHistory && window.history && typeof window.history.pushState === "function") {
+    const targetUrl = getSectionRoutePath(sectionId);
+    try {
+      const currentComparable = IS_HTTP_ORIGIN
+        ? `${window.location.pathname}${window.location.hash}`
+        : window.location.hash || "#";
+      if (currentComparable !== targetUrl) {
+        window.history.pushState({ cdSection: sectionId }, "", targetUrl);
+      }
+    } catch (_) {
+      // Ignore restricted history contexts
+    }
+  }
 
   isProgrammaticScroll = true;
   clearTimeout(programmaticScrollTimer);
@@ -2381,30 +2408,259 @@ const headerContactBtn = document.getElementById("headerContactBtn");
 const glassToast = document.getElementById("glassToast");
 let toastTimeout = null;
 
-async function copyEmailWithToast(email = "carlosdelgadocanela@gmail.com") {
+function showGlassToast(message, durationMs = 2800, options = {}) {
+  if (!glassToast) return;
+  const isError = Boolean(options.isError);
+  glassToast.textContent = message;
+  glassToast.classList.toggle("is-error", isError);
+  glassToast.hidden = false;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    glassToast.hidden = true;
+    glassToast.textContent = "";
+    glassToast.classList.remove("is-error");
+  }, durationMs);
+}
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // Fallback below
+    }
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.top = "-9999px";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  let copied = false;
   try {
-    await navigator.clipboard.writeText(email);
-  } catch {
-    const temp = document.createElement("textarea");
-    temp.value = email;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand("copy");
+    copied = document.execCommand("copy");
+  } catch (_) {
+    copied = false;
+  } finally {
     document.body.removeChild(temp);
   }
+  return copied;
+}
 
-  if (glassToast) {
-    glassToast.textContent = `Correo copiado: ${email}`;
-    glassToast.hidden = false;
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      glassToast.hidden = true;
-    }, 2800);
+async function copyTextWithToast(text, successMessage, errorMessage) {
+  const copied = await copyTextSafe(text);
+  if (copied) {
+    showGlassToast(successMessage, 2800);
+  } else {
+    showGlassToast(
+      errorMessage || "No se pudo copiar automáticamente.",
+      3400,
+      { isError: true }
+    );
   }
+  return copied;
+}
+
+function copyEmailWithToast(email = "carlosdelgadocanela@gmail.com") {
+  return copyTextWithToast(
+    email,
+    `Correo copiado: ${email}`,
+    `No se pudo copiar. Correo: ${email}`
+  );
+}
+
+// Clean SPA routing (HTTP/HTTPS) with slug URLs and safe file:// hash fallback
+const IS_HTTP_ORIGIN =
+  window.location.protocol === "http:" || window.location.protocol === "https:";
+const SECTION_TO_ROUTE = {
+  inicio: "",
+  portfolio: "portfolio",
+  trayectoria: "trayectoria",
+  herramientas: "herramientas",
+  certificaciones: "formacion"
+};
+const ROUTE_TO_SECTION = {
+  "": "inicio",
+  inicio: "inicio",
+  portfolio: "portfolio",
+  trayectoria: "trayectoria",
+  herramientas: "herramientas",
+  formacion: "certificaciones",
+  "formación": "certificaciones",
+  certificaciones: "certificaciones"
+};
+
+function computeAppBasePath() {
+  if (!IS_HTTP_ORIGIN) return "/";
+  let p = window.location.pathname || "/";
+  try {
+    p = decodeURIComponent(p);
+  } catch (_) {}
+  p = p.replace(
+    /\/(inicio|portfolio|trayectoria|herramientas|formacion|formación|certificaciones|proyecto(?:\/.*)?)\/?$/i,
+    "/"
+  );
+  if (!p.endsWith("/")) {
+    p = p.replace(/[^/]*$/, "");
+  }
+  return p || "/";
+}
+
+const APP_BASE_PATH = computeAppBasePath();
+
+function slugifyProjectTitle(rawTitle, fallbackId) {
+  const clean = stripEm(rawTitle || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[«»"'“”‘’¿?¡!·:;,()\[\]{}]/g, " ")
+    .replace(/&/g, " y ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (!clean) return `proyecto-${fallbackId}`;
+  if (clean.length <= 72) return clean;
+  const trimmed = clean.slice(0, 72);
+  const cut = trimmed.lastIndexOf("-");
+  return (cut > 24 ? trimmed.slice(0, cut) : trimmed).replace(/-+$/g, "");
+}
+
+const PROJECT_BY_SLUG = new Map();
+PROJECTS.forEach((p) => {
+  let baseSlug = slugifyProjectTitle(p.shortTitle || p.title, p.id);
+  if (PROJECT_BY_SLUG.has(baseSlug)) {
+    baseSlug = `${baseSlug}-${p.id}`;
+  }
+  p.slug = baseSlug;
+  PROJECT_BY_SLUG.set(baseSlug, p);
+});
+
+let lastKnownSectionId = "inicio";
+
+function getSectionRoutePath(sectionId) {
+  const route = SECTION_TO_ROUTE[sectionId];
+  if (route === undefined) return APP_BASE_PATH;
+  if (!IS_HTTP_ORIGIN) return sectionId === "inicio" ? "#" : `#${route || "inicio"}`;
+  return route ? `${APP_BASE_PATH}${route}` : APP_BASE_PATH;
+}
+
+function getProjectRoutePath(project) {
+  const slug = project?.slug || `proyecto-${Number(project?.id || 0)}`;
+  if (!IS_HTTP_ORIGIN) return `#proyecto-${slug}`;
+  return `${APP_BASE_PATH}proyecto/${encodeURIComponent(slug)}`;
+}
+
+function getProjectShareUrl(project) {
+  if (!project) return window.location.href;
+  if (IS_HTTP_ORIGIN && window.location.origin && window.location.origin !== "null") {
+    return `${window.location.origin}${getProjectRoutePath(project)}`;
+  }
+  return `${window.location.href.split("#")[0]}#proyecto-${encodeURIComponent(project.slug || project.id)}`;
+}
+
+function copyProjectLinkWithToast(projectId) {
+  const project = PROJECTS.find((p) => p.id === Number(projectId));
+  if (!project) return Promise.resolve(false);
+  const shareUrl = getProjectShareUrl(project);
+  return copyTextWithToast(
+    shareUrl,
+    "Enlace del proyecto copiado",
+    "No se pudo copiar el enlace del proyecto."
+  );
+}
+
+function shareProjectToInstagram(projectId) {
+  const project = PROJECTS.find((p) => p.id === Number(projectId));
+  if (!project) return;
+  const shareUrl = getProjectShareUrl(project);
+  const shareTitle = `${stripEm(project.title)} · Carlos Delgado`;
+  const shareText = `${shareTitle} — ${shareUrl}`;
+
+  if (navigator.share) {
+    navigator
+      .share({ title: shareTitle, text: shareTitle, url: shareUrl })
+      .catch((err) => {
+        if (err && err.name === "AbortError") return;
+        copyTextWithToast(
+          shareText,
+          "Enlace copiado. Pégalo en Instagram DM o Historias.",
+          "No se pudo copiar el enlace."
+        );
+      });
+    return;
+  }
+
+  copyTextWithToast(
+    shareUrl,
+    "Enlace copiado. Pégalo en un DM o en Historias de Instagram.",
+    "No se pudo copiar el enlace."
+  );
+  window.open("https://www.instagram.com/direct/inbox/", "_blank", "noopener,noreferrer");
+}
+
+function buildCopyLinkChipHtml(projectId) {
+  const project = PROJECTS.find((p) => p.id === Number(projectId));
+  if (!project) return "";
+  const shareUrl = getProjectShareUrl(project);
+  const shareText = `${stripEm(project.title)} · Carlos Delgado`;
+  const encUrl = encodeURIComponent(shareUrl);
+  const encText = encodeURIComponent(shareText);
+  const waHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+  const xHref = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+  const liHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+
+  return `
+    <button type="button" class="platform-chip platform-chip-copy" data-copy-project-link="${Number(project.id)}" aria-label="Copiar enlace directo de este proyecto">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>Copiar enlace</span>
+    </button>
+    <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-wa" aria-label="Compartir en WhatsApp">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <button type="button" class="platform-chip platform-chip-share platform-chip-ig" data-share-instagram="${Number(project.id)}" aria-label="Compartir en Instagram DM o Historias" title="Compartir en Instagram DM o Historias">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      <span>Instagram</span>
+    </button>
+    <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-x" aria-label="Compartir en X">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <span>X</span>
+    </a>
+    <a href="${liHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-li" aria-label="Compartir en LinkedIn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a href="${fbHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-fb" aria-label="Compartir en Facebook">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+      <span>Facebook</span>
+    </a>
+  `;
 }
 
 headerContactBtn?.addEventListener("click", () => {
   copyEmailWithToast(headerContactBtn.dataset.email || "carlosdelgadocanela@gmail.com");
+});
+
+const modalExternalLinksDelegateTarget = document.getElementById("modalExternalLinks");
+modalExternalLinksDelegateTarget?.addEventListener("click", (e) => {
+  const copyBtn = e.target.closest("[data-copy-project-link]");
+  if (copyBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const projectId = Number(copyBtn.getAttribute("data-copy-project-link"));
+    if (projectId) copyProjectLinkWithToast(projectId);
+    return;
+  }
+  const igBtn = e.target.closest("[data-share-instagram]");
+  if (igBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const projectId = Number(igBtn.getAttribute("data-share-instagram"));
+    if (projectId) shareProjectToInstagram(projectId);
+  }
 });
 
 // ==========================================================================
@@ -3000,7 +3256,7 @@ function renderSpotifyEpisodeEmbed(project) {
   const embedSrc = isDark && !baseUrl.includes("theme=") ? `${baseUrl}&theme=0` : baseUrl;
   const coverSrc = escapeHtml(project.coverUrl || project.fallbackCoverUrl || "assets/podcast/ep1.jpg");
   const safeTitle = escapeHtml(stripEm(project.title));
-  const safeShortTitle = escapeHtml(project.shortTitle || project.title);
+  const safeShortTitle = escapeHtml(stripEm(project.shortTitle || project.title));
   const safeDur = escapeHtml(project.durationLabel || "");
   const safeSpotifyUrl = escapeHtml(project.spotifyUrl || "https://open.spotify.com");
 
@@ -3336,6 +3592,7 @@ function renderArticlePreview(project) {
               style="object-position: ${escapeHtml(project.coverPos || "50% 35%")};"
               decoding="async"
             />
+            ${project.photoCredit ? `<figcaption class="article-reader-credit">${escapeHtml(project.photoCredit)}</figcaption>` : ""}
           </figure>
         `
       : "";
@@ -3347,7 +3604,7 @@ function renderArticlePreview(project) {
               <span class="article-reader-proof-badge">★ Reconocimiento del artista</span>
               ${project.recognitionCaption ? `<figcaption class="article-reader-proof-caption">${escapeHtml(project.recognitionCaption)}</figcaption>` : ""}
             </div>
-            <a class="article-reader-proof-link" data-lightbox-src="${escapeHtml(project.recognitionImage)}" data-lightbox-title="Reconocimiento del artista · ${escapeHtml(project.program || project.sourceOutlet || "ELEKAESE")}" data-lightbox-alt="${escapeHtml(stripEm(project.recognitionAlt || project.recognitionNote || project.title))}" href="${escapeHtml(project.recognitionImage)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura a tamaño completo: ${escapeHtml(project.recognitionAlt || project.recognitionNote || project.title)}">
+            <a class="article-reader-proof-link" data-lightbox-src="${escapeHtml(project.recognitionImage)}" data-lightbox-title="Reconocimiento del artista · ${escapeHtml(project.program || project.sourceOutlet || "ELEKAESE")}" data-lightbox-alt="${escapeHtml(stripEm(project.recognitionAlt || project.recognitionNote || project.title))}" href="${escapeHtml(project.recognitionImage)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura a tamaño completo: ${escapeHtml(stripEm(project.recognitionAlt || project.recognitionNote || project.title))}">
               <img
                 class="article-reader-proof-img"
                 src="${escapeHtml(project.recognitionImage)}"
@@ -3431,6 +3688,7 @@ function renderArticlePreview(project) {
         <h4 class="article-preview-headline">${formatInlineEm(project.title)}</h4>
         ${bulletsHtml}
         ${project.excerpt ? `<p class="article-preview-excerpt">${formatInlineEm(project.excerpt)}</p>` : ""}
+        ${project.description ? `<p class="article-preview-context">${formatInlineEm(project.description)}</p>` : ""}
         <div class="article-preview-actions">
           <a href="${escapeHtml(project.rtveUrl)}" target="_blank" rel="noopener noreferrer" class="article-preview-cta">
             <span>Leer artículo en RNE Audio</span>
@@ -3593,18 +3851,36 @@ function resetModalGestureProps() {
 
 function syncHistoryOnOverlayOpen(overlayType, projectId = null, replace = false) {
   if (!window.history || typeof window.history.pushState !== "function") return;
+  const project =
+    overlayType === "project"
+      ? PROJECTS.find((p) => p.id === Number(projectId))
+      : null;
   const statePayload =
     overlayType === "project"
-      ? { cdOverlay: "project", projectId: Number(projectId) }
-      : { cdOverlay: "sheet" };
-  const hashTarget =
-    overlayType === "project" ? `#proyecto-${Number(projectId)}` : "#menu";
+      ? {
+          cdOverlay: "project",
+          projectId: Number(projectId),
+          slug: project?.slug || "",
+          returnSection: lastKnownSectionId || "inicio"
+        }
+      : { cdOverlay: "sheet", returnSection: lastKnownSectionId || "inicio" };
+  const targetUrl =
+    overlayType === "project"
+      ? project
+        ? getProjectRoutePath(project)
+        : `#proyecto-${Number(projectId)}`
+      : IS_HTTP_ORIGIN
+      ? `${window.location.pathname}${window.location.search}#menu`
+      : "#menu";
 
   try {
+    if (overlayType === "project" && project) {
+      document.title = `${stripEm(project.title)} · Carlos Delgado`;
+    }
     if (replace || window.history.state?.cdOverlay === overlayType) {
-      window.history.replaceState(statePayload, "", hashTarget);
+      window.history.replaceState(statePayload, "", targetUrl);
     } else {
-      window.history.pushState(statePayload, "", hashTarget);
+      window.history.pushState(statePayload, "", targetUrl);
     }
   } catch (_) {
     // Ignore restricted history contexts (e.g. file://)
@@ -3612,15 +3888,39 @@ function syncHistoryOnOverlayOpen(overlayType, projectId = null, replace = false
 }
 
 function syncHistoryOnOverlayClose(overlayType, fromPopstate = false) {
+  if (overlayType === "project") {
+    document.title = "Carlos Delgado";
+  }
   if (fromPopstate || !window.history) return;
+  const fallbackUrl = getSectionRoutePath(
+    window.history.state?.returnSection || lastKnownSectionId || "inicio"
+  );
   if (window.history.state?.cdOverlay === overlayType) {
     try {
       window.history.back();
     } catch (_) {
-      // Fallback hash cleanup
-      if (window.location.hash) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
+      try {
+        window.history.replaceState(
+          { cdSection: lastKnownSectionId || "inicio" },
+          "",
+          fallbackUrl
+        );
+      } catch (__) {}
+    }
+  } else if (
+    (overlayType === "project" &&
+      (/^#proyecto-[a-z0-9-]+$/i.test(window.location.hash) ||
+        /\/proyecto\/[^/]+\/?$/i.test(window.location.pathname))) ||
+    (overlayType === "sheet" && window.location.hash === "#menu")
+  ) {
+    try {
+      window.history.replaceState(
+        { cdSection: lastKnownSectionId || "inicio" },
+        "",
+        fallbackUrl
+      );
+    } catch (_) {
+      // Ignore restricted history contexts (e.g. file://)
     }
   }
 }
@@ -3691,11 +3991,11 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
       }
       modalPrevBtn?.setAttribute(
         "aria-label",
-        `Anterior en ${catObj?.title || "raíl"}: ${prevItem.title}`
+        `Anterior en ${catObj?.title || "raíl"}: ${stripEm(prevItem.title)}`
       );
       modalNextBtn?.setAttribute(
         "aria-label",
-        `Siguiente en ${catObj?.title || "raíl"}: ${nextItem.title}`
+        `Siguiente en ${catObj?.title || "raíl"}: ${stripEm(nextItem.title)}`
       );
     }
   }
@@ -3709,27 +4009,38 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
     hideSpotifyEmbedHost(true);
   }
 
+  const copyLinkChipHtml = buildCopyLinkChipHtml(project.id);
+  modalExternalLinks.hidden = false;
   if (isAudioProject) {
-    modalExternalLinks.hidden = false;
-    modalExternalLinks.innerHTML = buildAudioPlatformsHtml(project);
+    modalExternalLinks.innerHTML = `
+      ${buildAudioPlatformsHtml(project)}
+      <div class="modal-share-row">${copyLinkChipHtml}</div>
+    `;
   } else if (isArticleProject) {
     if (Array.isArray(project.blocks) && project.blocks.length > 0) {
-      modalExternalLinks.innerHTML = "";
-      modalExternalLinks.hidden = true;
+      modalExternalLinks.innerHTML = `<div class="modal-share-row">${copyLinkChipHtml}</div>`;
     } else {
-      modalExternalLinks.hidden = false;
-      modalExternalLinks.innerHTML = buildArticleExternalHtml(project);
+      modalExternalLinks.innerHTML = `
+        <div class="modal-platforms-row">
+          ${buildArticleExternalHtml(project)}
+        </div>
+        <div class="modal-share-row">${copyLinkChipHtml}</div>
+      `;
     }
   } else if (isDesignProject) {
-    modalExternalLinks.hidden = false;
-    modalExternalLinks.innerHTML = buildDesignExternalHtml(project);
-  } else {
-    modalExternalLinks.hidden = false;
     modalExternalLinks.innerHTML = `
-      <a href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" class="platform-chip">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        <span>Ver en YouTube</span>
-      </a>
+      ${buildDesignExternalHtml(project)}
+      <div class="modal-share-row">${copyLinkChipHtml}</div>
+    `;
+  } else {
+    modalExternalLinks.innerHTML = `
+      <div class="modal-platforms-row">
+        <a href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" class="platform-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>Ver en YouTube</span>
+        </a>
+      </div>
+      <div class="modal-share-row">${copyLinkChipHtml}</div>
     `;
   }
 
@@ -4150,7 +4461,7 @@ function closeBottomSheet(fromPopstate = false, skipHistoryBack = false) {
   if (skipHistoryBack) {
     if (window.history?.state?.cdOverlay === "sheet") {
       try {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        window.history.replaceState({ cdSection: lastKnownSectionId || "inicio" }, "", getSectionRoutePath(lastKnownSectionId || "inicio"));
       } catch (_) {}
     }
   } else {
@@ -4324,12 +4635,26 @@ window.addEventListener("popstate", (e) => {
     closeMediaLightbox(true);
     return;
   }
-  if (!modal.hidden && targetOverlay !== "project") {
+  if (targetOverlay === "project" && e.state?.projectId) {
+    const pid = Number(e.state.projectId);
+    if (PROJECTS.some((p) => p.id === pid)) {
+      const triggerCard = document.querySelector(`.nf-card[data-id="${pid}"]`);
+      openProjectModal(pid, "media", triggerCard, { skipHistory: true });
+    }
+    return;
+  }
+  if (targetOverlay === "sheet") {
+    if (!modal.hidden) closeProjectModal(null, true);
+    if (ios27BottomSheet?.hidden) openBottomSheet(true);
+    return;
+  }
+  if (!modal.hidden) {
     closeProjectModal(null, true);
   }
-  if (ios27BottomSheet && !ios27BottomSheet.hidden && targetOverlay !== "sheet") {
+  if (ios27BottomSheet && !ios27BottomSheet.hidden) {
     closeBottomSheet(true);
   }
+  handleRouteNavigation();
 });
 
 function trapFocusInContainer(e, container) {
@@ -4687,12 +5012,97 @@ if ("requestIdleCallback" in window) {
   setTimeout(preloadCriticalLocalAssets, 650);
 }
 
-// Deep-link support for direct project sharing (#proyecto-1 .. #proyecto-215)
-const initialHashMatch = window.location.hash.match(/^#proyecto-(\d+)$/);
-if (initialHashMatch) {
-  const targetProjectId = Number(initialHashMatch[1]);
-  const triggerCard = document.querySelector(`.nf-card[data-id="${targetProjectId}"]`);
-  if (PROJECTS.some((p) => p.id === targetProjectId)) {
-    openProjectModal(targetProjectId, "media", triggerCard, { skipHistory: true });
+// Deep-link support for clean routes (/portfolio, /trayectoria, /herramientas, /formacion, /proyecto/<slug>),
+// legacy hashes (#inicio, #portfolio, #trayectoria, #herramientas, #certificaciones, #proyecto-<id|slug>) and #menu
+const SECTION_HASH_TARGETS = new Set([
+  "inicio",
+  "portfolio",
+  "trayectoria",
+  "herramientas",
+  "certificaciones",
+  "formacion",
+  "formación"
+]);
+
+function resolveProjectFromToken(token) {
+  if (!token) return null;
+  let decoded = token;
+  try {
+    decoded = decodeURIComponent(token);
+  } catch (_) {}
+  if (/^\d+$/.test(decoded)) {
+    const idNum = Number(decoded);
+    return PROJECTS.find((p) => p.id === idNum) || null;
+  }
+  return PROJECT_BY_SLUG.get(decoded.toLowerCase()) || null;
+}
+
+function handleRouteNavigation() {
+  const rawHash = window.location.hash || "";
+  if (rawHash === "#menu") {
+    if (!modal.hidden) closeProjectModal(null, true);
+    if (ios27BottomSheet?.hidden) openBottomSheet(true);
+    return;
+  }
+
+  // 1. Check hash-based project deep links (#proyecto-<id> or #proyecto-<slug>)
+  const hashProjectMatch = rawHash.match(/^#proyecto-([^/]+)$/i);
+  if (hashProjectMatch) {
+    const project = resolveProjectFromToken(hashProjectMatch[1]);
+    if (project) {
+      const triggerCard = document.querySelector(`.nf-card[data-id="${project.id}"]`);
+      openProjectModal(project.id, "media", triggerCard, { skipHistory: true });
+      return;
+    }
+  }
+
+  // 2. Check clean pathname routes (/proyecto/<slug>, /trayectoria, /portfolio, /herramientas, /formacion)
+  if (IS_HTTP_ORIGIN) {
+    let pathname = window.location.pathname || "/";
+    try {
+      pathname = decodeURIComponent(pathname);
+    } catch (_) {}
+    const relPath = pathname.startsWith(APP_BASE_PATH)
+      ? pathname.slice(APP_BASE_PATH.length)
+      : pathname.replace(/^\/+/, "");
+    const cleanRel = relPath.replace(/\/+$/, "").toLowerCase();
+
+    const pathProjectMatch = cleanRel.match(/^proyecto\/([^/]+)$/i);
+    if (pathProjectMatch) {
+      const project = resolveProjectFromToken(pathProjectMatch[1]);
+      if (project) {
+        const triggerCard = document.querySelector(`.nf-card[data-id="${project.id}"]`);
+        openProjectModal(project.id, "media", triggerCard, { skipHistory: true });
+        return;
+      }
+    }
+
+    if (cleanRel && ROUTE_TO_SECTION[cleanRel]) {
+      const secId = ROUTE_TO_SECTION[cleanRel];
+      if (!modal.hidden) closeProjectModal(null, true);
+      if (ios27BottomSheet && !ios27BottomSheet.hidden) closeBottomSheet(true);
+      navigateToSection(secId, { skipHistory: true });
+      return;
+    }
+  }
+
+  // 3. Legacy hash section links (#portfolio, #trayectoria, #herramientas, #certificaciones, #formacion)
+  const rawSection = rawHash.replace(/^#/, "").toLowerCase();
+  if (SECTION_HASH_TARGETS.has(rawSection)) {
+    const mappedSection = ROUTE_TO_SECTION[rawSection] || rawSection;
+    if (!modal.hidden) closeProjectModal(null, true);
+    if (ios27BottomSheet && !ios27BottomSheet.hidden) closeBottomSheet(true);
+    navigateToSection(mappedSection, { skipHistory: true });
+    return;
+  }
+
+  // 4. Root "/" without hash: ensure overlays close if popping back to root
+  if (!rawHash) {
+    lastKnownSectionId = "inicio";
+    if (!modal.hidden) closeProjectModal(null, true);
+    if (ios27BottomSheet && !ios27BottomSheet.hidden) closeBottomSheet(true);
   }
 }
+
+window.addEventListener("hashchange", handleRouteNavigation);
+handleRouteNavigation();

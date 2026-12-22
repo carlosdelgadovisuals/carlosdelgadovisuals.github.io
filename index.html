@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    (function () {
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        var b = document.createElement("base");
+        var bp = location.pathname.replace(/\/(portfolio|trayectoria|herramientas|formacion|formaci%C3%B3n|certificaciones|proyecto(?:\/.*)?)\/?$/i, "/");
+        if (!bp.endsWith("/")) bp = bp.replace(/[^/]*$/, "");
+        b.href = bp || "/";
+        document.head.appendChild(b);
+      }
+    })();
+  </script>
   <title>Carlos Delgado</title>
   <meta name="description" content="Portfolio audiovisual de Carlos Delgado (Madrid): edición broadcast, ayudante de realización en directo, motion graphics, VFX, diseño gráfico, producción sonora y redacción digital en RTVE, Globomedia (The Mediapro Studio) y Atresmedia." />
   <link rel="canonical" href="https://carlosdelgadovisuals.pages.dev/" />
@@ -25,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=68" />
+  <link rel="stylesheet" href="styles.css?v=70" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,7 +74,7 @@
   <!-- DESKTOP & MOBILE FLOATING APPLE LIQUID GLASS HEADER -->
   <header class="site-header">
     <nav class="nav-pill liquid-glass" aria-label="Navegación principal">
-      <a href="#inicio" class="brand" data-nav-target="inicio">
+      <a href="/" class="brand" data-nav-target="inicio">
         <span class="brand-logo" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 1000 1000" fill="none">
             <g fill="currentColor">
@@ -211,7 +222,7 @@
           <button type="button" class="career-trigger" aria-expanded="false">
             <div class="career-main-col">
               <div class="career-top">
-                <span class="year-badge">2026</span>
+                <span class="year-badge">jul.–sept. 2026</span>
                 <h3 class="career-org">RTVE (RNE Audio)</h3>
               </div>
               <p class="career-role">Redactor, realizador y editor de pódcast</p>
@@ -233,7 +244,7 @@
           <button type="button" class="career-trigger" aria-expanded="false">
             <div class="career-main-col">
               <div class="career-top">
-                <span class="year-badge">2025–2026</span>
+                <span class="year-badge">sept. 2025–ene. 2026</span>
                 <h3 class="career-org">Globomedia – The Mediapro Studio</h3>
               </div>
               <p class="career-role">Ayudante de realización y editor de vídeo · <em>El Intermedio</em> (laSexta)</p>
@@ -246,6 +257,7 @@
               <li>Montaje de vídeo diario en <strong>Premiere Pro</strong> y grafismo en <strong>After Effects</strong> y <strong>Photoshop</strong> ajustado al ritmo de emisión en <em>prime time</em>.</li>
               <li>Ingesta, marcaje y gestión de carpetas hacia servidores <strong>EVS LSM XT</strong> mediante <strong>IP Director</strong> para su lanzamiento en directo.</li>
               <li>Soporte preemisión en control y tituladora <strong>HRC Playout CG</strong> (sistema de grafismo de Videoreport), memorias en mezclador <strong>GV Kahuna Maverik</strong> y seguimiento de escaleta.</li>
+              <li>Integración de herramientas de IA generativa (<strong>Runway</strong>, <strong>Adobe Firefly</strong> y <strong>Magnific</strong>) en el flujo real de producción televisiva para apoyo visual, ampliación y acabado de recursos gráficos.</li>
             </ul></div></div>
         </article>
 
@@ -254,7 +266,7 @@
           <button type="button" class="career-trigger" aria-expanded="false">
             <div class="career-main-col">
               <div class="career-top">
-                <span class="year-badge">2024–2025</span>
+                <span class="year-badge">abr. 2024–jun. 2025</span>
                 <h3 class="career-org">ELEKAESE</h3>
               </div>
               <p class="career-role">Periodista multimedia, grafista y editor de vídeo · <em>ELEKAESE Talks</em></p>
@@ -265,8 +277,8 @@
           </button>
           <div class="career-details" aria-hidden="true"><div class="career-details-inner"><ul class="career-bullets">
               <li>Diseño y animación en <strong>After Effects</strong> e <strong>Illustrator</strong> de cabeceras, faldones y paquetes gráficos para identidad de canal audiovisual.</li>
-              <li>Operación de cámara, iluminación en set y postproducción multicámara en <strong>Premiere Pro</strong> y <strong>Audition</strong> para entrevistas y festivales.</li>
-              <li>Cobertura y piezas verticales de alta retención en eventos culturales y musicales (<em>Mercedes-Benz Fashion Week</em>, entrevistas a artistas), con piezas editoriales compartidas por artistas como Dellafuente y Dailos MB en Instagram.</li>
+              <li>Operación de cámara, iluminación en set y posproducción multicámara en <strong>Premiere Pro</strong> y <strong>Audition</strong> para entrevistas y festivales.</li>
+              <li>Cobertura y piezas verticales de alta retención en eventos culturales y musicales (entrevistas a artistas), con artículos editoriales y optimización SEO (<strong>+125 % de tiempo de lectura</strong>) compartidos por artistas como Dellafuente y Dailos MB en Instagram.</li>
             </ul></div></div>
         </article>
 
@@ -286,7 +298,7 @@
           </button>
           <div class="career-details" aria-hidden="true"><div class="career-details-inner"><ul class="career-bullets">
               <li>Despliegue técnico y realización multicámara para el evento institucional de las <em>III Jornadas de Representación Estudiantil</em>.</li>
-              <li>Captación en directo con <strong>Canon EOS R8</strong> y microfonía de cañón <strong>Røde</strong>, junto con producción integral en 360°.</li>
+              <li>Captación en directo con <strong>Canon EOS R8</strong> y microfonía de cañón <strong>RØDE</strong>, junto con producción integral en 360°.</li>
               <li>Montaje exprés en <strong>Premiere Pro</strong>, etalonaje en <strong>DaVinci Resolve</strong> y entrega de cápsulas visuales en plazos inferiores a 24 horas.</li>
             </ul></div></div>
         </article>
@@ -296,7 +308,7 @@
           <button type="button" class="career-trigger" aria-expanded="false">
             <div class="career-main-col">
               <div class="career-top">
-                <span class="year-badge">2023–2025</span>
+                <span class="year-badge">sept. 2023–ago. 2025</span>
                 <h3 class="career-org">Ü Motorsport</h3>
               </div>
               <p class="career-role">Responsable de producción audiovisual y editor de vídeo · Formula Student</p>
@@ -312,12 +324,32 @@
             </ul></div></div>
         </article>
 
-        <!-- 6. ATRESMEDIA -->
+        <!-- 6. RADIO URJC -->
         <article class="career-item">
           <button type="button" class="career-trigger" aria-expanded="false">
             <div class="career-main-col">
               <div class="career-top">
-                <span class="year-badge">2021</span>
+                <span class="year-badge">oct.–dic. 2022</span>
+                <h3 class="career-org">Radio URJC</h3>
+              </div>
+              <p class="career-role">Locución, guion y técnico de mesa de mezclas</p>
+            </div>
+            <span class="career-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="career-details" aria-hidden="true"><div class="career-details-inner"><ul class="career-bullets">
+              <li>Guionización y locución en estudio de espacios radiofónicos, cuidando el ritmo narrativo, la entonación y los tiempos de emisión.</li>
+              <li>Operación en directo de la mesa de mezclas, control de niveles, paso de sintonías y coordinación técnica de entradas durante el programa.</li>
+            </ul></div></div>
+        </article>
+
+        <!-- 7. ATRESMEDIA -->
+        <article class="career-item">
+          <button type="button" class="career-trigger" aria-expanded="false">
+            <div class="career-main-col">
+              <div class="career-top">
+                <span class="year-badge">abr.–jun. 2021</span>
                 <h3 class="career-org">Atresmedia</h3>
               </div>
               <p class="career-role">Realizador, operador de cámara y editor de vídeo · <em>La cultura en la cuerda floja</em></p>
@@ -328,7 +360,7 @@
           </button>
           <div class="career-details" aria-hidden="true"><div class="career-details-inner"><ul class="career-bullets">
               <li>Dirección técnica y montaje integral del proyecto documental <em>La cultura en la cuerda floja</em> hasta la entrega del máster de emisión para Atresmedia.</li>
-              <li>Operación de cámaras Canon DSLR y sin espejo (<em>mirrorless</em>), captación de sonido directo con microfonía Røde y esquemas de iluminación en set.</li>
+              <li>Operación de cámaras Canon DSLR y sin espejo (<em>mirrorless</em>), captación de sonido directo con microfonía RØDE y esquemas de iluminación en set.</li>
               <li>Montaje narrativo en <strong>Premiere Pro</strong>, grafismo y motion graphics en <strong>After Effects</strong>, mezcla en <strong>Audition</strong> y etalonaje <em>broadcast</em> en <strong>DaVinci Resolve</strong>.</li>
             </ul></div></div>
         </article>
@@ -465,6 +497,86 @@
           </div>
           <span>Houdini</span>
         </div>
+
+        <!-- INDESIGN -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe InDesign">
+              <rect width="240" height="240" rx="43" fill="#49021F"/>
+              <text x="120" y="158" text-anchor="middle" fill="#FF3366" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Id</text>
+            </svg>
+          </div>
+          <span>InDesign</span>
+        </div>
+
+        <!-- LIGHTROOM -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe Lightroom">
+              <rect width="240" height="240" rx="43" fill="#001E36"/>
+              <text x="120" y="158" text-anchor="middle" fill="#31A8FF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Lr</text>
+            </svg>
+          </div>
+          <span>Lightroom</span>
+        </div>
+
+        <!-- FINAL CUT PRO -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Final Cut Pro">
+              <defs>
+                <linearGradient id="fcp-bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1E1B4B"/>
+                  <stop offset="50%" stop-color="#7C3AED"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <rect width="240" height="240" rx="43" fill="url(#fcp-bg)"/>
+              <rect x="44" y="64" width="152" height="112" rx="18" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="10"/>
+              <polygon points="44,64 196,64 196,96 44,96" fill="rgba(255,255,255,0.92)"/>
+              <path d="M72 64L56 96M110 64L94 96M148 64L132 96M186 64L170 96" stroke="#4C1D95" stroke-width="10" stroke-linecap="round"/>
+              <polygon points="104,114 148,140 104,166" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span>Final Cut Pro</span>
+        </div>
+
+        <!-- HTML5 -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTML5">
+              <rect width="240" height="240" rx="43" fill="#FFF1EC"/>
+              <path d="M52 40L64 176L120 198L176 176L188 40H52Z" fill="#E34F26"/>
+              <path d="M120 54V184L165 166L174 54H120Z" fill="#EF652A"/>
+              <path d="M120 96H94L92 78H120V62H74L79 112H120V96ZM120 144L100 139L99 124H82L85 152L120 162V144Z" fill="#EBEBEB"/>
+              <path d="M120 96V112H142L140 139L120 144V162L155 152L160 96H120ZM120 62V78H163L165 62H120Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span>HTML5</span>
+        </div>
+
+        <!-- NOTION -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notion">
+              <rect width="240" height="240" rx="43" fill="#F8FAFC" stroke="rgba(17,19,24,0.12)" stroke-width="6"/>
+              <path d="M58 66L156 54L184 74V174L84 188L56 168V66Z" fill="#FFFFFF" stroke="#111318" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M88 94V162M88 94L150 156V88" stroke="#111318" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Notion</span>
+        </div>
+
+        <!-- CELTX -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celtx">
+              <rect width="240" height="240" rx="43" fill="#0F172A"/>
+              <text x="120" y="148" text-anchor="middle" fill="#38BDF8" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">celtx</text>
+            </svg>
+          </div>
+          <span>Celtx</span>
+        </div>
       </div>
 
       <!-- ALIGNED SYMMETRICAL BROADCAST SYSTEMS GRID (5 CORE BROADCAST SYSTEMS) -->
@@ -478,6 +590,8 @@
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Mezclador de realización en directo, memorias DMEM y DVE" data-desc="Mezclador de realización en directo, memorias DMEM y DVE">GV Kahuna Maverik</button>
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Sistema de grafismo y rotulación en directo (Videoreport · Grupo Mediapro)" data-desc="Sistema de grafismo y rotulación en directo (Videoreport · Grupo Mediapro)">HRC Playout CG</button>
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Producción, edición sonora y continuidad radiofónica" data-desc="Producción, edición sonora y continuidad radiofónica">Dalet</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Sistema de gestión de redacción, escaletas y guiones broadcast (Avid)" data-desc="Sistema de gestión de redacción, escaletas y guiones broadcast (Avid)">iNEWS (Avid)</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Soportes, trípodes y estabilización profesional de cámara" data-desc="Soportes, trípodes y estabilización profesional de cámara">Manfrotto</button>
         </div>
         <div id="hwReadout" class="hw-readout" role="tabpanel" aria-live="polite">
           <span class="hw-readout-indicator" aria-hidden="true"></span>
@@ -497,15 +611,15 @@
         <div class="edu-grid">
           <article class="edu-item">
             <div class="edu-top">
-              <span class="year-badge">2026–2027</span>
+              <span class="year-badge">oct. 2026–actualidad</span>
               <h3 class="edu-org">Trazos</h3>
             </div>
-            <p class="edu-role">Máster Profesional en Postproducción Audiovisual y VFX (Nuke, DaVinci Resolve y Houdini)</p>
+            <p class="edu-role">Máster Profesional en Posproducción Audiovisual y VFX (Nuke, DaVinci Resolve y Houdini)</p>
           </article>
 
           <article class="edu-item">
             <div class="edu-top">
-              <span class="year-badge">2021–2026</span>
+              <span class="year-badge">sept. 2021–jun. 2026</span>
               <h3 class="edu-org">Universidad Rey Juan Carlos (URJC)</h3>
             </div>
             <p class="edu-role">Doble Grado en Periodismo y Comunicación Audiovisual</p>
@@ -513,7 +627,7 @@
 
           <article class="edu-item">
             <div class="edu-top">
-              <span class="year-badge">2019–2021</span>
+              <span class="year-badge">sept. 2019–jun. 2021</span>
               <h3 class="edu-org">iFP Grupo Planeta – Atresmedia Formación</h3>
             </div>
             <p class="edu-role">Técnico Superior en Realización de Proyectos Audiovisuales y Espectáculos</p>
@@ -531,7 +645,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
             <div class="cert-text-wrap">
-              <span class="cert-title">Adobe Certified Associate in Visual Effects &amp; Motion Graphics Using After Effects®</span>
+              <span class="cert-title">Adobe Certified Professional in Visual Effects &amp; Motion Graphics Using After Effects®</span>
               <span class="cert-issuer">Adobe</span>
             </div>
           </div>
@@ -541,7 +655,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
             <div class="cert-text-wrap">
-              <span class="cert-title">Adobe Certified Associate in Visual Design Using Photoshop®</span>
+              <span class="cert-title">Adobe Certified Professional in Visual Design Using Photoshop®</span>
               <span class="cert-issuer">Adobe</span>
             </div>
           </div>
@@ -553,6 +667,26 @@
             <div class="cert-text-wrap">
               <span class="cert-title">Certificate of Proficiency TOEIC — Nivel B1 (MCER)</span>
               <span class="cert-issuer">Capman Testing Solutions · Inglés</span>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div class="cert-text-wrap">
+              <span class="cert-title">Inglés — Nivel B2 (MCER)</span>
+              <span class="cert-issuer">Idioma · Competencia profesional</span>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div class="cert-text-wrap">
+              <span class="cert-title">Francés — Nivel B1 (MCER)</span>
+              <span class="cert-issuer">Idioma · Competencia intermedia</span>
             </div>
           </div>
 
@@ -804,6 +938,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=68"></script>
+  <script src="app.js?v=70"></script>
 </body>
 </html>

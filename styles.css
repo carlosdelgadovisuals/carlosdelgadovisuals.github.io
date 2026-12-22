@@ -9928,3 +9928,428 @@ button, a, .nf-card, .hw-pill, .career-item {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   V69: Legibilidad editorial, contraste de portadas, carrusel móvil,
+        crédito fotográfico, contexto RNE, botón «Copiar enlace»,
+        toast de error y accesibilidad de foco (diciembre 2026)
+   ========================================================================== */
+
+/* 1. Portadas de pódcast: fondo controlado y contraste editorial reforzado */
+.nf-audio-cover-wrap::before {
+  filter: blur(22px) brightness(0.52) saturate(1.18) !important;
+}
+
+.nf-audio-cover-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 16, 0.24) 0%,
+    rgba(6, 9, 16, 0.42) 55%,
+    rgba(6, 9, 16, 0.68) 100%
+  ) !important;
+}
+
+.nf-audio-editorial {
+  position: relative;
+  z-index: 2 !important;
+}
+
+.nf-audio-kicker {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.nf-audio-title {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72), 0 4px 16px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* 2. Portadas de artículos: scrim reforzado, hasta 3 líneas y flex estable */
+.nf-article-cover-wrap .nf-article-photo-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 14, 0.22) 0%,
+    rgba(6, 8, 14, 0.08) 38%,
+    rgba(6, 8, 14, 0.58) 70%,
+    rgba(6, 8, 14, 0.88) 100%
+  ) !important;
+}
+
+.nf-article-cover-wrap.has-photo .nf-article-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3 !important;
+  overflow: hidden;
+}
+
+.nf-article-tags {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.nf-card-actions {
+  flex: 0 0 auto !important;
+}
+
+/* 3. Carrusel táctil y legibilidad móvil */
+@media (hover: none), (pointer: coarse) {
+  .rail-track:not(.is-filtered-grid) {
+    grid-auto-columns: 84% !important;
+    padding: 12px 8% 20px !important;
+    scroll-padding-inline: 8% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .nf-circle-btn {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    touch-action: manipulation;
+  }
+
+  .nf-audio-art-frame {
+    max-width: 92px !important;
+    max-height: 92px !important;
+  }
+
+  .nf-audio-title {
+    font-size: 0.85rem !important;
+  }
+
+  .nf-article-title {
+    font-size: 0.84rem !important;
+  }
+}
+
+/* 4. Nuevos bloques V69: contexto RNE, crédito de foto, compartir y toast de error */
+.article-preview-context {
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border-left: 3px solid var(--accent, #0057FF);
+  background: rgba(17, 19, 24, 0.04);
+  color: var(--text-secondary, #374151);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+[data-theme="dark"] .article-preview-context,
+.dark .article-preview-context {
+  border-left-color: #38BDF8;
+  background: rgba(255, 255, 255, 0.05);
+  color: #CBD5E1;
+}
+
+.article-reader-credit {
+  display: block;
+  margin-top: 8px;
+  padding: 0 2px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-secondary, #4B5563);
+  text-align: right;
+}
+
+[data-theme="dark"] .article-reader-credit,
+.dark .article-reader-credit {
+  color: #94A3B8;
+}
+
+.modal-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.modal-external-links > .modal-share-row:first-child {
+  margin-top: 0;
+}
+
+button.platform-chip.platform-chip-copy {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary, #111318);
+  background: rgba(17, 19, 24, 0.05);
+  border: 1px solid rgba(17, 19, 24, 0.14);
+}
+
+button.platform-chip.platform-chip-copy:hover {
+  background: rgba(0, 87, 255, 0.10);
+  border-color: rgba(0, 87, 255, 0.35);
+  color: #0057FF;
+}
+
+[data-theme="dark"] button.platform-chip.platform-chip-copy,
+.dark button.platform-chip.platform-chip-copy {
+  color: #F1F5F9;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] button.platform-chip.platform-chip-copy:hover,
+.dark button.platform-chip.platform-chip-copy:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #7DD3FC;
+}
+
+.glass-toast.is-error {
+  color: #991B1B;
+  background: rgba(254, 242, 242, 0.94);
+  border: 1px solid rgba(220, 38, 38, 0.36);
+  box-shadow: 0 10px 28px rgba(185, 28, 28, 0.16);
+}
+
+[data-theme="dark"] .glass-toast.is-error,
+.dark .glass-toast.is-error {
+  color: #FECACA;
+  background: rgba(69, 10, 10, 0.92);
+  border-color: rgba(248, 113, 113, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.46);
+}
+
+/* 5. Accesibilidad de teclado (:focus-visible) y cabecera flexible en pantallas muy estrechas */
+.filter-pill:focus-visible,
+.sheet-chip:focus-visible,
+.hw-pill:focus-visible,
+.career-trigger:focus-visible,
+.nf-circle-btn:focus-visible,
+.platform-chip:focus-visible {
+  outline: 2px solid #0057FF !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="dark"] .filter-pill:focus-visible,
+[data-theme="dark"] .sheet-chip:focus-visible,
+[data-theme="dark"] .hw-pill:focus-visible,
+[data-theme="dark"] .career-trigger:focus-visible,
+[data-theme="dark"] .nf-circle-btn:focus-visible,
+[data-theme="dark"] .platform-chip:focus-visible,
+.dark .filter-pill:focus-visible,
+.dark .sheet-chip:focus-visible,
+.dark .hw-pill:focus-visible,
+.dark .career-trigger:focus-visible,
+.dark .nf-circle-btn:focus-visible,
+.dark .platform-chip:focus-visible {
+  outline-color: #38BDF8 !important;
+}
+
+@media (max-width: 420px) {
+  .career-top,
+  .edu-top {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+  }
+}
+
+/* ==========================================================================
+   V70: Rutas limpias, botones para compartir en redes, cuadrícula de 14
+        herramientas y títulos completos sin truncado con puntos suspensivos
+        (diciembre 2026)
+   ========================================================================== */
+
+/* 1. Títulos completos sin -webkit-line-clamp ni ellipsis en móvil o escritorio */
+.nf-audio-title,
+.nf-article-title,
+.nf-article-cover-wrap.has-photo .nf-article-title {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+.nf-audio-kicker,
+.nf-article-kicker {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.25 !important;
+}
+
+@media (max-width: 640px) {
+  .nf-context-pill,
+  .modal-badge,
+  .modal-mobile-dock .modal-badge,
+  .media-lightbox-title {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+
+  .modal-mobile-dock .modal-badge {
+    height: auto !important;
+    min-height: 40px !important;
+    padding: 6px 12px !important;
+    max-width: 52vw !important;
+  }
+
+  .nf-audio-cover-wrap,
+  .nf-article-cover-wrap {
+    min-height: 168px;
+  }
+
+  .nf-audio-title {
+    font-size: 0.84rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .nf-article-title {
+    font-size: 0.82rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* 2. Cuadrícula equilibrada de 14 herramientas (7x2 en escritorio, 4x4/2x7 en tablet/móvil) */
+.software-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 960px) {
+  .software-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .software-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 3. Botones de compartir en redes (WhatsApp, Instagram, X, LinkedIn, Facebook) */
+.modal-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.platform-chip-share {
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary, #111318);
+  background: rgba(17, 19, 24, 0.05);
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.platform-chip-share:hover {
+  transform: translateY(-1px);
+}
+
+.platform-chip-wa:hover {
+  color: #15803D;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.platform-chip-ig:hover {
+  color: #BE185D;
+  background: rgba(236, 72, 153, 0.12);
+  border-color: rgba(236, 72, 153, 0.4);
+}
+
+.platform-chip-x:hover {
+  color: #111318;
+  background: rgba(17, 19, 24, 0.12);
+  border-color: rgba(17, 19, 24, 0.35);
+}
+
+.platform-chip-li:hover {
+  color: #0A66C2;
+  background: rgba(10, 102, 194, 0.12);
+  border-color: rgba(10, 102, 194, 0.38);
+}
+
+.platform-chip-fb:hover {
+  color: #1877F2;
+  background: rgba(24, 119, 242, 0.12);
+  border-color: rgba(24, 119, 242, 0.38);
+}
+
+[data-theme="dark"] .platform-chip-share,
+.dark .platform-chip-share {
+  color: #F1F5F9;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .platform-chip-wa:hover,
+.dark .platform-chip-wa:hover {
+  color: #86EFAC;
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.48);
+}
+
+[data-theme="dark"] .platform-chip-ig:hover,
+.dark .platform-chip-ig:hover {
+  color: #F9A8D4;
+  background: rgba(236, 72, 153, 0.18);
+  border-color: rgba(244, 114, 182, 0.48);
+}
+
+[data-theme="dark"] .platform-chip-x:hover,
+.dark .platform-chip-x:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="dark"] .platform-chip-li:hover,
+.dark .platform-chip-li:hover {
+  color: #93C5FD;
+  background: rgba(10, 102, 194, 0.24);
+  border-color: rgba(96, 165, 250, 0.52);
+}
+
+[data-theme="dark"] .platform-chip-fb:hover,
+.dark .platform-chip-fb:hover {
+  color: #93C5FD;
+  background: rgba(24, 119, 242, 0.24);
+  border-color: rgba(96, 165, 250, 0.52);
+}
+
+@media (max-width: 640px) {
+  .modal-share-row {
+    gap: 6px;
+  }
+
+  .platform-chip-share,
+  button.platform-chip.platform-chip-copy {
+    font-size: 0.78rem;
+    padding: 7px 11px;
+  }
+}
+
+/* Accesibilidad de foco en botones nuevos de compartir */
+.platform-chip-share:focus-visible {
+  outline: 2px solid #0057FF !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="dark"] .platform-chip-share:focus-visible,
+.dark .platform-chip-share:focus-visible {
+  outline-color: #38BDF8 !important;
+}
