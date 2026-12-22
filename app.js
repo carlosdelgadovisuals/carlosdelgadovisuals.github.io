@@ -2696,7 +2696,7 @@ function buildCopyLinkChipHtml(projectId) {
   const tgHref = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
 
   return `
-    <div class="share-dock-capsule liquid-glass" role="group" aria-label="Compartir proyecto">
+    <div class="share-dock-capsule" role="group" aria-label="Compartir proyecto">
       <button type="button" class="share-copy-btn" data-copy-project-link="${Number(project.id)}" aria-label="Copiar enlace" title="Copiar enlace">
         <svg class="icon-link" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span class="share-copy-label">Copiar enlace</span>
@@ -2709,13 +2709,13 @@ function buildCopyLinkChipHtml(projectId) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
       </a>
       <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-x" aria-label="Compartir en X" title="X">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#111318" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
       <a href="${threadsHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-threads" aria-label="Compartir en Threads" title="Threads">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="#111318" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
       </a>
       <a href="${redditHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-reddit" aria-label="Compartir en Reddit" title="Reddit">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <circle cx="12" cy="12" r="12" fill="#FF4500"/>
           <path d="M12 9.5l1.2-3 2.3.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="16.1" cy="7.1" r="1.15" fill="#FFFFFF"/>

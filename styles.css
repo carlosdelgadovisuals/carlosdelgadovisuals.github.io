@@ -10848,3 +10848,412 @@ button.platform-chip.platform-chip-copy:hover {
     height: 52px !important;
   }
 }
+
+
+/* ==========================================================================
+   V73 PATCH:
+   1. Tarjetas de pódcast con fondo atmosférico ultra-difuminado (Apple Music /
+      Apple TV+ ambient blur) basado en la portada propia de cada capítulo,
+      sin texto legible detrás y con alto contraste en modo claro y oscuro.
+   2. Barra de acciones del modal unificada (misma altura de 38px, misma familia
+      visual entre Ver en YouTube / plataformas, Copiar enlace e iconos sociales,
+      eliminando el recuadro redundante anidado alrededor de compartir).
+   ========================================================================== */
+
+/* 1. Portadas de pódcast: ambient atmospheric blur edge-to-edge */
+:root .nf-audio-cover-wrap,
+[data-theme="light"] .nf-audio-cover-wrap {
+  background-color: #EDEAE6 !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+
+:root .nf-audio-cover-wrap::before,
+[data-theme="light"] .nf-audio-cover-wrap::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: -28px !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: var(--cover-bg, none) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  filter: blur(46px) saturate(1.55) brightness(1.06) !important;
+  transform: scale(1.48) !important;
+  opacity: 0.94 !important;
+}
+
+:root .nf-audio-cover-wrap::after,
+[data-theme="light"] .nf-audio-cover-wrap::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(249, 248, 246, 0.54) 52%,
+    rgba(255, 255, 255, 0.68) 100%
+  ) !important;
+}
+
+:root .nf-audio-editorial,
+[data-theme="light"] .nf-audio-editorial,
+[data-theme="dark"] .nf-audio-editorial,
+.dark .nf-audio-editorial {
+  position: relative;
+  z-index: 2 !important;
+}
+
+:root .nf-audio-art-frame,
+[data-theme="light"] .nf-audio-art-frame {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.68) !important;
+  box-shadow:
+    0 12px 26px -8px rgba(17, 19, 24, 0.28),
+    0 3px 8px -2px rgba(17, 19, 24, 0.12) !important;
+}
+
+:root .nf-audio-kicker,
+[data-theme="light"] .nf-audio-kicker {
+  color: rgba(17, 19, 24, 0.68) !important;
+  text-shadow: none !important;
+}
+
+:root .nf-audio-title,
+[data-theme="light"] .nf-audio-title {
+  color: #111318 !important;
+  text-shadow: none !important;
+}
+
+:root .nf-audio-duration-badge,
+[data-theme="light"] .nf-audio-duration-badge {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  color: #111318 !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.08) !important;
+}
+
+:root .nf-audio-meta .nf-info-btn,
+[data-theme="light"] .nf-audio-meta .nf-info-btn {
+  background: rgba(255, 255, 255, 0.66) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  border: 1px solid rgba(17, 19, 24, 0.14) !important;
+  color: #111318 !important;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.08) !important;
+}
+
+:root .nf-audio-meta .nf-info-btn:hover,
+[data-theme="light"] .nf-audio-meta .nf-info-btn:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* Modo oscuro: aura cinematográfica profunda sin texto legible */
+[data-theme="dark"] .nf-audio-cover-wrap,
+.dark .nf-audio-cover-wrap {
+  background-color: #0D111A !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+
+[data-theme="dark"] .nf-audio-cover-wrap::before,
+.dark .nf-audio-cover-wrap::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: -28px !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: var(--cover-bg, none) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  filter: blur(46px) saturate(1.42) brightness(0.56) !important;
+  transform: scale(1.48) !important;
+  opacity: 1 !important;
+}
+
+[data-theme="dark"] .nf-audio-cover-wrap::after,
+.dark .nf-audio-cover-wrap::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    140deg,
+    rgba(8, 12, 22, 0.28) 0%,
+    rgba(7, 10, 18, 0.52) 55%,
+    rgba(5, 8, 14, 0.74) 100%
+  ) !important;
+}
+
+[data-theme="dark"] .nf-audio-art-frame,
+.dark .nf-audio-art-frame {
+  background: #12151C !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow:
+    0 14px 28px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+/* 2. Barra de acciones inferior del modal: jerarquía limpia sin recuadro anidado */
+.modal-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  width: 100%;
+}
+
+.modal-actions-bar .modal-platforms-row {
+  gap: 8px;
+}
+
+.modal-actions-bar .platform-chip {
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  color: var(--text-primary, #111318);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 2px 6px rgba(17, 19, 24, 0.06);
+  transition:
+    transform 160ms var(--ease-ui, ease),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease !important;
+}
+
+.modal-actions-bar .platform-chip svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.modal-actions-bar .platform-chip:hover {
+  background: #FFFFFF;
+  border-color: rgba(17, 19, 24, 0.28);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 14px -4px rgba(17, 19, 24, 0.14);
+}
+
+/* Eliminar el recuadro redundante alrededor de Copiar enlace + botones de compartir */
+.share-dock-capsule {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  padding: 0 !important;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+.share-copy-btn {
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(17, 19, 24, 0.12) !important;
+  background: rgba(17, 19, 24, 0.035) !important;
+  color: var(--text-primary, #111318) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  gap: 7px !important;
+  box-shadow: none !important;
+  transition:
+    transform 160ms var(--ease-ui, ease),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease !important;
+}
+
+.share-copy-btn:hover {
+  background: rgba(0, 87, 255, 0.08) !important;
+  border-color: rgba(0, 87, 255, 0.28) !important;
+  color: #0057FF !important;
+  transform: translateY(-1px);
+}
+
+.share-copy-btn.is-copied {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.34) !important;
+  color: #047857 !important;
+}
+
+.share-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: rgba(17, 19, 24, 0.14);
+  flex-shrink: 0;
+}
+
+.share-icon-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(17, 19, 24, 0.12) !important;
+  background: #FFFFFF !important;
+  color: #111318 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 2px 6px rgba(17, 19, 24, 0.05) !important;
+  transition:
+    transform 160ms var(--ease-ui, ease),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease !important;
+}
+
+.share-icon-btn:hover {
+  transform: translateY(-1px) scale(1.06) !important;
+  border-color: rgba(17, 19, 24, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 14px -4px rgba(17, 19, 24, 0.14) !important;
+}
+
+.share-icon-btn:active,
+.share-copy-btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* Modo oscuro: familia de superficies translúcidas totalmente unificada */
+[data-theme="dark"] .modal-actions-bar .platform-chip,
+.dark .modal-actions-bar .platform-chip {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #F8FAFC !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 10px -2px rgba(0, 0, 0, 0.36) !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .platform-chip:hover,
+.dark .modal-actions-bar .platform-chip:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+}
+
+[data-theme="dark"] .share-copy-btn,
+.dark .share-copy-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .share-copy-btn:hover,
+.dark .share-copy-btn:hover {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.38) !important;
+  color: #7DD3FC !important;
+}
+
+[data-theme="dark"] .share-copy-btn.is-copied,
+.dark .share-copy-btn.is-copied {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.40) !important;
+  color: #34D399 !important;
+}
+
+[data-theme="dark"] .share-divider,
+.dark .share-divider {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme="dark"] .share-icon-btn,
+.dark .share-icon-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #F1F5F9 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+
+[data-theme="dark"] .share-icon-btn:hover,
+.dark .share-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 6px 16px -4px rgba(0, 0, 0, 0.48) !important;
+}
+
+[data-theme="dark"] .share-btn-li svg,
+.dark .share-btn-li svg {
+  fill: #3B9CFF;
+}
+
+/* Adaptación móvil (sin desbordamientos, tacto limpio) */
+@media (max-width: 640px) {
+  .modal-actions-bar {
+    gap: 12px;
+  }
+
+  .modal-actions-bar .platform-chip {
+    height: 44px;
+    padding: 0 16px;
+  }
+
+  .share-dock-capsule {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 !important;
+  }
+
+  .share-copy-btn {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+  }
+
+  .share-copy-label {
+    display: none;
+  }
+
+  .share-divider {
+    margin: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .share-dock-capsule {
+    gap: 4px;
+  }
+
+  .share-copy-btn,
+  .share-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
