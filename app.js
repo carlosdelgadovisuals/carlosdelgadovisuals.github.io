@@ -2696,11 +2696,12 @@ function buildCopyLinkChipHtml(projectId) {
   const tgHref = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
 
   return `
-    <button type="button" class="platform-chip platform-chip-copy" data-copy-project-link="${Number(project.id)}" aria-label="Copiar enlace directo de este proyecto">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      <span>Copiar enlace</span>
-    </button>
-    <div class="share-dock-capsule liquid-glass" role="group" aria-label="Compartir en redes sociales">
+    <div class="share-dock-capsule liquid-glass" role="group" aria-label="Compartir proyecto">
+      <button type="button" class="share-copy-btn" data-copy-project-link="${Number(project.id)}" aria-label="Copiar enlace" title="Copiar enlace">
+        <svg class="icon-link" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="share-copy-label">Copiar enlace</span>
+      </button>
+      <span class="share-divider" aria-hidden="true"></span>
       <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-wa" aria-label="Compartir en WhatsApp" title="WhatsApp">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
       </a>
@@ -2714,7 +2715,17 @@ function buildCopyLinkChipHtml(projectId) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#111318" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
       </a>
       <a href="${redditHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-reddit" aria-label="Compartir en Reddit" title="Reddit">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="#FF4500" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm5.8-9.73a1.45 1.45 0 0 0-2.46-.84c-1-.71-2.38-1.17-3.9-1.22l.66-3.12 2.16.46a1.05 1.05 0 1 0 .22-1.02l-2.47-.52a.49.49 0 0 0-.58.38l-.75 3.5c-1.56.04-2.97.5-3.99 1.22a1.45 1.45 0 1 0-1.6 2.38 2.86 2.86 0 0 0-.04.45c0 2.3 2.68 4.17 5.99 4.17 3.31 0 6-1.87 6-4.17 0-.15-.01-.31-.04-.46.46-.25.8-.72.8-1.21zm-8.61.98a1.05 1.05 0 1 1 2.1 0 1.05 1.05 0 0 1-2.1 0zm5.5 2.77c-.72.72-2.09.77-2.69.77s-1.97-.05-2.69-.77a.36.36 0 0 1 .5-.5c.45.45 1.41.61 2.19.61.77 0 1.74-.16 2.19-.61a.36.36 0 0 1 .5.5zm-.18-1.72a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1z"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#FF4500"/>
+          <path d="M12 9.5l1.2-3 2.3.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16.1" cy="7.1" r="1.15" fill="#FFFFFF"/>
+          <circle cx="6.9" cy="11.6" r="1.4" fill="#FFFFFF"/>
+          <circle cx="17.1" cy="11.6" r="1.4" fill="#FFFFFF"/>
+          <ellipse cx="12" cy="13.2" rx="5.2" ry="3.7" fill="#FFFFFF"/>
+          <circle cx="10.1" cy="12.9" r="0.85" fill="#FF4500"/>
+          <circle cx="13.9" cy="12.9" r="0.85" fill="#FF4500"/>
+          <path d="M9.9 14.9c.7.6 3.5.6 4.2 0" fill="none" stroke="#FF4500" stroke-width="0.8" stroke-linecap="round"/>
+        </svg>
       </a>
       <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-tg" aria-label="Compartir en Telegram" title="Telegram">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
@@ -2734,7 +2745,24 @@ modalExternalLinksDelegateTarget?.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
     const projectId = Number(copyBtn.getAttribute("data-copy-project-link"));
-    if (projectId) copyProjectLinkWithToast(projectId);
+    if (projectId) {
+      copyProjectLinkWithToast(projectId).then((copied) => {
+        if (!copied) return;
+        const labelEl = copyBtn.querySelector(".share-copy-label");
+        if (copyBtn._copiedTimer) clearTimeout(copyBtn._copiedTimer);
+        copyBtn.classList.add("is-copied");
+        if (labelEl) labelEl.textContent = "Copiado";
+        copyBtn.setAttribute("aria-label", "Enlace copiado");
+        copyBtn.setAttribute("title", "Enlace copiado");
+        copyBtn._copiedTimer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          if (labelEl) labelEl.textContent = "Copiar enlace";
+          copyBtn.setAttribute("aria-label", "Copiar enlace");
+          copyBtn.setAttribute("title", "Copiar enlace");
+          copyBtn._copiedTimer = null;
+        }, 1800);
+      });
+    }
     return;
   }
 });
@@ -4089,38 +4117,42 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
   modalExternalLinks.hidden = false;
   if (isAudioProject) {
     modalExternalLinks.innerHTML = `
-      ${buildAudioPlatformsHtml(project)}
-      ${linksDividerHtml}
-      <div class="modal-share-row">${copyLinkChipHtml}</div>
+      <div class="modal-actions-bar">
+        ${buildAudioPlatformsHtml(project)}
+        ${copyLinkChipHtml}
+      </div>
     `;
   } else if (isArticleProject) {
     if (Array.isArray(project.blocks) && project.blocks.length > 0) {
       modalExternalLinks.innerHTML = `<div class="modal-share-row">${copyLinkChipHtml}</div>`;
     } else {
       modalExternalLinks.innerHTML = `
-        <div class="modal-platforms-row">
-          ${buildArticleExternalHtml(project)}
+        <div class="modal-actions-bar">
+          <div class="modal-platforms-row">
+            ${buildArticleExternalHtml(project)}
+          </div>
+          ${copyLinkChipHtml}
         </div>
-        ${linksDividerHtml}
-        <div class="modal-share-row">${copyLinkChipHtml}</div>
       `;
     }
   } else if (isDesignProject) {
     modalExternalLinks.innerHTML = `
-      ${buildDesignExternalHtml(project)}
-      ${linksDividerHtml}
-      <div class="modal-share-row">${copyLinkChipHtml}</div>
+      <div class="modal-actions-bar">
+        ${buildDesignExternalHtml(project)}
+        ${copyLinkChipHtml}
+      </div>
     `;
   } else {
     modalExternalLinks.innerHTML = `
-      <div class="modal-platforms-row">
-        <a href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" class="platform-chip">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          <span>Ver en YouTube</span>
-        </a>
+      <div class="modal-actions-bar">
+        <div class="modal-platforms-row">
+          <a href="https://www.youtube.com/watch?v=${project.youtubeId}" target="_blank" rel="noopener noreferrer" class="platform-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>Ver en YouTube</span>
+          </a>
+        </div>
+        ${copyLinkChipHtml}
       </div>
-      ${linksDividerHtml}
-      <div class="modal-share-row">${copyLinkChipHtml}</div>
     `;
   }
 

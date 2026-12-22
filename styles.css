@@ -10691,3 +10691,160 @@ button.platform-chip.platform-chip-copy:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+/* ===== V72 PATCH ===== */
+/* 1. Portadas de pódcast limpias sin texto legible de fondo */
+:root .nf-audio-cover-wrap,
+[data-theme="light"] .nf-audio-cover-wrap {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid rgba(17, 19, 24, 0.07);
+}
+:root .nf-audio-cover-wrap::before,
+[data-theme="light"] .nf-audio-cover-wrap::before,
+:root .nf-audio-cover-wrap::after,
+[data-theme="light"] .nf-audio-cover-wrap::after {
+  display: none !important;
+  content: none !important;
+}
+[data-theme="dark"] .nf-audio-cover-wrap,
+.dark .nf-audio-cover-wrap {
+  background: #141822 !important;
+  background-image: none !important;
+}
+[data-theme="dark"] .nf-audio-cover-wrap::before,
+.dark .nf-audio-cover-wrap::before,
+[data-theme="dark"] .nf-audio-cover-wrap::after,
+.dark .nf-audio-cover-wrap::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 2. Fechas en Trayectoria y Formación */
+.year-badge {
+  display: inline-block !important;
+  width: fit-content;
+  padding: 4px 10px !important;
+  border-radius: 999px;
+  letter-spacing: 0.015em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.year-badge::first-letter { text-transform: uppercase; }
+.career-top { gap: 8px 12px !important; }
+
+/* 3. Barra unificada Ver / Escuchar + Cápsula de compartir + Reddit */
+.modal-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.share-dock-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+.share-copy-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary, #111318);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.share-copy-btn:hover { background: rgba(0, 87, 255, 0.09); color: #0057FF; }
+.share-copy-btn.is-copied { background: rgba(16, 185, 129, 0.14); color: #047857; }
+[data-theme="dark"] .share-copy-btn,
+.dark .share-copy-btn { color: #F1F5F9; }
+[data-theme="dark"] .share-copy-btn:hover,
+.dark .share-copy-btn:hover { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; }
+[data-theme="dark"] .share-copy-btn.is-copied,
+.dark .share-copy-btn.is-copied { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+.share-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .share-divider,
+.dark .share-divider { background: rgba(255, 255, 255, 0.18); }
+.share-btn-reddit svg { display: block; }
+
+/* 4. Adaptación móvil + Dock inferior del modal unificado */
+@media (max-width: 640px) {
+  .modal-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .modal-actions-bar .platform-chip,
+  .modal-platforms-row .platform-chip {
+    min-height: 44px;
+    justify-content: center;
+  }
+  .modal-actions-bar > .modal-platforms-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .share-dock-capsule {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .share-copy-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .share-copy-label { display: none; }
+  .career-grid,
+  .edu-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .career-top { flex-direction: column; align-items: flex-start; gap: 6px !important; }
+}
+
+@media (max-width: 768px) {
+  #modalMobileDock.modal-mobile-dock {
+    padding-bottom: max(0px, env(safe-area-inset-bottom, 0px)) !important;
+    gap: 8px !important;
+  }
+  #modalMobileDock .modal-dock-bar {
+    width: auto !important;
+    max-width: calc(100% - 58px) !important;
+    height: 52px !important;
+    padding: 4px !important;
+    flex: 1 1 auto !important;
+    justify-content: space-between !important;
+  }
+  #modalMobileDock .modal-segmented-tabs {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  #modalMobileDock .modal-close {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    height: 52px !important;
+  }
+}
