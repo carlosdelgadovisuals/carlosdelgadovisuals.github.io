@@ -1,0 +1,16 @@
+{
+  "name": "Carlos Delgado · Portfolio audiovisual",
+  "short_name": "Carlos Delgado",
+  "description": "Editor de vídeo y ayudante de realización en Madrid.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
+  "icons": [
+    {
+      "src": "logo-c.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
