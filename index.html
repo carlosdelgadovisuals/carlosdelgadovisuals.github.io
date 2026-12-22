@@ -4,10 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>
+    (function (l) {
+      if (l.search && l.search[1] === "/") {
+        var decoded = l.search.slice(1).split("&").map(function (s) {
+          return s.replace(/~and~/g, "&");
+        }).join("?");
+        window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+      }
+    })(window.location);
     (function () {
       if (location.protocol === "http:" || location.protocol === "https:") {
         var b = document.createElement("base");
-        var bp = location.pathname.replace(/\/(portfolio|trayectoria|herramientas|formacion|formaci%C3%B3n|certificaciones|proyecto(?:\/.*)?)\/?$/i, "/");
+        var bp = location.pathname.replace(/\/(inicio|portfolio|trayectoria|herramientas|formacion|formaci%C3%B3n|certificaciones|(?:proyecto|edicion|realizacion-tv|realizacion|motion-graphics|motion|vfx|diseno-grafico|diseno|sonido-y-podcast|sonido|redaccion-digital|redaccion)(?:\/.*)?)\/?$/i, "/");
         if (!bp.endsWith("/")) bp = bp.replace(/[^/]*$/, "");
         b.href = bp || "/";
         document.head.appendChild(b);
@@ -16,11 +24,11 @@
   </script>
   <title>Carlos Delgado</title>
   <meta name="description" content="Portfolio audiovisual de Carlos Delgado (Madrid): edición broadcast, ayudante de realización en directo, motion graphics, VFX, diseño gráfico, producción sonora y redacción digital en RTVE, Globomedia (The Mediapro Studio) y Atresmedia." />
-  <link rel="canonical" href="https://carlosdelgadovisuals.pages.dev/" />
+  <link rel="canonical" href="https://carlosdelgadovisuals.github.io/" />
   <meta property="og:title" content="Carlos Delgado · Editor de vídeo y ayudante de realización" />
   <meta property="og:description" content="Portfolio audiovisual · Montaje narrativo, grafismo broadcast, control preemisión y VFX" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://carlosdelgadovisuals.pages.dev/" />
+  <meta property="og:url" content="https://carlosdelgadovisuals.github.io/" />
   <meta name="theme-color" content="#F5F5F7" id="metaThemeColor" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="logo-c.svg" />
@@ -36,14 +44,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=70" />
+  <link rel="stylesheet" href="styles.css?v=71" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Carlos Delgado",
     "jobTitle": "Editor de vídeo y ayudante de realización",
-    "url": "https://carlosdelgadovisuals.pages.dev/",
+    "url": "https://carlosdelgadovisuals.github.io/",
     "email": "mailto:carlosdelgadocanela@gmail.com",
     "address": {
       "@type": "PostalAddress",
@@ -370,8 +378,22 @@
     <!-- HERRAMIENTAS Y SISTEMAS -->
     <section id="herramientas" class="bento-card section-card reveal-block" aria-labelledby="tools-heading">
       <h2 id="tools-heading" class="card-heading">Herramientas y sistemas</h2>
-      <span class="subsection-eyebrow tools-eyebrow">Software de edición, grafismo y VFX</span>
-      <div class="software-grid" role="list" aria-label="Software de edición, grafismo y VFX">
+      <div class="software-groups">
+        <div class="software-group">
+          <span class="subsection-eyebrow tools-eyebrow">Edición, posproducción y audio</span>
+          <div class="software-grid software-grid--4" role="list" aria-label="Software de edición, posproducción y audio">
+        <!-- PREMIERE PRO -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe Premiere Pro">
+              <path d="M196.959 0H43.0414C19.2703 0 0 19.2703 0 43.0414V196.959C0 220.73 19.2703 240 43.0414 240H196.959C220.73 240 240 220.73 240 196.959V43.0414C240 19.2703 220.73 0 196.959 0Z" fill="#00005B" />
+              <path d="M92.5516 63.7059C123.925 63.7059 141.594 78.4019 141.594 103.005C141.594 131.737 117.65 143.296 95.1933 143.296H80.002V174.339H49.2894V63.7059H92.5516ZM80.002 89.9604V117.041H93.5427C102.955 117.041 109.559 113.243 109.559 103.666C109.559 94.9144 103.945 89.9604 94.2027 89.9604H80.002Z" fill="#9999FF" />
+              <path d="M184.411 86.6581C191.181 86.6581 196.63 87.4837 199.107 88.3093V110.766C197.125 110.271 193.327 109.94 190.19 109.94C184.081 109.94 180.613 110.436 177.475 111.592V174.339H148.579V93.9235C158.981 89.3001 169.385 86.6581 184.411 86.6581Z" fill="#9999FF" />
+            </svg>
+          </div>
+          <span>Premiere</span>
+        </div>
+
         <!-- AVID -->
         <div class="software-item" role="listitem">
           <div class="tool-logo-slot" aria-hidden="true">
@@ -394,30 +416,6 @@
             </svg>
           </div>
           <span>Avid</span>
-        </div>
-
-        <!-- PREMIERE PRO -->
-        <div class="software-item" role="listitem">
-          <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe Premiere Pro">
-              <path d="M196.959 0H43.0414C19.2703 0 0 19.2703 0 43.0414V196.959C0 220.73 19.2703 240 43.0414 240H196.959C220.73 240 240 220.73 240 196.959V43.0414C240 19.2703 220.73 0 196.959 0Z" fill="#00005B" />
-              <path d="M92.5516 63.7059C123.925 63.7059 141.594 78.4019 141.594 103.005C141.594 131.737 117.65 143.296 95.1933 143.296H80.002V174.339H49.2894V63.7059H92.5516ZM80.002 89.9604V117.041H93.5427C102.955 117.041 109.559 113.243 109.559 103.666C109.559 94.9144 103.945 89.9604 94.2027 89.9604H80.002Z" fill="#9999FF" />
-              <path d="M184.411 86.6581C191.181 86.6581 196.63 87.4837 199.107 88.3093V110.766C197.125 110.271 193.327 109.94 190.19 109.94C184.081 109.94 180.613 110.436 177.475 111.592V174.339H148.579V93.9235C158.981 89.3001 169.385 86.6581 184.411 86.6581Z" fill="#9999FF" />
-            </svg>
-          </div>
-          <span>Premiere</span>
-        </div>
-
-        <!-- AFTER EFFECTS -->
-        <div class="software-item" role="listitem">
-          <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe After Effects">
-              <path d="M34.4678 0H7.53225C3.3723 0 0 3.3723 0 7.53225V34.4678C0 38.6277 3.3723 42 7.53225 42H34.4678C38.6277 42 42 38.6277 42 34.4678V7.53225C42 3.3723 38.6277 0 34.4678 0Z" fill="#00005B" />
-              <path d="M10.7343 11.1486H16.9182L23.8534 30.5093H18.1896L17.236 27.5618H9.98297L9.02936 30.5093H3.5968L10.7343 11.1486ZM15.7334 22.9673L13.624 16.4655L11.5145 22.9673H15.7334Z" fill="#9999FF" />
-              <path d="M38.4033 22.5338C38.4033 23.2274 38.3455 23.9787 38.2588 24.5566H28.8096C29.3875 26.0015 30.7746 26.6949 32.9419 26.6949C34.5022 26.6949 35.8604 26.406 37.2185 25.7703L37.2764 29.7869C35.8026 30.5382 34.2134 30.7983 32.1616 30.7983C27.1047 30.7983 23.7239 27.9953 23.7239 22.9095C23.7239 18.2571 26.9603 15.1652 31.2369 15.1652C35.6293 15.1652 38.4033 17.9971 38.4033 22.5338ZM28.6363 21.2624H33.6931C33.5776 19.9042 32.7396 18.9507 31.2658 18.9507C29.8499 18.9507 28.9541 19.702 28.6363 21.2624Z" fill="#9999FF" />
-            </svg>
-          </div>
-          <span>After Effects</span>
         </div>
 
         <!-- DAVINCI RESOLVE STUDIO -->
@@ -448,6 +446,23 @@
           </div>
           <span>Audition</span>
         </div>
+          </div>
+        </div>
+
+        <div class="software-group">
+          <span class="subsection-eyebrow tools-eyebrow">Grafismo, diseño y VFX</span>
+          <div class="software-grid software-grid--6" role="list" aria-label="Software de grafismo, diseño y VFX">
+        <!-- AFTER EFFECTS -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe After Effects">
+              <path d="M34.4678 0H7.53225C3.3723 0 0 3.3723 0 7.53225V34.4678C0 38.6277 3.3723 42 7.53225 42H34.4678C38.6277 42 42 38.6277 42 34.4678V7.53225C42 3.3723 38.6277 0 34.4678 0Z" fill="#00005B" />
+              <path d="M10.7343 11.1486H16.9182L23.8534 30.5093H18.1896L17.236 27.5618H9.98297L9.02936 30.5093H3.5968L10.7343 11.1486ZM15.7334 22.9673L13.624 16.4655L11.5145 22.9673H15.7334Z" fill="#9999FF" />
+              <path d="M38.4033 22.5338C38.4033 23.2274 38.3455 23.9787 38.2588 24.5566H28.8096C29.3875 26.0015 30.7746 26.6949 32.9419 26.6949C34.5022 26.6949 35.8604 26.406 37.2185 25.7703L37.2764 29.7869C35.8026 30.5382 34.2134 30.7983 32.1616 30.7983C27.1047 30.7983 23.7239 27.9953 23.7239 22.9095C23.7239 18.2571 26.9603 15.1652 31.2369 15.1652C35.6293 15.1652 38.4033 17.9971 38.4033 22.5338ZM28.6363 21.2624H33.6931C33.5776 19.9042 32.7396 18.9507 31.2658 18.9507C29.8499 18.9507 28.9541 19.702 28.6363 21.2624Z" fill="#9999FF" />
+            </svg>
+          </div>
+          <span>After Effects</span>
+        </div>
 
         <!-- PHOTOSHOP -->
         <div class="software-item" role="listitem">
@@ -459,6 +474,28 @@
             </svg>
           </div>
           <span>Photoshop</span>
+        </div>
+
+        <!-- ILLUSTRATOR -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe Illustrator">
+              <path d="M196.959 0H43.0414C19.2703 0 0 19.2703 0 43.0414V196.959C0 220.73 19.2703 240 43.0414 240H196.959C220.73 240 240 220.73 240 196.959V43.0414C240 19.2703 220.73 0 196.959 0Z" fill="#330000" />
+              <text x="120" y="158" text-anchor="middle" fill="#FF9A00" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Ai</text>
+            </svg>
+          </div>
+          <span>Illustrator</span>
+        </div>
+
+        <!-- INDESIGN -->
+        <div class="software-item" role="listitem">
+          <div class="tool-logo-slot" aria-hidden="true">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe InDesign">
+              <rect width="240" height="240" rx="43" fill="#49021F"/>
+              <text x="120" y="158" text-anchor="middle" fill="#FF3366" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Id</text>
+            </svg>
+          </div>
+          <span>InDesign</span>
         </div>
 
         <!-- NUKE -->
@@ -497,107 +534,82 @@
           </div>
           <span>Houdini</span>
         </div>
-
-        <!-- INDESIGN -->
-        <div class="software-item" role="listitem">
-          <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe InDesign">
-              <rect width="240" height="240" rx="43" fill="#49021F"/>
-              <text x="120" y="158" text-anchor="middle" fill="#FF3366" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Id</text>
-            </svg>
           </div>
-          <span>InDesign</span>
         </div>
 
-        <!-- LIGHTROOM -->
+        <div class="software-group">
+          <span class="subsection-eyebrow tools-eyebrow">IA aplicada a posproducción</span>
+          <div class="software-grid software-grid--3" role="list" aria-label="Herramientas de IA aplicada a posproducción">
+        <!-- RUNWAY -->
         <div class="software-item" role="listitem">
           <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe Lightroom">
-              <rect width="240" height="240" rx="43" fill="#001E36"/>
-              <text x="120" y="158" text-anchor="middle" fill="#31A8FF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">Lr</text>
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Runway">
+              <path d="M196.959 0H43.0414C19.2703 0 0 19.2703 0 43.0414V196.959C0 220.73 19.2703 240 43.0414 240H196.959C220.73 240 240 220.73 240 196.959V43.0414C240 19.2703 220.73 0 196.959 0Z" fill="#0D0F14" />
+              <path d="M62 66h68c28 0 46 16 46 40 0 18-11 31-28 36l32 32h-34l-28-29H90v29H62V66zm28 24v31h36c14 0 22-6 22-15.5S140 90 126 90H90z" fill="#FFFFFF" />
+              <circle cx="176" cy="64" r="10" fill="#22C55E" />
             </svg>
           </div>
-          <span>Lightroom</span>
+          <span>Runway</span>
         </div>
 
-        <!-- FINAL CUT PRO -->
+        <!-- ADOBE FIREFLY -->
         <div class="software-item" role="listitem">
           <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Final Cut Pro">
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adobe Firefly">
               <defs>
-                <linearGradient id="fcp-bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#1E1B4B"/>
-                  <stop offset="50%" stop-color="#7C3AED"/>
-                  <stop offset="100%" stop-color="#EC4899"/>
+                <linearGradient id="firefly-bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B0764" />
+                  <stop offset="50%" stop-color="#BE185D" />
+                  <stop offset="100%" stop-color="#F97316" />
                 </linearGradient>
               </defs>
-              <rect width="240" height="240" rx="43" fill="url(#fcp-bg)"/>
-              <rect x="44" y="64" width="152" height="112" rx="18" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="10"/>
-              <polygon points="44,64 196,64 196,96 44,96" fill="rgba(255,255,255,0.92)"/>
-              <path d="M72 64L56 96M110 64L94 96M148 64L132 96M186 64L170 96" stroke="#4C1D95" stroke-width="10" stroke-linecap="round"/>
-              <polygon points="104,114 148,140 104,166" fill="#FFFFFF"/>
+              <path d="M196.959 0H43.0414C19.2703 0 0 19.2703 0 43.0414V196.959C0 220.73 19.2703 240 43.0414 240H196.959C220.73 240 240 220.73 240 196.959V43.0414C240 19.2703 220.73 0 196.959 0Z" fill="url(#firefly-bg)" />
+              <text x="114" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="108" font-weight="800" letter-spacing="-4">Fi</text>
+              <path d="M174 52l4.5 13.5L192 70l-13.5 4.5L174 88l-4.5-13.5L156 70l13.5-4.5L174 52z" fill="#FDE68A" />
             </svg>
           </div>
-          <span>Final Cut Pro</span>
+          <span>Adobe Firefly</span>
         </div>
 
-        <!-- HTML5 -->
+        <!-- MAGNIFIC -->
         <div class="software-item" role="listitem">
           <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTML5">
-              <rect width="240" height="240" rx="43" fill="#FFF1EC"/>
-              <path d="M52 40L64 176L120 198L176 176L188 40H52Z" fill="#E34F26"/>
-              <path d="M120 54V184L165 166L174 54H120Z" fill="#EF652A"/>
-              <path d="M120 96H94L92 78H120V62H74L79 112H120V96ZM120 144L100 139L99 124H82L85 152L120 162V144Z" fill="#EBEBEB"/>
-              <path d="M120 96V112H142L140 139L120 144V162L155 152L160 96H120ZM120 62V78H163L165 62H120Z" fill="#FFFFFF"/>
+            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magnific">
+              <defs>
+                <linearGradient id="magnific-bg" x1="0" y1="240" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0F172A" />
+                  <stop offset="100%" stop-color="#1D4ED8" />
+                </linearGradient>
+              </defs>
+              <path d="M196.959 0H43.0414C19.2703 0 0 19.2703 0 43.0414V196.959C0 220.73 19.2703 240 43.0414 240H196.959C220.73 240 240 220.73 240 196.959V43.0414C240 19.2703 220.73 0 196.959 0Z" fill="url(#magnific-bg)" />
+              <path d="M52 170V74h27l41 56 41-56h27v96h-26v-54l-33 45h-18l-33-45v54H52z" fill="#FFFFFF" />
+              <path d="M180 48l3.5 10.5L194 62l-10.5 3.5L180 76l-3.5-10.5L166 62l10.5-3.5L180 48z" fill="#38BDF8" />
             </svg>
           </div>
-          <span>HTML5</span>
+          <span>Magnific</span>
         </div>
-
-        <!-- NOTION -->
-        <div class="software-item" role="listitem">
-          <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notion">
-              <rect width="240" height="240" rx="43" fill="#F8FAFC" stroke="rgba(17,19,24,0.12)" stroke-width="6"/>
-              <path d="M58 66L156 54L184 74V174L84 188L56 168V66Z" fill="#FFFFFF" stroke="#111318" stroke-width="10" stroke-linejoin="round"/>
-              <path d="M88 94V162M88 94L150 156V88" stroke="#111318" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
           </div>
-          <span>Notion</span>
-        </div>
-
-        <!-- CELTX -->
-        <div class="software-item" role="listitem">
-          <div class="tool-logo-slot" aria-hidden="true">
-            <svg class="tool-svg tool-svg-square" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celtx">
-              <rect width="240" height="240" rx="43" fill="#0F172A"/>
-              <text x="120" y="148" text-anchor="middle" fill="#38BDF8" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">celtx</text>
-            </svg>
-          </div>
-          <span>Celtx</span>
         </div>
       </div>
 
-      <!-- ALIGNED SYMMETRICAL BROADCAST SYSTEMS GRID (5 CORE BROADCAST SYSTEMS) -->
+      <!-- ALIGNED SYMMETRICAL BROADCAST SYSTEMS GRID (6 CORE BROADCAST SYSTEMS) -->
       <div class="section-inner-divider tools-divider" aria-hidden="true"></div>
 
       <span class="subsection-eyebrow tools-eyebrow">Sistemas y equipamiento broadcast</span>
       <div class="hw-console">
         <div class="hardware-pills" role="tablist" aria-label="Sistemas y equipamiento broadcast">
-          <button type="button" role="tab" aria-selected="true" class="hw-pill is-active" data-tooltip="Servidor broadcast de ingesta, repeticiones y paso a emisión" data-desc="Servidor broadcast de ingesta, repeticiones y paso a emisión">EVS LSM XT</button>
-          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Gestión de media, marcaje y listas de emisión EVS" data-desc="Gestión de media, marcaje y listas de emisión EVS">IP Director</button>
-          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Mezclador de realización en directo, memorias DMEM y DVE" data-desc="Mezclador de realización en directo, memorias DMEM y DVE">GV Kahuna Maverik</button>
-          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Sistema de grafismo y rotulación en directo (Videoreport · Grupo Mediapro)" data-desc="Sistema de grafismo y rotulación en directo (Videoreport · Grupo Mediapro)">HRC Playout CG</button>
-          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Producción, edición sonora y continuidad radiofónica" data-desc="Producción, edición sonora y continuidad radiofónica">Dalet</button>
+          <button type="button" role="tab" aria-selected="true" class="hw-pill is-active" data-tooltip="Ingesta, marcaje y lanzamiento de piezas en servidor broadcast · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Ingesta, marcaje y lanzamiento de piezas en servidor broadcast · El Intermedio (Globomedia – The Mediapro Studio)">EVS LSM XT</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Gestión de media, carpetas y listas de emisión para EVS · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Gestión de media, carpetas y listas de emisión para EVS · El Intermedio (Globomedia – The Mediapro Studio)">IP Director</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Configuración de mezclador, gafas DVE, memorias DMEM y macros en M/E 2 · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Configuración de mezclador, gafas DVE, memorias DMEM y macros en M/E 2 · El Intermedio (Globomedia – The Mediapro Studio)">GV Kahuna Maverik</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Operación en directo de rotulación FILL 1/2 y fondos de retroproyección (Videoreport) · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Operación en directo de rotulación FILL 1/2 y fondos de retroproyección (Videoreport) · El Intermedio (Globomedia – The Mediapro Studio)">HRC Playout CG</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Producción, edición sonora multicapa y mezcla broadcast · Llevas dos cafés de más (RNE Audio · RTVE)" data-desc="Producción, edición sonora multicapa y mezcla broadcast · Llevas dos cafés de más (RNE Audio · RTVE)">Dalet</button>
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Sistema de gestión de redacción, escaletas y guiones broadcast (Avid)" data-desc="Sistema de gestión de redacción, escaletas y guiones broadcast (Avid)">iNEWS (Avid)</button>
-          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Soportes, trípodes y estabilización profesional de cámara" data-desc="Soportes, trípodes y estabilización profesional de cámara">Manfrotto</button>
         </div>
         <div id="hwReadout" class="hw-readout" role="tabpanel" aria-live="polite">
           <span class="hw-readout-indicator" aria-hidden="true"></span>
           <span class="hw-readout-name" id="hwReadoutName">EVS LSM XT</span>
           <span class="hw-readout-sep" aria-hidden="true">·</span>
-          <span class="hw-readout-desc" id="hwReadoutDesc">Servidor broadcast de ingesta, repeticiones y paso a emisión</span>
+          <span class="hw-readout-desc" id="hwReadoutDesc">Ingesta, marcaje y lanzamiento de piezas en servidor broadcast · El Intermedio (Globomedia – The Mediapro Studio)</span>
         </div>
       </div>
     </section>
@@ -665,8 +677,8 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
             <div class="cert-text-wrap">
-              <span class="cert-title">Certificate of Proficiency TOEIC — Nivel B1 (MCER)</span>
-              <span class="cert-issuer">Capman Testing Solutions · Inglés</span>
+              <span class="cert-title">Inglés — Nivel B2 (certificación oficial B1 · TOEIC)</span>
+              <span class="cert-issuer">Capman Testing Solutions · Certificación B1 obtenida; nivel actual B2</span>
             </div>
           </div>
 
@@ -675,17 +687,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
             <div class="cert-text-wrap">
-              <span class="cert-title">Inglés — Nivel B2 (MCER)</span>
-              <span class="cert-issuer">Idioma · Competencia profesional</span>
-            </div>
-          </div>
-
-          <div class="cert-item">
-            <span class="cert-check" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            <div class="cert-text-wrap">
-              <span class="cert-title">Francés — Nivel B1 (MCER)</span>
+              <span class="cert-title">Francés — Nivel B1</span>
               <span class="cert-issuer">Idioma · Competencia intermedia</span>
             </div>
           </div>
@@ -938,6 +940,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=70"></script>
+  <script src="app.js?v=71"></script>
 </body>
 </html>

@@ -1508,10 +1508,10 @@ body.has-sheet-open .app-stage {
 }
 
 .career-top {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px 12px;
   margin-bottom: 7px;
 }
 
@@ -1519,7 +1519,10 @@ body.has-sheet-open .app-stage {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 88px;
+  flex: 0 0 auto;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--accent);
@@ -3225,13 +3228,15 @@ body.has-sheet-open .app-stage {
   }
 
   .career-top {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
   }
 
   .year-badge {
-    min-width: 84px;
-    padding: 3px 8px;
+    min-width: 0;
+    padding: 3px 9px;
   }
 
   .hw-pill[data-tooltip]::after {
@@ -10352,4 +10357,337 @@ button.platform-chip.platform-chip-copy:hover {
 [data-theme="dark"] .platform-chip-share:focus-visible,
 .dark .platform-chip-share:focus-visible {
   outline-color: #38BDF8 !important;
+}
+
+
+/* ==========================================================================
+   V71: Fechas completas en trayectoria, diseño claro en tarjetas de pódcast,
+        cápsula horizontal Liquid Glass de compartir, 3 grupos de herramientas
+        (13) y rejilla simétrica de 6 sistemas broadcast (diciembre 2026)
+   ========================================================================== */
+
+/* B. Trayectoria profesional: evitar recorte de rangos de fecha largos (ej. «sept. 2025–ene. 2026») */
+.career-top {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 12px !important;
+}
+
+.career-org {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.year-badge {
+  flex: 0 0 auto !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .year-badge {
+    white-space: normal !important;
+    text-align: left !important;
+  }
+}
+
+/* E. Tarjetas de pódcast: volver al diseño claro en modo claro y mantener oscuro en modo oscuro */
+:root .nf-audio-cover-wrap,
+[data-theme="light"] .nf-audio-cover-wrap {
+  background-color: #F4F5F8 !important;
+}
+
+:root .nf-audio-cover-wrap::before,
+[data-theme="light"] .nf-audio-cover-wrap::before {
+  filter: blur(28px) brightness(1.18) saturate(0.92) opacity(0.30) !important;
+  transform: scale(1.18);
+}
+
+:root .nf-audio-cover-wrap::after,
+[data-theme="light"] .nf-audio-cover-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.80) 0%,
+    rgba(244, 246, 250, 0.68) 100%
+  ) !important;
+}
+
+:root .nf-audio-art-frame,
+[data-theme="light"] .nf-audio-art-frame {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(17, 19, 24, 0.08) !important;
+  box-shadow: 0 8px 20px -6px rgba(17, 19, 24, 0.16) !important;
+}
+
+:root .nf-audio-kicker,
+[data-theme="light"] .nf-audio-kicker {
+  color: #4B5563 !important;
+  text-shadow: none !important;
+}
+
+:root .nf-audio-title,
+[data-theme="light"] .nf-audio-title {
+  color: #111318 !important;
+  text-shadow: none !important;
+}
+
+:root .nf-audio-duration-badge,
+[data-theme="light"] .nf-audio-duration-badge {
+  background: rgba(255, 255, 255, 0.84) !important;
+  color: #111318 !important;
+  border: 1px solid rgba(17, 19, 24, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+:root .nf-audio-meta .nf-info-btn,
+[data-theme="light"] .nf-audio-meta .nf-info-btn {
+  background: rgba(17, 19, 24, 0.07) !important;
+  border: 1px solid rgba(17, 19, 24, 0.14) !important;
+  color: #111318 !important;
+  box-shadow: none !important;
+}
+
+:root .nf-audio-meta .nf-info-btn:hover,
+[data-theme="light"] .nf-audio-meta .nf-info-btn:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+:root .nf-audio-meta .nf-play-btn,
+[data-theme="light"] .nf-audio-meta .nf-play-btn {
+  background: #111318 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(17, 19, 24, 0.22) !important;
+}
+
+:root .nf-audio-meta .nf-play-btn:hover,
+[data-theme="light"] .nf-audio-meta .nf-play-btn:hover {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* Mantener estética oscura calibrada en modo oscuro */
+[data-theme="dark"] .nf-audio-cover-wrap,
+.dark .nf-audio-cover-wrap {
+  background-color: #0B0F1A !important;
+}
+
+[data-theme="dark"] .nf-audio-cover-wrap::before,
+.dark .nf-audio-cover-wrap::before {
+  filter: blur(22px) brightness(0.52) saturate(1.18) !important;
+  transform: scale(1.18);
+}
+
+[data-theme="dark"] .nf-audio-cover-wrap::after,
+.dark .nf-audio-cover-wrap::after {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 16, 0.24) 0%,
+    rgba(6, 9, 16, 0.42) 55%,
+    rgba(6, 9, 16, 0.68) 100%
+  ) !important;
+}
+
+[data-theme="dark"] .nf-audio-art-frame,
+.dark .nf-audio-art-frame {
+  background: #12151C !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="dark"] .nf-audio-kicker,
+.dark .nf-audio-kicker {
+  color: rgba(248, 250, 252, 0.90) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .nf-audio-title,
+.dark .nf-audio-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72), 0 4px 16px rgba(0, 0, 0, 0.52) !important;
+}
+
+[data-theme="dark"] .nf-audio-duration-badge,
+.dark .nf-audio-duration-badge {
+  background: rgba(15, 22, 36, 0.54) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+[data-theme="dark"] .nf-audio-meta .nf-info-btn,
+.dark .nf-audio-meta .nf-info-btn {
+  background: rgba(12, 15, 22, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32) !important;
+}
+
+[data-theme="dark"] .nf-audio-meta .nf-play-btn,
+.dark .nf-audio-meta .nf-play-btn {
+  background: #FFFFFF !important;
+  color: #111318 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* G. Separador entre consumo y compartir + botón Copiar enlace + cápsula horizontal Liquid Glass */
+.modal-links-divider {
+  width: 100%;
+  height: 1px;
+  margin: 14px 0 12px;
+  background: var(--border-subtle, rgba(17, 19, 24, 0.09));
+}
+
+[data-theme="dark"] .modal-links-divider,
+.dark .modal-links-divider {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.modal-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px 12px;
+  margin-top: 0 !important;
+  width: 100%;
+}
+
+.share-dock-capsule {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 999px;
+}
+
+.share-icon-btn {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 19, 24, 0.10);
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(17, 19, 24, 0.06);
+  transition: transform 0.24s var(--spring-snappy), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.share-icon-btn:hover {
+  transform: scale(1.12);
+  border-color: rgba(17, 19, 24, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 6px 16px rgba(17, 19, 24, 0.14);
+}
+
+.share-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.share-icon-btn:focus-visible {
+  outline: 2px solid #0057FF !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="dark"] .share-icon-btn,
+.dark .share-icon-btn {
+  background: rgba(248, 250, 252, 0.96);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .share-icon-btn:hover,
+.dark .share-icon-btn:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .share-icon-btn:focus-visible,
+.dark .share-icon-btn:focus-visible {
+  outline-color: #38BDF8 !important;
+}
+
+@media (max-width: 520px) {
+  .share-dock-capsule {
+    gap: 5px;
+    padding: 5px 6px;
+  }
+
+  .share-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* H. Herramientas agrupadas en 3 categorías (4, 6, 3) + rejilla 3x2 broadcast (6) */
+.software-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.software-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.software-grid.software-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.software-grid.software-grid--6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+.software-grid.software-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 960px) {
+  .software-grid.software-grid--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .software-grid.software-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .software-grid.software-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .software-grid.software-grid--4,
+  .software-grid.software-grid--6,
+  .software-grid.software-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 6 sistemas broadcast en rejilla simétrica 3x2 (escritorio y tablet) y 2x3 (móvil) */
+.hardware-pills {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 600px) {
+  .hardware-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }

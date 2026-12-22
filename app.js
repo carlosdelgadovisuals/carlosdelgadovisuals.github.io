@@ -8,7 +8,7 @@ const CATEGORIES = [
   { id: "motion", title: "Motion graphics", unitSingular: "vídeo", unitPlural: "vídeos" },
   { id: "vfx", title: "VFX", unitSingular: "vídeo", unitPlural: "vídeos" },
   { id: "diseno", title: "Diseño gráfico y editorial", shortTitle: "Diseño gráfico", unitSingular: "proyecto", unitPlural: "proyectos" },
-  { id: "sonido", title: "Sonido y pódcast", unitSingular: "episodio", unitPlural: "episodios" },
+  { id: "sonido", title: "Sonido y pódcast", unitSingular: "capítulo", unitPlural: "capítulos" },
   { id: "redaccion", title: "Redacción digital", unitSingular: "artículo", unitPlural: "artículos" }
 ];
 
@@ -24,7 +24,7 @@ const PROJECTS = [
     category: "edicion",
     contextPill: "Premiere · After Effects · InDesign",
     tools: ["Premiere Pro", "After Effects", "DaVinci Resolve", "Adobe InDesign", "Celtx"],
-    title: "La última mudanza · Reportaje documental",
+    title: "<em>La última mudanza</em> · Reportaje documental",
     subtitle: "Dirección, cámara, posproducción y edición editorial en InDesign",
     description:
       "Dirigí, rodé y posproduje este reportaje documental transmedia (pieza audiovisual y edición editorial interactiva) sobre la crisis habitacional en Madrid. Desarrollé el guion en Celtx, realicé la captación multicámara con Canon EOS R8, microfonía RØDE e iluminación Manfrotto, ejecuté el montaje narrativo, <em>motion graphics</em>, mezcla sonora y etalonaje en Premiere Pro, After Effects y DaVinci Resolve, y maqueté la publicación digital complementaria en Adobe InDesign."
@@ -36,7 +36,7 @@ const PROJECTS = [
     category: "edicion",
     contextPill: "Premiere · After Effects · DaVinci",
     tools: ["Premiere Pro", "After Effects", "Audition", "DaVinci Resolve"],
-    title: "La cultura en la cuerda floja · Documental",
+    title: "<em>La cultura en la cuerda floja</em> · Documental",
     subtitle: "Cámara, montaje, grafismo completo y etalonaje · Atresmedia",
     description:
       "Participé en este reportaje documental sobre la situación de las artes escénicas tras la pandemia (Atresmedia) como operador de cámara, montador, grafista y colorista. Realicé el montaje narrativo en Premiere Pro, diseñé y animé todos los <em>motion graphics</em> (cabecera, rótulos y paquete gráfico completo) en After Effects, ajusté el sonido en Audition y etalonicé en DaVinci Resolve bajo estándar técnico de emisión."
@@ -48,7 +48,7 @@ const PROJECTS = [
     category: "edicion",
     contextPill: "Premiere · After Effects",
     tools: ["Premiere Pro", "After Effects"],
-    title: "El Intermedio · ¿Quién es Felipe González?",
+    title: "<em>El Intermedio</em> · «¿Quién es Felipe González?»",
     subtitle: "Montaje narrativo diario en <em>prime time</em> · Globomedia",
     description:
       "Edité y monté para su emisión en <em>prime time</em> (laSexta / Globomedia – The Mediapro Studio) esta pieza de la sección «¿Quién es Felipe González?», el concurso callejero conducido por Isma Juárez donde jóvenes compiten respondiendo preguntas de cultura general y actualidad política. Trabajé el ritmo cómico, la inserción de recursos visuales y grafismo de concurso, y el acabado de audio e imagen en Premiere Pro y After Effects."
@@ -60,7 +60,7 @@ const PROJECTS = [
     category: "realizacion",
     contextPill: "EVS LSM XT · IP Director",
     tools: ["EVS LSM XT", "IP Director", "Escaleta de directo"],
-    title: "El Intermedio · Ayudante de realización",
+    title: "<em>El Intermedio</em> · Ayudante de realización",
     subtitle: "Ingesta de servidores, escaleta y paso a emisión en directo",
     description:
       "Desempeñé labores de ayudante de realización y operación de servidores en el control de directo de <em>El Intermedio</em> (laSexta). Gestioné la ingesta y organización de piezas en EVS LSM XT e IP Director, marqué pies de guion en escaleta (VTR, colas, totales y pasos entre presentadores) y di soporte al paso a emisión durante el directo en <em>prime time</em>."
@@ -72,7 +72,7 @@ const PROJECTS = [
     category: "realizacion",
     contextPill: "GV Kahuna Maverik",
     tools: ["GV Kahuna Maverik", "Memorias DMEM / DVE", "Macros M/E"],
-    title: "El Intermedio · Mezclador y memorias DVE",
+    title: "<em>El Intermedio</em> · Mezclador y memorias DVE",
     subtitle: "Configuración de gafas DVE, memorias DMEM y macros en M/E 2",
     description:
       "Configuré antes del directo el mezclador Grass Valley Kahuna Maverik (banco M/E 2) para construir las «gafas» (composición DVE de doble ventana simultánea para dúplex entre plató y conexión remota), ajustando fuentes y coordenadas X FORM en los buses KEY 1–4 (FULL y LUMA con <em>Fill/Key</em> desde <em>Stores</em>). Además, grabé memorias DMEM y <em>Snapshot</em>, asigné fuentes en <em>Button Maps</em>, ajusté efectos en DVE Mem, gestioné imágenes fijas (<em>stills</em>) y programé macros temporizadas."
@@ -84,7 +84,7 @@ const PROJECTS = [
     category: "realizacion",
     contextPill: "HRC Playout CG · X-keys",
     tools: ["HRC Playout CG", "Botonera X-keys XK-24", "Rotulación FILL 1/2"],
-    title: "El Intermedio · Tituladora y grafismo en directo",
+    title: "<em>El Intermedio</em> · Tituladora y grafismo en directo",
     subtitle: "Operación de rotulación FILL 1/2, precarga y respaldo en vivo",
     description:
       "Operé en directo la tituladora del programa mediante HRC Playout CG (sistema de grafismo de Videoreport) y botonera física X-keys (XK-24). Me encargué de preparar, revisar y lanzar en sincronía con el directo las capas de grafismo (FILL 1: faldones, <em>catch</em>, cartelas y sobreimpresiones) y los fondos de retroproyección (FILL 2), realizando la precarga en previo, el disparo de transiciones (<em>Push Up / Push Down</em>) y el respaldo con servidor espejo."
@@ -180,7 +180,7 @@ const PROJECTS = [
     category: "edicion",
     contextPill: "Producción propia · URJC",
     tools: ["Premiere Pro", "DaVinci Resolve", "Adobe Audition", "Operador de cámara", "Montaje", "Etalonaje", "Edición de sonido"],
-    title: "III Jornadas de Representación Estudiantil · URJC",
+    title: "<em>III Jornadas de Representación Estudiantil</em> · URJC",
     subtitle: "Cobertura multicámara, montaje, etalonaje y edición de sonido",
     description:
       "Resumen del tercer día de las Jornadas de Representación Estudiantil organizadas por la Casa del Estudiante y la Universidad Rey Juan Carlos (URJC). Créditos técnicos: operadores de cámara: Carlos Delgado, Alberto Manchado y Lucía Martínez. Montaje, etalonaje y edición de sonido: Carlos Delgado. Programas utilizados: Adobe Premiere Pro, DaVinci Resolve y Adobe Audition."
@@ -215,10 +215,10 @@ const PROJECTS = [
     category: "sonido",
     contextPill: "Dalet · Audition",
     tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
-    title: "Ep. 1 · Primer café del día",
+    title: "Capítulo 1 · Primer café del día",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Primer episodio de la serie documental sonora <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Realicé la documentación científica, la redacción del guion, la locución y el montaje multicapa con mezcla <em>broadcast</em> en Dalet y Adobe Audition para explicar qué ocurre en el organismo con la primera taza de la mañana, cuánta cafeína aporta frente a otras bebidas y cómo activa nuestra rutina diaria."
+      "Primer capítulo de la serie documental sonora <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Realicé la documentación científica, la redacción del guion, la locución y el montaje multicapa con mezcla <em>broadcast</em> en Dalet y Adobe Audition para explicar qué ocurre en el organismo con la primera taza de la mañana, cuánta cafeína aporta frente a otras bebidas y cómo activa nuestra rutina diaria."
   },
   {
     id: 102,
@@ -238,10 +238,10 @@ const PROJECTS = [
     category: "sonido",
     contextPill: "Dalet · Audition",
     tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
-    title: "Ep. 2 · Del puchero a la especialidad",
+    title: "Capítulo 2 · Del puchero a la especialidad",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Segundo episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Investigación documental y archivo sonoro sobre la historia del café en España: desde el tradicional café torrefacto vinculado al inventor José Gómez Tejedor hasta la transformación cultural hacia las cafeterías de especialidad, con guion, locución, edición y mezcla en Dalet y Adobe Audition."
+      "Segundo capítulo de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Investigación documental y archivo sonoro sobre la historia del café en España: desde el tradicional café torrefacto vinculado al inventor José Gómez Tejedor hasta la transformación cultural hacia las cafeterías de especialidad, con guion, locución, edición y mezcla en Dalet y Adobe Audition."
   },
   {
     id: 103,
@@ -261,10 +261,10 @@ const PROJECTS = [
     category: "sonido",
     contextPill: "Dalet · Audition",
     tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
-    title: "Ep. 3 · ¿Sabes qué te tomas?",
+    title: "Capítulo 3 · ¿Sabes qué te tomas?",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Tercer episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación especializada y estructura narrativa para desgranar la trazabilidad del grano desde la cosecha hasta la taza: varietales, altitud de cultivo, procesos de beneficio y perfiles de tueste explicados por expertos, editado y mezclado en Dalet y Adobe Audition."
+      "Tercer capítulo de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación especializada y estructura narrativa para desgranar la trazabilidad del grano desde la cosecha hasta la taza: varietales, altitud de cultivo, procesos de beneficio y perfiles de tueste explicados por expertos, editado y mezclado en Dalet y Adobe Audition."
   },
   {
     id: 104,
@@ -284,10 +284,10 @@ const PROJECTS = [
     category: "sonido",
     contextPill: "Dalet · Audition",
     tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
-    title: "Ep. 4 · El café controla el mundo",
+    title: "Capítulo 4 · El café controla el mundo",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Cuarto episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación económica y geopolítica sobre el café como materia prima en los mercados internacionales: análisis de aranceles, impacto climático y conflictos globales en el precio de cada taza, con guion, locución, diseño sonoro y mezcla en Dalet y Adobe Audition."
+      "Cuarto capítulo de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación económica y geopolítica sobre el café como materia prima en los mercados internacionales: análisis de aranceles, impacto climático y conflictos globales en el precio de cada taza, con guion, locución, diseño sonoro y mezcla en Dalet y Adobe Audition."
   },
   {
     id: 105,
@@ -307,10 +307,10 @@ const PROJECTS = [
     category: "sonido",
     contextPill: "Dalet · Audition",
     tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
-    title: "Ep. 5 · ¿Dónde te sabe más rico el café?",
+    title: "Capítulo 5 · ¿Dónde te sabe más rico el café?",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Quinto y último episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación sociocultural, diseño sonoro inmersivo, locución y montaje final en Dalet y Adobe Audition para retratar las cafeterías como espacios cotidianos de encuentro, conversación y vínculo humano."
+      "Quinto y último capítulo de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación sociocultural, diseño sonoro inmersivo, locución y montaje final en Dalet y Adobe Audition para retratar las cafeterías como espacios cotidianos de encuentro, conversación y vínculo humano."
   },
   {
     "id": 201,
@@ -1966,8 +1966,28 @@ function positionMobileDroplet(targetBtn, instant = false) {
   }
 }
 
+const SECTION_TITLES = {
+  inicio: "Carlos Delgado",
+  portfolio: "Portfolio · Carlos Delgado",
+  trayectoria: "Trayectoria · Carlos Delgado",
+  herramientas: "Herramientas · Carlos Delgado",
+  certificaciones: "Formación · Carlos Delgado"
+};
+
+function syncDocumentTitleForSection(sectionId) {
+  const key = sectionId && SECTION_TITLES[sectionId] ? sectionId : "inicio";
+  const nextTitle = SECTION_TITLES[key];
+  if (document.title !== nextTitle) {
+    document.title = nextTitle;
+  }
+}
+
 function setActiveSection(sectionId, instant = false) {
   currentActiveSectionId = sectionId;
+  if (typeof modal === "undefined" || !modal || modal.hidden) {
+    lastKnownSectionId = sectionId || "inicio";
+    syncDocumentTitleForSection(sectionId);
+  }
   if (sectionId !== "portfolio") {
     activeSheetRailCat = null;
   }
@@ -2011,6 +2031,7 @@ function navigateToSection(sectionId, options = {}) {
   }
   lastKnownSectionId = sectionId || "inicio";
   setActiveSection(sectionId, false);
+  syncDocumentTitleForSection(sectionId);
   closeBottomSheet(false, true);
   if (!skipHistory && window.history && typeof window.history.pushState === "function") {
     const targetUrl = getSectionRoutePath(sectionId);
@@ -2282,6 +2303,65 @@ window.addEventListener(
   { passive: true }
 );
 
+// Sync document.title via IntersectionObserver as user scrolls across sections (when modal is closed)
+if ("IntersectionObserver" in window) {
+  const titleVisibleSections = new Map();
+  const sectionTitleObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const sid = entry.target.dataset.titleSection || entry.target.id || "inicio";
+        if (entry.isIntersecting) {
+          titleVisibleSections.set(sid, entry.intersectionRatio);
+        } else {
+          titleVisibleSections.delete(sid);
+        }
+      });
+      if (isProgrammaticScroll || (typeof modal !== "undefined" && modal && !modal.hidden)) return;
+      if (window.scrollY < 140) {
+        lastKnownSectionId = "inicio";
+        syncDocumentTitleForSection("inicio");
+        return;
+      }
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        lastKnownSectionId = "certificaciones";
+        syncDocumentTitleForSection("certificaciones");
+        return;
+      }
+      let bestSection = null;
+      let bestRatio = 0;
+      for (const sid of SECTIONS_ORDER) {
+        const ratio = titleVisibleSections.get(sid) || 0;
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestSection = sid;
+        }
+      }
+      if (bestSection) {
+        lastKnownSectionId = bestSection;
+        syncDocumentTitleForSection(bestSection);
+      }
+    },
+    {
+      threshold: [0.15, 0.35, 0.55],
+      rootMargin: "-15% 0px -35% 0px"
+    }
+  );
+  const heroObserveEl = document.querySelector(".hero-card");
+  if (heroObserveEl) {
+    heroObserveEl.dataset.titleSection = "inicio";
+    sectionTitleObserver.observe(heroObserveEl);
+  }
+  ["portfolio", "trayectoria", "herramientas", "certificaciones"].forEach((sid) => {
+    const el = document.getElementById(sid);
+    if (el) {
+      el.dataset.titleSection = sid;
+      sectionTitleObserver.observe(el);
+    }
+  });
+}
+
 // ==========================================================================
 // 4. RAIL ARROWS & DIRECT MEDIA PLAY TRIGGER WITH SPATIAL ORIGIN
 // ==========================================================================
@@ -2492,6 +2572,33 @@ const ROUTE_TO_SECTION = {
   "formación": "certificaciones",
   certificaciones: "certificaciones"
 };
+const CATEGORY_TO_ROUTE = {
+  edicion: "edicion",
+  realizacion: "realizacion-tv",
+  motion: "motion-graphics",
+  vfx: "vfx",
+  diseno: "diseno-grafico",
+  sonido: "sonido-y-podcast",
+  redaccion: "redaccion-digital"
+};
+const ROUTE_CATEGORIES_RE =
+  "edicion|realizacion-tv|realizacion|motion-graphics|motion|vfx|diseno-grafico|diseno|sonido-y-podcast|sonido|redaccion-digital|redaccion";
+const PATH_BASE_STRIP_RE = new RegExp(
+  `/(inicio|portfolio|trayectoria|herramientas|formacion|formación|certificaciones|(?:proyecto|${ROUTE_CATEGORIES_RE})(?:/.*)?)/?$`,
+  "i"
+);
+const PROJECT_PATH_ANY_RE = new RegExp(
+  `/(?:proyecto|${ROUTE_CATEGORIES_RE})/[^/]+/?$`,
+  "i"
+);
+const PROJECT_HASH_ANY_RE = new RegExp(
+  `^#(?:proyecto|${ROUTE_CATEGORIES_RE})-([^/]+)$`,
+  "i"
+);
+const PROJECT_REL_CAT_RE = new RegExp(
+  `^(${ROUTE_CATEGORIES_RE})/([^/]+)$`,
+  "i"
+);
 
 function computeAppBasePath() {
   if (!IS_HTTP_ORIGIN) return "/";
@@ -2499,10 +2606,7 @@ function computeAppBasePath() {
   try {
     p = decodeURIComponent(p);
   } catch (_) {}
-  p = p.replace(
-    /\/(inicio|portfolio|trayectoria|herramientas|formacion|formación|certificaciones|proyecto(?:\/.*)?)\/?$/i,
-    "/"
-  );
+  p = p.replace(PATH_BASE_STRIP_RE, "/");
   if (!p.endsWith("/")) {
     p = p.replace(/[^/]*$/, "");
   }
@@ -2546,10 +2650,15 @@ function getSectionRoutePath(sectionId) {
   return route ? `${APP_BASE_PATH}${route}` : APP_BASE_PATH;
 }
 
+function getProjectCategoryRoute(project) {
+  return CATEGORY_TO_ROUTE[project?.category] || "portfolio";
+}
+
 function getProjectRoutePath(project) {
   const slug = project?.slug || `proyecto-${Number(project?.id || 0)}`;
-  if (!IS_HTTP_ORIGIN) return `#proyecto-${slug}`;
-  return `${APP_BASE_PATH}proyecto/${encodeURIComponent(slug)}`;
+  const catSlug = getProjectCategoryRoute(project);
+  if (!IS_HTTP_ORIGIN) return `#${catSlug}-${slug}`;
+  return `${APP_BASE_PATH}${catSlug}/${encodeURIComponent(slug)}`;
 }
 
 function getProjectShareUrl(project) {
@@ -2557,7 +2666,8 @@ function getProjectShareUrl(project) {
   if (IS_HTTP_ORIGIN && window.location.origin && window.location.origin !== "null") {
     return `${window.location.origin}${getProjectRoutePath(project)}`;
   }
-  return `${window.location.href.split("#")[0]}#proyecto-${encodeURIComponent(project.slug || project.id)}`;
+  const catSlug = getProjectCategoryRoute(project);
+  return `${window.location.href.split("#")[0]}#${catSlug}-${encodeURIComponent(project.slug || project.id)}`;
 }
 
 function copyProjectLinkWithToast(projectId) {
@@ -2571,35 +2681,6 @@ function copyProjectLinkWithToast(projectId) {
   );
 }
 
-function shareProjectToInstagram(projectId) {
-  const project = PROJECTS.find((p) => p.id === Number(projectId));
-  if (!project) return;
-  const shareUrl = getProjectShareUrl(project);
-  const shareTitle = `${stripEm(project.title)} · Carlos Delgado`;
-  const shareText = `${shareTitle} — ${shareUrl}`;
-
-  if (navigator.share) {
-    navigator
-      .share({ title: shareTitle, text: shareTitle, url: shareUrl })
-      .catch((err) => {
-        if (err && err.name === "AbortError") return;
-        copyTextWithToast(
-          shareText,
-          "Enlace copiado. Pégalo en Instagram DM o Historias.",
-          "No se pudo copiar el enlace."
-        );
-      });
-    return;
-  }
-
-  copyTextWithToast(
-    shareUrl,
-    "Enlace copiado. Pégalo en un DM o en Historias de Instagram.",
-    "No se pudo copiar el enlace."
-  );
-  window.open("https://www.instagram.com/direct/inbox/", "_blank", "noopener,noreferrer");
-}
-
 function buildCopyLinkChipHtml(projectId) {
   const project = PROJECTS.find((p) => p.id === Number(projectId));
   if (!project) return "";
@@ -2608,35 +2689,37 @@ function buildCopyLinkChipHtml(projectId) {
   const encUrl = encodeURIComponent(shareUrl);
   const encText = encodeURIComponent(shareText);
   const waHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
-  const xHref = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
   const liHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
-  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+  const xHref = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+  const threadsHref = `https://www.threads.net/intent/post?text=${encText}&url=${encUrl}`;
+  const redditHref = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+  const tgHref = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
 
   return `
     <button type="button" class="platform-chip platform-chip-copy" data-copy-project-link="${Number(project.id)}" aria-label="Copiar enlace directo de este proyecto">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       <span>Copiar enlace</span>
     </button>
-    <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-wa" aria-label="Compartir en WhatsApp">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-      <span>WhatsApp</span>
-    </a>
-    <button type="button" class="platform-chip platform-chip-share platform-chip-ig" data-share-instagram="${Number(project.id)}" aria-label="Compartir en Instagram DM o Historias" title="Compartir en Instagram DM o Historias">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-      <span>Instagram</span>
-    </button>
-    <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-x" aria-label="Compartir en X">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      <span>X</span>
-    </a>
-    <a href="${liHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-li" aria-label="Compartir en LinkedIn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
-      <span>LinkedIn</span>
-    </a>
-    <a href="${fbHref}" target="_blank" rel="noopener noreferrer" class="platform-chip platform-chip-share platform-chip-fb" aria-label="Compartir en Facebook">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-      <span>Facebook</span>
-    </a>
+    <div class="share-dock-capsule liquid-glass" role="group" aria-label="Compartir en redes sociales">
+      <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-wa" aria-label="Compartir en WhatsApp" title="WhatsApp">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+      </a>
+      <a href="${liHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-li" aria-label="Compartir en LinkedIn" title="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+      </a>
+      <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-x" aria-label="Compartir en X" title="X">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#111318" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="${threadsHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-threads" aria-label="Compartir en Threads" title="Threads">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#111318" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
+      </a>
+      <a href="${redditHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-reddit" aria-label="Compartir en Reddit" title="Reddit">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#FF4500" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm5.8-9.73a1.45 1.45 0 0 0-2.46-.84c-1-.71-2.38-1.17-3.9-1.22l.66-3.12 2.16.46a1.05 1.05 0 1 0 .22-1.02l-2.47-.52a.49.49 0 0 0-.58.38l-.75 3.5c-1.56.04-2.97.5-3.99 1.22a1.45 1.45 0 1 0-1.6 2.38 2.86 2.86 0 0 0-.04.45c0 2.3 2.68 4.17 5.99 4.17 3.31 0 6-1.87 6-4.17 0-.15-.01-.31-.04-.46.46-.25.8-.72.8-1.21zm-8.61.98a1.05 1.05 0 1 1 2.1 0 1.05 1.05 0 0 1-2.1 0zm5.5 2.77c-.72.72-2.09.77-2.69.77s-1.97-.05-2.69-.77a.36.36 0 0 1 .5-.5c.45.45 1.41.61 2.19.61.77 0 1.74-.16 2.19-.61a.36.36 0 0 1 .5.5zm-.18-1.72a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1z"/></svg>
+      </a>
+      <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-tg" aria-label="Compartir en Telegram" title="Telegram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+      </a>
+    </div>
   `;
 }
 
@@ -2653,13 +2736,6 @@ modalExternalLinksDelegateTarget?.addEventListener("click", (e) => {
     const projectId = Number(copyBtn.getAttribute("data-copy-project-link"));
     if (projectId) copyProjectLinkWithToast(projectId);
     return;
-  }
-  const igBtn = e.target.closest("[data-share-instagram]");
-  if (igBtn) {
-    e.preventDefault();
-    e.stopPropagation();
-    const projectId = Number(igBtn.getAttribute("data-share-instagram"));
-    if (projectId) shareProjectToInstagram(projectId);
   }
 });
 
@@ -3688,7 +3764,6 @@ function renderArticlePreview(project) {
         <h4 class="article-preview-headline">${formatInlineEm(project.title)}</h4>
         ${bulletsHtml}
         ${project.excerpt ? `<p class="article-preview-excerpt">${formatInlineEm(project.excerpt)}</p>` : ""}
-        ${project.description ? `<p class="article-preview-context">${formatInlineEm(project.description)}</p>` : ""}
         <div class="article-preview-actions">
           <a href="${escapeHtml(project.rtveUrl)}" target="_blank" rel="noopener noreferrer" class="article-preview-cta">
             <span>Leer artículo en RNE Audio</span>
@@ -3712,8 +3787,8 @@ function buildArticleExternalHtml(project) {
 
 function buildAudioPlatformsHtml(project) {
   return `
-    <div class="modal-platforms-group" aria-label="Escuchar este episodio en plataformas">
-      <span class="modal-platforms-label">Escuchar episodio en</span>
+    <div class="modal-platforms-group" aria-label="Escuchar este capítulo en plataformas">
+      <span class="modal-platforms-label">Escuchar capítulo en</span>
       <div class="modal-platforms-row">
         <a href="${project.rtveUrl}" target="_blank" rel="noopener noreferrer" class="platform-chip">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5A717" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="#111318"/></svg>
@@ -3868,7 +3943,7 @@ function syncHistoryOnOverlayOpen(overlayType, projectId = null, replace = false
     overlayType === "project"
       ? project
         ? getProjectRoutePath(project)
-        : `#proyecto-${Number(projectId)}`
+        : `#portfolio-${Number(projectId)}`
       : IS_HTTP_ORIGIN
       ? `${window.location.pathname}${window.location.search}#menu`
       : "#menu";
@@ -3888,20 +3963,20 @@ function syncHistoryOnOverlayOpen(overlayType, projectId = null, replace = false
 }
 
 function syncHistoryOnOverlayClose(overlayType, fromPopstate = false) {
+  const restoreSection =
+    window.history.state?.returnSection || lastKnownSectionId || currentActiveSectionId || "inicio";
   if (overlayType === "project") {
-    document.title = "Carlos Delgado";
+    syncDocumentTitleForSection(restoreSection);
   }
   if (fromPopstate || !window.history) return;
-  const fallbackUrl = getSectionRoutePath(
-    window.history.state?.returnSection || lastKnownSectionId || "inicio"
-  );
+  const fallbackUrl = getSectionRoutePath(restoreSection);
   if (window.history.state?.cdOverlay === overlayType) {
     try {
       window.history.back();
     } catch (_) {
       try {
         window.history.replaceState(
-          { cdSection: lastKnownSectionId || "inicio" },
+          { cdSection: restoreSection },
           "",
           fallbackUrl
         );
@@ -3909,8 +3984,8 @@ function syncHistoryOnOverlayClose(overlayType, fromPopstate = false) {
     }
   } else if (
     (overlayType === "project" &&
-      (/^#proyecto-[a-z0-9-]+$/i.test(window.location.hash) ||
-        /\/proyecto\/[^/]+\/?$/i.test(window.location.pathname))) ||
+      (PROJECT_HASH_ANY_RE.test(window.location.hash) ||
+        PROJECT_PATH_ANY_RE.test(window.location.pathname))) ||
     (overlayType === "sheet" && window.location.hash === "#menu")
   ) {
     try {
@@ -4010,10 +4085,12 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
   }
 
   const copyLinkChipHtml = buildCopyLinkChipHtml(project.id);
+  const linksDividerHtml = `<div class="modal-links-divider" aria-hidden="true"></div>`;
   modalExternalLinks.hidden = false;
   if (isAudioProject) {
     modalExternalLinks.innerHTML = `
       ${buildAudioPlatformsHtml(project)}
+      ${linksDividerHtml}
       <div class="modal-share-row">${copyLinkChipHtml}</div>
     `;
   } else if (isArticleProject) {
@@ -4024,12 +4101,14 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
         <div class="modal-platforms-row">
           ${buildArticleExternalHtml(project)}
         </div>
+        ${linksDividerHtml}
         <div class="modal-share-row">${copyLinkChipHtml}</div>
       `;
     }
   } else if (isDesignProject) {
     modalExternalLinks.innerHTML = `
       ${buildDesignExternalHtml(project)}
+      ${linksDividerHtml}
       <div class="modal-share-row">${copyLinkChipHtml}</div>
     `;
   } else {
@@ -4040,6 +4119,7 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
           <span>Ver en YouTube</span>
         </a>
       </div>
+      ${linksDividerHtml}
       <div class="modal-share-row">${copyLinkChipHtml}</div>
     `;
   }
@@ -4168,6 +4248,7 @@ function closeProjectModal(dismissVector = null, fromPopstate = false) {
 
   document.body.classList.remove("has-modal-open");
   syncHistoryOnOverlayClose("project", fromPopstate);
+  syncDocumentTitleForSection(lastKnownSectionId || currentActiveSectionId || "inicio");
 
   modal.hidden = true;
   modal.classList.remove("is-closing");
@@ -4655,6 +4736,9 @@ window.addEventListener("popstate", (e) => {
     closeBottomSheet(true);
   }
   handleRouteNavigation();
+  if (modal.hidden) {
+    syncDocumentTitleForSection(lastKnownSectionId || currentActiveSectionId || "inicio");
+  }
 });
 
 function trapFocusInContainer(e, container) {
@@ -5045,18 +5129,34 @@ function handleRouteNavigation() {
     return;
   }
 
-  // 1. Check hash-based project deep links (#proyecto-<id> or #proyecto-<slug>)
-  const hashProjectMatch = rawHash.match(/^#proyecto-([^/]+)$/i);
+  // 1. Check hash-based project deep links (#<cat>-<slug>, legacy #proyecto-<id|slug>)
+  const hashProjectMatch = rawHash.match(PROJECT_HASH_ANY_RE);
   if (hashProjectMatch) {
     const project = resolveProjectFromToken(hashProjectMatch[1]);
     if (project) {
+      const canonical = getProjectRoutePath(project);
+      if (window.history && typeof window.history.replaceState === "function") {
+        try {
+          window.history.replaceState(
+            {
+              cdOverlay: "project",
+              projectId: project.id,
+              slug: project.slug,
+              returnSection: lastKnownSectionId || "inicio"
+            },
+            "",
+            canonical
+          );
+        } catch (_) {}
+      }
       const triggerCard = document.querySelector(`.nf-card[data-id="${project.id}"]`);
       openProjectModal(project.id, "media", triggerCard, { skipHistory: true });
+      document.title = `${stripEm(project.title)} · Carlos Delgado`;
       return;
     }
   }
 
-  // 2. Check clean pathname routes (/proyecto/<slug>, /trayectoria, /portfolio, /herramientas, /formacion)
+  // 2. Check clean pathname routes (/<categoria>/<slug>, legacy /proyecto/<slug>, /trayectoria, /portfolio, /herramientas, /formacion)
   if (IS_HTTP_ORIGIN) {
     let pathname = window.location.pathname || "/";
     try {
@@ -5067,12 +5167,33 @@ function handleRouteNavigation() {
       : pathname.replace(/^\/+/, "");
     const cleanRel = relPath.replace(/\/+$/, "").toLowerCase();
 
-    const pathProjectMatch = cleanRel.match(/^proyecto\/([^/]+)$/i);
-    if (pathProjectMatch) {
-      const project = resolveProjectFromToken(pathProjectMatch[1]);
+    const legacyProjectMatch = cleanRel.match(/^proyecto\/([^/]+)$/i);
+    const catProjectMatch = cleanRel.match(PROJECT_REL_CAT_RE);
+    if (legacyProjectMatch || catProjectMatch) {
+      const token = legacyProjectMatch ? legacyProjectMatch[1] : catProjectMatch[2];
+      const project = resolveProjectFromToken(token);
       if (project) {
+        const canonical = getProjectRoutePath(project);
+        if (window.history && typeof window.history.replaceState === "function") {
+          const currentPathEncoded = window.location.pathname;
+          if (legacyProjectMatch || currentPathEncoded !== canonical) {
+            try {
+              window.history.replaceState(
+                {
+                  cdOverlay: "project",
+                  projectId: project.id,
+                  slug: project.slug,
+                  returnSection: lastKnownSectionId || "inicio"
+                },
+                "",
+                canonical
+              );
+            } catch (_) {}
+          }
+        }
         const triggerCard = document.querySelector(`.nf-card[data-id="${project.id}"]`);
         openProjectModal(project.id, "media", triggerCard, { skipHistory: true });
+        document.title = `${stripEm(project.title)} · Carlos Delgado`;
         return;
       }
     }
@@ -5101,6 +5222,7 @@ function handleRouteNavigation() {
     lastKnownSectionId = "inicio";
     if (!modal.hidden) closeProjectModal(null, true);
     if (ios27BottomSheet && !ios27BottomSheet.hidden) closeBottomSheet(true);
+    syncDocumentTitleForSection("inicio");
   }
 }
 
