@@ -27,7 +27,7 @@ const PROJECTS = [
     title: "La última mudanza · Reportaje documental",
     subtitle: "Dirección, cámara, postproducción y edición editorial en InDesign",
     description:
-      "Dirigí, rodé y postproduje este reportaje documental transmedia (pieza audiovisual y edición editorial interactiva) sobre la crisis habitacional en Madrid. Desarrollé el guion en Celtx, realicé la captación multicámara con Canon EOS R8, microfonía Røde e iluminación Manfrotto, ejecuté el montaje narrativo, motion graphics, mezcla sonora y etalonaje en Premiere Pro, After Effects y DaVinci Resolve, y maqueté la publicación digital complementaria en Adobe InDesign."
+      "Dirigí, rodé y postproduje este reportaje documental transmedia (pieza audiovisual y edición editorial interactiva) sobre la crisis habitacional en Madrid. Desarrollé el guion en Celtx, realicé la captación multicámara con Canon EOS R8, microfonía Røde e iluminación Manfrotto, ejecuté el montaje narrativo, <em>motion graphics</em>, mezcla sonora y etalonaje en Premiere Pro, After Effects y DaVinci Resolve, y maqueté la publicación digital complementaria en Adobe InDesign."
   },
   {
     id: 2,
@@ -39,7 +39,7 @@ const PROJECTS = [
     title: "La cultura en la cuerda floja · Documental",
     subtitle: "Cámara, montaje, grafismo completo y etalonaje · Atresmedia",
     description:
-      "Participé en este reportaje documental sobre la situación de las artes escénicas tras la pandemia (Atresmedia) como operador de cámara, montador, grafista y colorista. Realicé el montaje narrativo en Premiere Pro, diseñé y animé todos los motion graphics (cabecera, rótulos y paquete gráfico completo) en After Effects, ajusté el sonido en Audition y etalonicé en DaVinci Resolve bajo estándar técnico de emisión."
+      "Participé en este reportaje documental sobre la situación de las artes escénicas tras la pandemia (Atresmedia) como operador de cámara, montador, grafista y colorista. Realicé el montaje narrativo en Premiere Pro, diseñé y animé todos los <em>motion graphics</em> (cabecera, rótulos y paquete gráfico completo) en After Effects, ajusté el sonido en Audition y etalonicé en DaVinci Resolve bajo estándar técnico de emisión."
   },
   {
     id: 3,
@@ -49,9 +49,9 @@ const PROJECTS = [
     contextPill: "Premiere · After Effects",
     tools: ["Premiere Pro", "After Effects", "Photoshop"],
     title: "El Intermedio · ¿Quién es Felipe González?",
-    subtitle: "Montaje narrativo diario en prime time · Globomedia",
+    subtitle: "Montaje narrativo diario en <em>prime time</em> · Globomedia",
     description:
-      "Edité y monté para su emisión en prime time (laSexta / Globomedia - The Mediapro Studio) esta pieza de la sección «¿Quién es Felipe González?», el concurso callejero conducido por Isma Juárez donde jóvenes compiten respondiendo preguntas de cultura general y actualidad política. Trabajé el ritmo cómico, la inserción de recursos visuales y grafismo de concurso, y el acabado de audio e imagen en Premiere Pro y After Effects."
+      "Edité y monté para su emisión en <em>prime time</em> (laSexta / Globomedia – The Mediapro Studio) esta pieza de la sección «¿Quién es Felipe González?», el concurso callejero conducido por Isma Juárez donde jóvenes compiten respondiendo preguntas de cultura general y actualidad política. Trabajé el ritmo cómico, la inserción de recursos visuales y grafismo de concurso, y el acabado de audio e imagen en Premiere Pro y After Effects."
   },
   {
     id: 4,
@@ -63,7 +63,7 @@ const PROJECTS = [
     title: "El Intermedio · Ayudante de realización",
     subtitle: "Ingesta de servidores, escaleta y paso a emisión en directo",
     description:
-      "Desempeñé labores de ayudante de realización y operación de servidores en el control de directo de El Intermedio (laSexta). Gestioné la ingesta y organización de piezas en EVS LSM XT e IP Director, marqué pies de guion en escaleta (VTR, colas, total y pasos entre presentadores) y di soporte al paso a emisión durante el directo en prime time."
+      "Desempeñé labores de ayudante de realización y operación de servidores en el control de directo de <em>El Intermedio</em> (laSexta). Gestioné la ingesta y organización de piezas en EVS LSM XT e IP Director, marqué pies de guion en escaleta (VTR, colas, totales y pasos entre presentadores) y di soporte al paso a emisión durante el directo en <em>prime time</em>."
   },
   {
     id: 5,
@@ -75,19 +75,19 @@ const PROJECTS = [
     title: "El Intermedio · Mezclador y memorias DVE",
     subtitle: "Configuración de gafas DVE, memorias DMEM y macros en M/E 2",
     description:
-      "Configuré previamente al directo el mezclador Grass Valley Kahuna Maverik (banco M/E 2) para construir las «gafas» (composición DVE de doble ventana simultánea para dúplex entre plató y conexión remota), ajustando fuentes y coordenadas X FORM en los buses KEY 1–4 (FULL y LUMA con Fill/Key desde Stores). Además, grabé memorias DMEM y Snapshot, asigné fuentes en Button Maps, configuré efectos en DVE Mem, gestioné Stills y programé Macros temporizadas."
+      "Configuré antes del directo el mezclador Grass Valley Kahuna Maverik (banco M/E 2) para construir las «gafas» (composición DVE de doble ventana simultánea para dúplex entre plató y conexión remota), ajustando fuentes y coordenadas X FORM en los buses KEY 1–4 (FULL y LUMA con <em>Fill/Key</em> desde <em>Stores</em>). Además, grabé memorias DMEM y <em>Snapshot</em>, asigné fuentes en <em>Button Maps</em>, ajusté efectos en DVE Mem, gestioné imágenes fijas (<em>stills</em>) y programé macros temporizadas."
   },
   {
     id: 6,
     mediaType: "video",
     youtubeId: "ytwwJeSTglk",
     category: "realizacion",
-    contextPill: "HRC Playout CG · X-Keys",
-    tools: ["HRC Playout CG", "Botonera X-Keys", "Rotulación FILL 1/2"],
+    contextPill: "HRC Playout CG · X-keys",
+    tools: ["HRC Playout CG", "Botonera X-keys XK-24", "Rotulación FILL 1/2"],
     title: "El Intermedio · Tituladora y grafismo en directo",
     subtitle: "Operación de rotulación FILL 1/2, precarga y respaldo en vivo",
     description:
-      "Operé en directo la tituladora del programa mediante HRC Playout CG y botonera física X-Keys (XKEYS24). Me encargué de preparar, revisar y lanzar en sincronía con el directo las capas de grafismo (FILL 1: faldones, catch, cartelas y sobreimpresiones) y los fondos de retroproyección (FILL 2), realizando la precarga en previo, el disparo de transiciones (Push Up / Push Down) y el respaldo con servidor espejo."
+      "Operé en directo la tituladora del programa mediante HRC Playout CG (sistema de grafismo de Videoreport) y botonera física X-keys (XK-24). Me encargué de preparar, revisar y lanzar en sincronía con el directo las capas de grafismo (FILL 1: faldones, <em>catch</em>, cartelas y sobreimpresiones) y los fondos de retroproyección (FILL 2), realizando la precarga en previo, el disparo de transiciones (<em>Push Up / Push Down</em>) y el respaldo con servidor espejo."
   },
   {
     id: 7,
@@ -96,10 +96,10 @@ const PROJECTS = [
     category: "motion",
     contextPill: "Pixel Art 2D · Animación",
     tools: ["After Effects", "Premiere Pro", "Audition"],
-    title: "Game Dunk Show · Cabecera infotainment",
+    title: "<em>Game Dunk Show</em> · Cabecera <em>infotainment</em>",
     subtitle: "Animación 2D en After Effects y Premiere · Mezcla en Audition",
     description:
-      "Creé íntegramente esta cabecera infotainment combinando estética de interferencia analógica y animación 2D pixel art en Adobe After Effects y Premiere Pro, y produje el diseño sonoro completo (efectos retro y mezcla rítmica) en Adobe Audition."
+      "Creé íntegramente esta cabecera <em>infotainment</em> combinando estética de interferencia analógica y animación 2D <em>pixel art</em> en Adobe After Effects y Premiere Pro, y produje el diseño sonoro completo (efectos retro y mezcla rítmica) en Adobe Audition."
   },
   {
     id: 8,
@@ -108,10 +108,10 @@ const PROJECTS = [
     category: "motion",
     contextPill: "Identidad visual",
     tools: ["After Effects", "Illustrator", "Premiere Pro"],
-    title: "Elekaese Talks 002 · Diseño de paquete gráfico",
-    subtitle: "Grafista 1 y motion grapher · Leo Rizzi · Identidad visual animada y cortinillas",
+    title: "<em>ELEKAESE Talks 002</em> · Diseño de paquete gráfico",
+    subtitle: "Grafista 1 y <em>motion grapher</em> · Leo Rizzi · Identidad visual animada y cortinillas",
     description:
-      "Rol de Grafista 1 (junto a Ariadna Ruiz como Grafista 2) en la segunda entrega de ELEKAESE Talks junto a la productora Llama Ring Ring! con motivo de la entrevista a Leo Rizzi (Pájaro Azul Extended Version). Desarrollé el paquete gráfico completo en Adobe After Effects e Illustrator: cortinilla de entrada, faldones identificativos, tarjetas visuales de la sección de ruleta, recursos animados para redes sociales y títulos de crédito."
+      "Rol de Grafista 1 (junto a Ariadna Ruiz como Grafista 2) en la segunda entrega de <em>ELEKAESE Talks</em> junto a la productora Llama Ring Ring! con motivo de la entrevista a Leo Rizzi (<em>Pájaro Azul Extended Version</em>). Desarrollé el paquete gráfico completo en Adobe After Effects e Illustrator: cortinilla de entrada, faldones identificativos, tarjetas visuales de la sección de ruleta, recursos animados para redes sociales y títulos de crédito."
   },
   {
     id: 12,
@@ -120,10 +120,10 @@ const PROJECTS = [
     category: "motion",
     contextPill: "Identidad visual",
     tools: ["After Effects", "Illustrator"],
-    title: "Elekaese Talks 001 · Diseño de paquete gráfico",
-    subtitle: "Grafista y motion grapher · Gráficos en pantalla y recursos visuales",
+    title: "<em>ELEKAESE Talks 001</em> · Diseño de paquete gráfico",
+    subtitle: "Grafista 1 y <em>motion grapher</em> · <em>DANITO</em> · Gráficos en pantalla y recursos visuales",
     description:
-      "Rol de Grafista 1 (junto a Ariadna Ruiz como Grafista 2) en la primera entrega de ELEKAESE Talks junto a la productora Llama Ring Ring! con motivo del lanzamiento del álbum DANITO. Desarrollo de grafismos y elementos visuales de sección."
+      "Rol de Grafista 1 (junto a Ariadna Ruiz como Grafista 2) en la primera entrega de <em>ELEKAESE Talks</em> junto a la productora Llama Ring Ring! con motivo del lanzamiento del álbum <em>DANITO</em>. Desarrollo de grafismos y elementos visuales de sección."
   },
   {
     id: 11,
@@ -132,10 +132,10 @@ const PROJECTS = [
     category: "motion",
     contextPill: "Identidad visual",
     tools: ["After Effects", "Illustrator", "Cámara"],
-    title: "Elekaese Talks 000 · Diseño de paquete gráfico",
-    subtitle: "Grafista y motion grapher · Paquete gráfico completo y cámara",
+    title: "<em>ELEKAESE Talks 000</em> · Diseño de paquete gráfico",
+    subtitle: "Grafista y <em>motion grapher</em> · Paquete gráfico completo y cámara",
     description:
-      "Participé como diseñador de grafismos, motion grapher y operador de cámara en la entrevista a San Tosielo para ELEKAESE MAG. El sistema visual incluye cortinilla animada, careta cinética, tercios inferiores legibles, etiquetas de redes y cierre musical."
+      "Participé como diseñador de grafismos, <em>motion grapher</em> y operador de cámara en la entrevista a San Tosielo para <em>ELEKAESE MAG</em>. El sistema visual incluye cortinilla animada, careta cinética, tercios inferiores legibles, etiquetas de redes y cierre musical."
   },
   {
     id: 14,
@@ -143,7 +143,7 @@ const PROJECTS = [
     youtubeId: "J0WOdeOTCoI",
     category: "motion",
     contextPill: "Rediseño de marca · Logo animado",
-    tools: ["After Effects", "Illustrator", "Motion Graphics"],
+    tools: ["After Effects", "Illustrator", "<em>Motion graphics</em>"],
     title: "Ü Motorsport · Rediseño de identidad visual",
     subtitle: "Animación de logotipo y presentación de la nueva identidad visual",
     description:
@@ -156,10 +156,10 @@ const PROJECTS = [
     category: "vfx",
     contextPill: "After Effects · Iluminación 3D",
     tools: ["After Effects", "Iluminación 3D", "Premiere Pro"],
-    title: "Stranger Things · Recreación de cabecera",
+    title: "<em>Stranger Things</em> · Recreación de cabecera",
     subtitle: "Composición por capas, iluminación volumétrica y diseño sonoro",
     description:
-      "Recreé la secuencia de apertura de Stranger Things realizando todas las animaciones de motion graphics, la iluminación volumétrica y la composición visual en Adobe After Effects y Premiere Pro, además de la sincronización rítmica y el diseño sonoro en Premiere Pro."
+      "Recreé la secuencia de apertura de <em>Stranger Things</em> realizando todas las animaciones de <em>motion graphics</em>, la iluminación volumétrica y la composición visual en Adobe After Effects y Premiere Pro, además de la sincronización rítmica y el diseño sonoro en Premiere Pro."
   },
   {
     id: 10,
@@ -167,11 +167,11 @@ const PROJECTS = [
     youtubeId: "8TVB-Eu_xRU",
     category: "edicion",
     contextPill: "Producción propia · Evento motor",
-    tools: ["Cámara", "Realización", "Operador de gimbal (DJI Ronin)", "Dirección de fotografía", "Motion grapher", "Editor", "Colorista", "Premiere Pro", "After Effects", "DaVinci Resolve"],
+    tools: ["Cámara", "Realización", "Operador de <em>gimbal</em> (DJI Ronin)", "Dirección de fotografía", "<em>Motion grapher</em>", "Editor", "Colorista", "Premiere Pro", "After Effects", "DaVinci Resolve"],
     title: "Ü Motorsport · Madrid Motor Student Jarama 2024",
-    subtitle: "Producción integral: cámara/Ronin, realización, dirección de foto, montaje, color y motion graphics",
+    subtitle: "Producción integral: cámara/Ronin, realización, dirección de fotografía, montaje, color y <em>motion graphics</em>",
     description:
-      "Cobertura y montaje de ritmo rápido para el monoplaza #296 de la Universidad Rey Juan Carlos en el Circuito de Madrid Jarama – RACE. Producción integral desempeñando los roles de operador de cámara, realizador, operador de estabilizador (DJI Ronin), director de fotografía, motion grapher, editor y colorista. Integración de planos en pista, plano cenital embarcado y animaciones de logotipo de entrada y cierre."
+      "Cobertura y montaje de ritmo rápido para el monoplaza #296 de la Universidad Rey Juan Carlos en el Circuito de Madrid Jarama-RACE. Producción integral desempeñando los roles de operador de cámara, realizador, operador de estabilizador (DJI Ronin), director de fotografía, <em>motion grapher</em>, editor y colorista. Integración de planos en pista, plano cenital embarcado y animaciones de logotipo de entrada y cierre."
   },
   {
     id: 13,
@@ -183,7 +183,7 @@ const PROJECTS = [
     title: "III Jornadas de Representación Estudiantil · URJC",
     subtitle: "Cobertura multicámara, montaje, etalonaje y edición de sonido",
     description:
-      "Resumen del tercer día de las Jornadas de Representación Estudiantil organizadas por la Casa del Estudiante y la Universidad Rey Juan Carlos (URJC). Créditos técnicos. Operadores de cámara: Carlos Delgado, Alberto Manchado y Lucía Martínez. Montaje, etalonaje y edición de sonido: Carlos Delgado. Softwares utilizados: Adobe Premiere Pro, DaVinci Resolve y Adobe Audition."
+      "Resumen del tercer día de las Jornadas de Representación Estudiantil organizadas por la Casa del Estudiante y la Universidad Rey Juan Carlos (URJC). Créditos técnicos: operadores de cámara: Carlos Delgado, Alberto Manchado y Lucía Martínez. Montaje, etalonaje y edición de sonido: Carlos Delgado. Programas utilizados: Adobe Premiere Pro, DaVinci Resolve y Adobe Audition."
   },
   {
     id: 15,
@@ -192,7 +192,7 @@ const PROJECTS = [
     category: "edicion",
     contextPill: "Montaje rítmico · Etalonaje",
     tools: ["Montaje narrativo", "Etalonaje", "Postproducción"],
-    title: "AUDI R8 4.2 TSI 2020",
+    title: "Audi R8 4.2 TSI 2020",
     subtitle: "Montaje dinámico y etalonaje cinematográfico · Proyecto audiovisual",
     description:
       "Pieza audiovisual centrada en el ritmo de montaje, la sincronización musical y el acabado de color. Dirección de montaje, tratamiento cromático y flujo completo de postproducción orientado a destacar el diseño y carácter del vehículo."
@@ -214,11 +214,11 @@ const PROJECTS = [
     ivooxUrl: PODCAST_SHOW_URLS.ivoox,
     category: "sonido",
     contextPill: "Dalet · Audition",
-    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla broadcast"],
+    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
     title: "Ep. 1 · Primer café del día",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Primer episodio de la serie documental sonora «Llevas dos cafés de más» (RNE Audio · RTVE). Realicé la documentación científica, la redacción del guion, la locución y el montaje multicapa con mezcla broadcast en Dalet y Adobe Audition para explicar qué ocurre en el organismo con la primera taza de la mañana, cuánta cafeína aporta frente a otras bebidas y cómo activa nuestra rutina diaria."
+      "Primer episodio de la serie documental sonora <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Realicé la documentación científica, la redacción del guion, la locución y el montaje multicapa con mezcla <em>broadcast</em> en Dalet y Adobe Audition para explicar qué ocurre en el organismo con la primera taza de la mañana, cuánta cafeína aporta frente a otras bebidas y cómo activa nuestra rutina diaria."
   },
   {
     id: 102,
@@ -237,11 +237,11 @@ const PROJECTS = [
     ivooxUrl: PODCAST_SHOW_URLS.ivoox,
     category: "sonido",
     contextPill: "Dalet · Audition",
-    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla broadcast"],
+    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
     title: "Ep. 2 · Del puchero a la especialidad",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Segundo episodio de «Llevas dos cafés de más» (RNE Audio · RTVE). Investigación documental y archivo sonoro sobre la historia del café en España: desde el tradicional café torrefacto vinculado al inventor José Gómez Tejedor hasta la transformación cultural hacia las cafeterías de especialidad, con guion, locución, edición y mezcla en Dalet y Adobe Audition."
+      "Segundo episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Investigación documental y archivo sonoro sobre la historia del café en España: desde el tradicional café torrefacto vinculado al inventor José Gómez Tejedor hasta la transformación cultural hacia las cafeterías de especialidad, con guion, locución, edición y mezcla en Dalet y Adobe Audition."
   },
   {
     id: 103,
@@ -260,11 +260,11 @@ const PROJECTS = [
     ivooxUrl: PODCAST_SHOW_URLS.ivoox,
     category: "sonido",
     contextPill: "Dalet · Audition",
-    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla broadcast"],
+    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
     title: "Ep. 3 · ¿Sabes qué te tomas?",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Tercer episodio de «Llevas dos cafés de más» (RNE Audio · RTVE). Documentación especializada y estructura narrativa para desgranar la trazabilidad del grano desde la cosecha hasta la taza: varietales, altitud de cultivo, procesos de beneficio y perfiles de tueste explicados por expertos, editado y mezclado en Dalet y Adobe Audition."
+      "Tercer episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación especializada y estructura narrativa para desgranar la trazabilidad del grano desde la cosecha hasta la taza: varietales, altitud de cultivo, procesos de beneficio y perfiles de tueste explicados por expertos, editado y mezclado en Dalet y Adobe Audition."
   },
   {
     id: 104,
@@ -283,11 +283,11 @@ const PROJECTS = [
     ivooxUrl: PODCAST_SHOW_URLS.ivoox,
     category: "sonido",
     contextPill: "Dalet · Audition",
-    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla broadcast"],
+    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
     title: "Ep. 4 · El café controla el mundo",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Cuarto episodio de «Llevas dos cafés de más» (RNE Audio · RTVE). Documentación económica y geopolítica sobre el café como materia prima en los mercados internacionales: análisis de aranceles, impacto climático y conflictos globales en el precio de cada taza, con guion, locución, diseño sonoro y mezcla en Dalet y Adobe Audition."
+      "Cuarto episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación económica y geopolítica sobre el café como materia prima en los mercados internacionales: análisis de aranceles, impacto climático y conflictos globales en el precio de cada taza, con guion, locución, diseño sonoro y mezcla en Dalet y Adobe Audition."
   },
   {
     id: 105,
@@ -306,11 +306,11 @@ const PROJECTS = [
     ivooxUrl: PODCAST_SHOW_URLS.ivoox,
     category: "sonido",
     contextPill: "Dalet · Audition",
-    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla broadcast"],
+    tools: ["Dalet", "Adobe Audition", "Guion y locución", "Mezcla <em>broadcast</em>"],
     title: "Ep. 5 · ¿Dónde te sabe más rico el café?",
     subtitle: "Cocreador y documentalista · Guion, locución, montaje y mezcla (Dalet y Audition)",
     description:
-      "Quinto y último episodio de «Llevas dos cafés de más» (RNE Audio · RTVE). Documentación sociocultural, diseño sonoro inmersivo, locución y montaje final en Dalet y Adobe Audition para retratar las cafeterías como espacios cotidianos de encuentro, conversación y vínculo humano."
+      "Quinto y último episodio de <em>Llevas dos cafés de más</em> (RNE Audio · RTVE). Documentación sociocultural, diseño sonoro inmersivo, locución y montaje final en Dalet y Adobe Audition para retratar las cafeterías como espacios cotidianos de encuentro, conversación y vínculo humano."
   },
   {
     "id": 201,
@@ -506,7 +506,7 @@ const PROJECTS = [
       "Periodismo digital",
       "Historia y viajes"
     ],
-    "title": "El guía 'Irlanda Oculta' destapa el Dublín más tenebroso: del origen de Drácula a las balas en Correos",
+    "title": "El guía «Irlanda Oculta» destapa el Dublín más tenebroso: del origen de Drácula a las balas en Correos",
     "subtitle": "Redacción digital · RNE Audio · Imanes de nevera · 31.07.2026",
     "highlights": [
       "Álvaro Ordóñez desvela la verdadera historia de Halloween y las consecuencias de la Primera Guerra Mundial.",
@@ -564,7 +564,7 @@ const PROJECTS = [
       "Periodismo digital",
       "Divulgación y salud"
     ],
-    "title": "El nutricionista de 'Mi dieta cojea' dicta sentencia sobre la leche: el falso mito de los tres vasos al día",
+    "title": "El nutricionista de <em>Mi dieta cojea</em> dicta sentencia sobre la leche: el falso mito de los tres vasos al día",
     "subtitle": "Redacción digital · RNE Audio · El despertador de RNE · 28.07.2026",
     "highlights": [
       "Aitor Sánchez desmonta los bulos de la industria y advierte de que el exceso de leche roba espacio a alimentos más sanos.",
@@ -622,7 +622,7 @@ const PROJECTS = [
       "Periodismo digital",
       "Lanzamiento"
     ],
-    "title": "El crimen de la carbonara y el asesinato que enmudeció a Roma: RNE estrena 'Imanes de nevera'",
+    "title": "El crimen de la carbonara y el asesinato que enmudeció a Roma: RNE estrena <em>Imanes de nevera</em>",
     "subtitle": "Redacción digital · RNE Audio · Imanes de nevera · 24.07.2026",
     "highlights": [
       "Una guía y un chef local detallan cómo esquivar la masificación para entender el valor de las ruinas y saborear la auténtica gastronomía.",
@@ -651,7 +651,7 @@ const PROJECTS = [
       "Periodismo digital",
       "Psicología y cultura"
     ],
-    "title": "Jesús Terrés y Leo Mateos se sientan 'Frente al espejo' para dialogar con el miedo",
+    "title": "Jesús Terrés y Leo Mateos se sientan en <em>Frente al espejo</em> para dialogar con el miedo",
     "subtitle": "Redacción digital · RNE Audio · Frente al espejo · 22.07.2026",
     "highlights": [
       "Yolanda Pintor estrena un formato inmersivo que transforma la ansiedad en una herramienta de ayuda y creatividad.",
@@ -709,7 +709,7 @@ const PROJECTS = [
       "Periodismo digital",
       "Entrevista"
     ],
-    "title": "Eduardo Strauch, sobre la tragedia de los Andes 54 años después: \"Nuestra historia ha salvado de suicidios\"",
+    "title": "Eduardo Strauch, sobre la tragedia de los Andes 54 años después: «Nuestra historia ha salvado de suicidios»",
     "subtitle": "Redacción digital · RNE Audio · La hora inesperada · 21.07.2026",
     "highlights": [
       "El superviviente del accidente detalla en La hora inesperada el liderazgo silencioso que los mantuvo con vida durante 72 días.",
@@ -821,14 +821,14 @@ const PROJECTS = [
     "coverPos": "50% 50%",
     "coverAlt": "Rels B en el Movistar Arena de Madrid frente a la pantalla A New Star",
     "heroFit": "cover",
-    "title": "Rels B brilla en Madrid con la energía de «A New Star»",
-    "subtitle": "El cantante mallorquín inaugura su gira mundial con dos sold outs consecutivos y treinta mil almas coreando la presentación de su último álbum",
+    "title": "Rels B brilla en Madrid con la energía de <em>A New Star</em>",
+    "subtitle": "El cantante mallorquín inaugura su gira mundial con dos <em>sold outs</em> consecutivos y treinta mil almas coreando la presentación de su último álbum",
     "shortDate": "6 mar 2025",
     "dateFull": "6 mar 2025",
     "readTime": "~4 min",
     "byline": "Carlos Delgado",
     "contextPill": "ELEKAESE",
-    "description": "Crónica del doble sold out de Rels B en el Movistar Arena de Madrid (1 y 2 de marzo de 2025).",
+    "description": "Crónica del doble <em>sold out</em> de Rels B en el Movistar Arena de Madrid (1 y 2 de marzo de 2025).",
     "tools": [
       "ELEKAESE",
       "Crónica",
@@ -849,7 +849,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "La puesta en escena fue una oda a la versatilidad, fusionando la energía vibrante del reggaetón en Un Rodeooo y Sin Gato (MIAU!) con la intimidad de las baladas cómo dormiste? y La Vida Sin Ti. La noche alcanzó su clímax emotivo con Te Regalo, donde Rels B y J Abecia deleitaron al público con una conmovedora interpretación a capela, acompañados por el guitarrista Omar Alcaide. Fue en ese preciso instante cuando un fan, conmovido por la letra, aprovechó la emoción del ambiente en la pista para pedir matrimonio a su pareja. El vídeo de esta escena, difundido en las historias de Instagram de Rels B, se viralizó en cuestión de minutos."
+        "text": "La puesta en escena fue una oda a la versatilidad, fusionando la energía vibrante del reguetón en «Un Rodeooo» y Sin Gato (MIAU!) con la intimidad de las baladas cómo dormiste? y La Vida Sin Ti. La noche alcanzó su clímax emotivo con Te Regalo, donde Rels B y J Abecia deleitaron al público con una conmovedora interpretación a capela, acompañados por el guitarrista Omar Alcaide. Fue en ese preciso instante cuando un fan, conmovido por la letra, aprovechó la emoción del ambiente en la pista para pedir matrimonio a su pareja. El vídeo de esta escena, difundido en las historias de Instagram de Rels B, se viralizó en cuestión de minutos."
       },
       {
         "type": "p",
@@ -883,13 +883,13 @@ const PROJECTS = [
     "coverAlt": "Dailos MB cantando en directo bajo iluminación roja en la Sala Clamores",
     "heroFit": "cover",
     "title": "Dailos MB: «Nuestro R&B conecta generaciones con un sonido que mezcla lo clásico y lo moderno»",
-    "subtitle": "El cantante canario presenta su último EP ‘Amor y Malos Hábitos’ y reflexiona sobre sus raíces y su debut en Madrid",
+    "subtitle": "El cantante canario presenta su último EP <em>Amor y malos hábitos</em> y reflexiona sobre sus raíces y su debut en Madrid",
     "shortDate": "12 dic 2024",
     "dateFull": "12 dic 2024",
     "readTime": "~5 min",
     "byline": "Carlos Delgado",
     "contextPill": "ELEKAESE",
-    "description": "Entrevista exclusiva con Dailos MB en el camerino de la Sala Clamores de Madrid tras presentar Amor y Malos Hábitos.",
+    "description": "Entrevista exclusiva con Dailos MB en el camerino de la Sala Clamores de Madrid tras presentar <em>Amor y malos hábitos</em>.",
     "tools": [
       "ELEKAESE",
       "Entrevista",
@@ -903,7 +903,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Entre abrazos y palabras de agradecimiento a sus fans, Dailos Minguillón se toma un momento para hablar, con la humildad que lo caracteriza, en exclusiva con ELEKAESE, ofreciendo un recorrido íntimo por su trayectoria. Desde su infancia surcando las olas en la Playa del Socorro, Dailos ha construido una carrera marcada por su autenticidad y pasión. Con un currículum que no deja de crecer, Dailos MB ha brillado en eventos tan destacados como el showcase de los Premios Goya 2023, los Carnavales de Santa Cruz de Tenerife o el GranCa Live Fest, donde llevó su música al Estadio de Gran Canaria ante miles de asistentes. Su paso por localidades como Arucas y otros escenarios más íntimos refuerzan su capacidad de emocionar tanto en festivales o eventos multitudinarios como en encuentros cercanos. Su ascenso ha culminado con la gira de presentación de su último trabajo Amor y Malos Hábitos en la icónica Sala Clamores de Madrid, que lo ha consolidado como uno de los artistas emergentes a tener en cuenta en 2025."
+        "text": "Entre abrazos y palabras de agradecimiento a sus fans, Dailos Minguillón se toma un momento para hablar, con la humildad que lo caracteriza, en exclusiva con ELEKAESE, ofreciendo un recorrido íntimo por su trayectoria. Desde su infancia surcando las olas en la Playa del Socorro, Dailos ha construido una carrera marcada por su autenticidad y pasión. Con un currículum que no deja de crecer, Dailos MB ha brillado en eventos tan destacados como el showcase de los Premios Goya 2023, los Carnavales de Santa Cruz de Tenerife o el GranCa Live Fest, donde llevó su música al Estadio de Gran Canaria ante miles de asistentes. Su paso por localidades como Arucas y otros escenarios más íntimos refuerzan su capacidad de emocionar tanto en festivales o eventos multitudinarios como en encuentros cercanos. Su ascenso ha culminado con la gira de presentación de su último trabajo <em>Amor y malos hábitos</em> en la icónica Sala Clamores de Madrid, que lo ha consolidado como uno de los artistas emergentes a tener en cuenta en 2025."
       },
       {
         "type": "q",
@@ -955,7 +955,7 @@ const PROJECTS = [
       },
       {
         "type": "q",
-        "text": "¿Participó en la producción, mezcla, masterización y creación de los videoclips de ‘Amor y Malos Hábitos’?"
+        "text": "¿Participó en la producción, mezcla, masterización y creación de los videoclips de <em>Amor y malos hábitos</em>?"
       },
       {
         "type": "p",
@@ -1135,14 +1135,14 @@ const PROJECTS = [
     "recognitionImage": "assets/elekaese/dellafuente-reconocimiento.jpg",
     "recognitionAlt": "Historia de Instagram de DELLAFUENTE (@dellafuente) compartiendo la reseña de Torii Yama publicada en ELEKAESE Magazine",
     "recognitionCaption": "DELLAFUENTE compartió la reseña de Torii Yama en sus historias de Instagram.",
-    "title": "DELLAFUENTE es candidato al ‘Premio Puskas’ a mejor álbum del año con ‘TORII YAMA’",
-    "subtitle": "El cantante granadino acaba de lanzar su nuevo disco en el que combina géneros como el flamenco, el techno o el reggaeton",
+    "title": "DELLAFUENTE es candidato al «Premio Puskas» a mejor álbum del año con <em>Torii Yama</em>",
+    "subtitle": "El cantante granadino acaba de lanzar su nuevo disco en el que combina géneros como el flamenco, el <em>techno</em> o el reguetón",
     "shortDate": "17 jun 2024",
     "dateFull": "17 jun 2024",
     "readTime": "~3 min",
     "byline": "Carlos Delgado",
     "contextPill": "ELEKAESE",
-    "description": "Reseña editorial de TORII YAMA de DELLAFUENTE, compartida por el propio artista.",
+    "description": "Reseña editorial de <em>Torii Yama</em> de DELLAFUENTE, compartida por el propio artista.",
     "tools": [
       "ELEKAESE",
       "Reseña",
@@ -1199,7 +1199,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "Dellafuente ha vuelto a hacer honor al lema que inunda sus redes sociales: «Música Folklórica Atemporal». El artista granadino ha creado un conjunto de costumbres tradicionales y populares con la fusión de géneros que ha generado en este álbum y ha creado una identidad cultural propia que traspasa las fronteras de Andalucía, las diferentes tribus urbanas, el flamenco, la poesía o incluso la moda, con su marca DELLAFUENTE F.C. El cantante armillero ha vuelto a derramar todos sus sentimientos en un disco que ha roto los esquemas de la música urbana al fusionar el flamenco, el techno o el reggaeton. Canciones como ‘Malicia’, donde mezcla el flamenco con el techno, el deep house o el trance, o ’13 Preguntas’, en la que combina el flamenco con el reggaeton, son una brisa de verano refrescante y revolucionaria para una escena urbana encasillada muchas veces en un mismo concepto musical."
+        "text": "Dellafuente ha vuelto a hacer honor al lema que inunda sus redes sociales: «Música Folklórica Atemporal». El artista granadino ha creado un conjunto de costumbres tradicionales y populares con la fusión de géneros que ha generado en este álbum y ha creado una identidad cultural propia que traspasa las fronteras de Andalucía, las diferentes tribus urbanas, el flamenco, la poesía o incluso la moda, con su marca DELLAFUENTE F.C. El cantante armillero ha vuelto a derramar todos sus sentimientos en un disco que ha roto los esquemas de la música urbana al fusionar el flamenco, el techno o el reguetón. Canciones como ‘Malicia’, donde mezcla el flamenco con el techno, el deep house o el trance, o ’13 Preguntas’, en la que combina el flamenco con el reguetón, son una brisa de verano refrescante y revolucionaria para una escena urbana encasillada muchas veces en un mismo concepto musical."
       },
       {
         "type": "p",
@@ -1224,14 +1224,14 @@ const PROJECTS = [
     "coverPos": "50% 24%",
     "coverAlt": "Maikel Delacalle en directo en la Sala Paqui bajo focos violeta y azul",
     "heroFit": "contain",
-    "title": "Maikel Delacalle conquista la capital: “El público de Madrid es mi favorito”",
-    "subtitle": "El cantante canario hace ‘sold out’ y devuelve el R&B a la escena urbana madrileña",
+    "title": "Maikel Delacalle conquista la capital: «El público de Madrid es mi favorito»",
+    "subtitle": "El cantante canario hace <em>sold out</em> y devuelve el R&B a la escena urbana madrileña",
     "shortDate": "1 mar 2024",
     "dateFull": "1 mar 2024",
     "readTime": "~3 min",
     "byline": "Carlos Delgado",
     "contextPill": "ELEKAESE",
-    "description": "Crónica del sold out de Maikel Delacalle en la Sala Paqui de Madrid.",
+    "description": "Crónica del <em>sold out</em> de Maikel Delacalle en la Sala Paqui de Madrid.",
     "tools": [
       "ELEKAESE",
       "Crónica",
@@ -1248,7 +1248,7 @@ const PROJECTS = [
       },
       {
         "type": "p",
-        "text": "El ambiente era heterogéneo, desde chicas “pijas” hasta chicos jóvenes con camisetas del cantante 2Pac y pantalones anchos. También había padres con sus hijas pequeñas subidas a los hombros o niñas de 8 años bailando las canciones de Maikel Delacalle. Si de algo puede estar orgulloso Maikel es de haber creado una subcultura singular que unifica las identidades de diversas tribus urbanas con una estética única. Su música incorpora elementos del rhythm and blues contemporáneo, hip hop, dancehall y reggaeton, que enamoran a varias generaciones, y ha creado una comunidad unida que desafía las etiquetas."
+        "text": "El ambiente era heterogéneo, desde chicas “pijas” hasta chicos jóvenes con camisetas del cantante 2Pac y pantalones anchos. También había padres con sus hijas pequeñas subidas a los hombros o niñas de 8 años bailando las canciones de Maikel Delacalle. Si de algo puede estar orgulloso Maikel es de haber creado una subcultura singular que unifica las identidades de diversas tribus urbanas con una estética única. Su música incorpora elementos del rhythm and blues contemporáneo, hip hop, <em>dancehall</em> y reguetón, que enamoran a varias generaciones, y ha creado una comunidad unida que desafía las etiquetas."
       },
       {
         "type": "p",
@@ -1321,9 +1321,9 @@ const PROJECTS = [
       "Fotomontaje",
       "Composición tipográfica"
     ],
-    "title": "R&B Magazine · Cómo diseñar la portada de un álbum",
-    "subtitle": "Reportaje maquetado a doble página y propuesta de portada para el concurso de Aleluya (Rels B)",
-    "description": "Diseño editorial, maquetación en Adobe InDesign y redacción de un reportaje a doble página (pp. 60–61, sección #Diseño) para el número de junio de 2020 de R&B Magazine, firmado por Carlos Delgado. La pieza explica paso a paso una propuesta de portada realizada en Adobe Photoshop para el concurso del álbum Aleluya de Rels B (sencillos «Para Llegar Arriba (Pt.1)» y «Aleluya (Pt.2)»), partiendo de un fotograma del videoclip «Orgullo»: integración mediante trazados de elementos (alas, corona, altar, cruz y sangre), capas, objetos inteligentes, máscaras de capa, resplandores interiores y exteriores, sombras e iluminaciones, composición tipográfica (título, artista, crédito «prod. skyrompiendo» y etiqueta Parental Advisory) y maqueta del vinilo."
+    "title": "<em>R&B Magazine</em> · Cómo diseñar la portada de un álbum",
+    "subtitle": "Reportaje maquetado a doble página y propuesta de portada para el concurso de <em>Aleluya</em> (Rels B)",
+    "description": "Diseño editorial, maquetación en Adobe InDesign y redacción de un reportaje a doble página (pp. 60–61, sección #Diseño) para el número de junio de 2020 de <em>R&B Magazine</em>. La pieza explica paso a paso una propuesta de portada realizada en Adobe Photoshop para el concurso del álbum <em>Aleluya</em> de Rels B (sencillos «Para Llegar Arriba (Pt. 1)» y «Aleluya (Pt. 2)»), partiendo de un fotograma del videoclip «Orgullo»: integración mediante trazados de elementos (alas, corona, altar, cruz y sangre), capas, objetos inteligentes, máscaras de capa, resplandores interiores y exteriores, sombras e iluminaciones, composición tipográfica (título, artista, crédito «prod. Sky Rompiendo» y etiqueta <em>Parental Advisory</em>) y maqueta del vinilo."
   },
   {
     "id": 302,
@@ -1353,7 +1353,7 @@ const PROJECTS = [
     ],
     "title": "Restauración fotográfica · Antes y después",
     "subtitle": "Reconstrucción de pliegues, grietas, manchas y recuperación tonal en fotografía antigua",
-    "description": "Trabajo de restauración digital y retoque fino sobre una fotografía impresa en tono sepia con deterioro severo: eliminación de un pliegue horizontal profundo que atravesaba ambas figuras y las cruces, reconstrucción de roturas y pérdidas de emulsión en trajes y manos, limpieza de arañazos sobre los rostros y el fondo, retirada de manchas y recuperación homogénea de la textura y el tono original."
+    "description": "Trabajo de restauración digital y retoque fino sobre una fotografía impresa en tono sepia con deterioro acusado: eliminación de un pliegue horizontal profundo que atravesaba ambas figuras y las cruces, reconstrucción de roturas y pérdidas de emulsión en trajes y manos, limpieza de arañazos sobre los rostros y el fondo, retirada de manchas y recuperación homogénea de la textura y el tono original."
   }
 ];
 
@@ -1379,6 +1379,16 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function stripEm(str) {
+  return String(str ?? "").replace(/<\/?em>/gi, "");
+}
+
+function formatInlineEm(str) {
+  return escapeHtml(str)
+    .replace(/&lt;em&gt;/gi, "<em>")
+    .replace(/&lt;\/em&gt;/gi, "</em>");
 }
 
 // ==========================================================================
@@ -1425,7 +1435,7 @@ const COVER_META = {
   104: { pill: "RNE Audio", eyebrow: "Capítulo 4" },
   105: { pill: "RNE Audio", eyebrow: "Capítulo 5" },
   215: { pill: "Especial verano", eyebrow: "RNE Audio" },
-  216: { pill: "ELEKAESE", eyebrow: "Amor y Malos Hábitos", artTheme: "ek-dailos-int", cover: "assets/elekaese/dailos-entrevista.jpg", coverPos: "50% 24%" },
+  216: { pill: "ELEKAESE", eyebrow: "Amor y malos hábitos", artTheme: "ek-dailos-int", cover: "assets/elekaese/dailos-entrevista.jpg", coverPos: "50% 24%" },
   217: { pill: "ELEKAESE", eyebrow: "Condeduque · Madrid", artTheme: "ek-dellafuente", cover: "assets/elekaese/dellafuente-torii-yama.jpg", coverPos: "50% 0%" },
   218: { pill: "ELEKAESE", eyebrow: "Movistar Arena", artTheme: "ek-rels", cover: "assets/elekaese/rels-b-cronica.jpg", coverPos: "50% 50%" },
   219: { pill: "ELEKAESE", eyebrow: "La Riviera", artTheme: "ek-zetazen", cover: "assets/elekaese/zetazen-cronica.jpg", coverPos: "50% 62%" },
@@ -1446,7 +1456,8 @@ function renderNetflixRails() {
         const isAudio = project.mediaType === "audio";
         const isArticle = project.mediaType === "article";
         const isDesign = project.mediaType === "design";
-        const safeTitle = escapeHtml(project.title);
+        const safeTitle = escapeHtml(stripEm(project.title));
+        const cardTitleHtml = formatInlineEm(project.title);
 
         const cardActionsHtml = `
           <div class="nf-card-actions">
@@ -1497,7 +1508,7 @@ function renderNetflixRails() {
           : "";
         const articleCoverUrl = project.coverUrl || meta.cover || "";
         const articleCoverPos = project.coverPos || meta.coverPos || "50% 35%";
-        const articleCoverAlt = project.coverAlt || project.title;
+        const articleCoverAlt = stripEm(project.coverAlt || project.title);
         const articlePhotoHtml = articleCoverUrl
           ? `<img class="nf-article-photo" src="${escapeHtml(articleCoverUrl)}" alt="${escapeHtml(articleCoverAlt)}" style="object-position: ${escapeHtml(articleCoverPos)};" loading="lazy" decoding="async" /><span class="nf-article-photo-scrim" aria-hidden="true"></span>`
           : `<span class="nf-article-orb" aria-hidden="true"></span>`;
@@ -1509,7 +1520,7 @@ function renderNetflixRails() {
                 <div class="nf-article-editorial">
                   <div class="nf-article-copy">
                     ${articleEyebrow ? `<span class="nf-article-kicker">${articleEyebrow}</span>` : ""}
-                    <h3 class="nf-article-title">${safeTitle}</h3>
+                    <h3 class="nf-article-title">${cardTitleHtml}</h3>
                   </div>
                   <div class="nf-article-footer">
                     <div class="nf-article-tags">
@@ -1548,7 +1559,7 @@ function renderNetflixRails() {
               <img
                 class="nf-thumb nf-design-thumb"
                 src="${escapeHtml(project.coverUrl)}"
-                alt="${escapeHtml(project.coverAlt || project.title)}"
+                alt="${escapeHtml(stripEm(project.coverAlt || project.title))}"
                 decoding="async"
               />
             `
@@ -1576,7 +1587,7 @@ function renderNetflixRails() {
           ? ""
           : `
             <div class="nf-overlay-bottom">
-              <h3 class="nf-poster-title">${safeTitle}</h3>
+              <h3 class="nf-poster-title">${cardTitleHtml}</h3>
               ${cardActionsHtml}
             </div>
           `;
@@ -2883,7 +2894,7 @@ function renderVideoEmbed(project) {
     <iframe
       class="is-ready"
       src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}"
-      title="${escapeHtml(project.title)}"
+      title="${escapeHtml(stripEm(project.title))}"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       referrerpolicy="strict-origin-when-cross-origin"
       loading="eager"
@@ -2988,7 +2999,7 @@ function renderSpotifyEpisodeEmbed(project) {
   const baseUrl = project.spotifyEmbedUrl || `https://open.spotify.com/embed/episode/${episodeId}?utm_source=generator`;
   const embedSrc = isDark && !baseUrl.includes("theme=") ? `${baseUrl}&theme=0` : baseUrl;
   const coverSrc = escapeHtml(project.coverUrl || project.fallbackCoverUrl || "assets/podcast/ep1.jpg");
-  const safeTitle = escapeHtml(project.title);
+  const safeTitle = escapeHtml(stripEm(project.title));
   const safeShortTitle = escapeHtml(project.shortTitle || project.title);
   const safeDur = escapeHtml(project.durationLabel || "");
   const safeSpotifyUrl = escapeHtml(project.spotifyUrl || "https://open.spotify.com");
@@ -3089,8 +3100,8 @@ function renderDesignPreview(project) {
           ${metaBlockHtml}
         </div>
         <div class="design-viewer-copy">
-          <h4 class="design-viewer-title">${escapeHtml(project.title)}</h4>
-          ${project.subtitle ? `<p class="design-viewer-subtitle">${escapeHtml(project.subtitle)}</p>` : ""}
+          <h4 class="design-viewer-title">${formatInlineEm(project.title)}</h4>
+          ${project.subtitle ? `<p class="design-viewer-subtitle">${formatInlineEm(project.subtitle)}</p>` : ""}
         </div>
 
         <div class="design-compare-wrap" data-no-modal-swipe>
@@ -3261,8 +3272,8 @@ function renderDesignPreview(project) {
         ${metaBlockHtml}
       </div>
       <div class="design-viewer-copy">
-        <h4 class="design-viewer-title">${escapeHtml(project.title)}</h4>
-        ${project.subtitle ? `<p class="design-viewer-subtitle">${escapeHtml(project.subtitle)}</p>` : ""}
+        <h4 class="design-viewer-title">${formatInlineEm(project.title)}</h4>
+        ${project.subtitle ? `<p class="design-viewer-subtitle">${formatInlineEm(project.subtitle)}</p>` : ""}
       </div>
 
       <div class="design-spread-grid is-spread" data-spread-grid>${pagesHtml}</div>
@@ -3300,10 +3311,10 @@ function renderArticlePreview(project) {
 
   if (isEmbedded) {
     const blocksHtml = project.blocks.map((blk) => {
-      if (blk.type === "h5") return `<h5>${escapeHtml(blk.text)}</h5>`;
-      if (blk.type === "q") return `<p class="article-reader-qa-q">${escapeHtml(blk.text)}</p>`;
-      if (blk.type === "quote") return `<blockquote class="article-reader-pullquote">${escapeHtml(blk.text)}</blockquote>`;
-      return `<p>${escapeHtml(blk.text)}</p>`;
+      if (blk.type === "h5") return `<h5>${formatInlineEm(blk.text)}</h5>`;
+      if (blk.type === "q") return `<p class="article-reader-qa-q">${formatInlineEm(blk.text)}</p>`;
+      if (blk.type === "quote") return `<blockquote class="article-reader-pullquote">${formatInlineEm(blk.text)}</blockquote>`;
+      return `<p>${formatInlineEm(blk.text)}</p>`;
     }).join("");
 
     const proofId = `recognition-proof-${project.id}`;
@@ -3321,7 +3332,7 @@ function renderArticlePreview(project) {
             <img
               class="article-reader-hero-img"
               src="${escapeHtml(project.coverUrl)}"
-              alt="${escapeHtml(project.coverAlt || project.title)}"
+              alt="${escapeHtml(stripEm(project.coverAlt || project.title))}"
               style="object-position: ${escapeHtml(project.coverPos || "50% 35%")};"
               decoding="async"
             />
@@ -3336,11 +3347,11 @@ function renderArticlePreview(project) {
               <span class="article-reader-proof-badge">★ Reconocimiento del artista</span>
               ${project.recognitionCaption ? `<figcaption class="article-reader-proof-caption">${escapeHtml(project.recognitionCaption)}</figcaption>` : ""}
             </div>
-            <a class="article-reader-proof-link" data-lightbox-src="${escapeHtml(project.recognitionImage)}" data-lightbox-title="Reconocimiento del artista · ${escapeHtml(project.program || project.sourceOutlet || "ELEKAESE")}" data-lightbox-alt="${escapeHtml(project.recognitionAlt || project.recognitionNote || project.title)}" href="${escapeHtml(project.recognitionImage)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura a tamaño completo: ${escapeHtml(project.recognitionAlt || project.recognitionNote || project.title)}">
+            <a class="article-reader-proof-link" data-lightbox-src="${escapeHtml(project.recognitionImage)}" data-lightbox-title="Reconocimiento del artista · ${escapeHtml(project.program || project.sourceOutlet || "ELEKAESE")}" data-lightbox-alt="${escapeHtml(stripEm(project.recognitionAlt || project.recognitionNote || project.title))}" href="${escapeHtml(project.recognitionImage)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura a tamaño completo: ${escapeHtml(project.recognitionAlt || project.recognitionNote || project.title)}">
               <img
                 class="article-reader-proof-img"
                 src="${escapeHtml(project.recognitionImage)}"
-                alt="${escapeHtml(project.recognitionAlt || project.recognitionNote || project.title)}"
+                alt="${escapeHtml(stripEm(project.recognitionAlt || project.recognitionNote || project.title))}"
                 loading="eager"
                 decoding="async"
               />
@@ -3360,8 +3371,8 @@ function renderArticlePreview(project) {
             <span class="article-preview-meta-text">${escapeHtml(project.dateFull || project.shortDate)} · ${escapeHtml(bylineLabel)}</span>
             ${project.readTime ? `<span class="article-reader-readtime">Lectura ${escapeHtml(project.readTime)}</span>` : ""}
           </div>
-          <h4 class="article-preview-headline">${escapeHtml(project.title)}</h4>
-          ${project.subtitle ? `<p class="article-reader-subtitle">${escapeHtml(project.subtitle)}</p>` : ""}
+          <h4 class="article-preview-headline">${formatInlineEm(project.title)}</h4>
+          ${project.subtitle ? `<p class="article-reader-subtitle">${formatInlineEm(project.subtitle)}</p>` : ""}
           ${recognitionHtml}
           ${heroHtml}
           <div class="article-reader-body">${blocksHtml}</div>
@@ -3405,7 +3416,7 @@ function renderArticlePreview(project) {
 
   const bullets = Array.isArray(project.highlights) ? project.highlights : [];
   const bulletsHtml = bullets.length
-    ? `<ul class="article-preview-bullets">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+    ? `<ul class="article-preview-bullets">${bullets.map((b) => `<li>${formatInlineEm(b)}</li>`).join("")}</ul>`
     : "";
 
   const previewThemeClass = escapeHtml((COVER_META[project.id] && COVER_META[project.id].artTheme) || project.programTheme || "la-hora");
@@ -3417,9 +3428,9 @@ function renderArticlePreview(project) {
           <span class="article-preview-show-pill">${escapeHtml(project.program || project.contextPill)}</span>
           <span class="article-preview-meta-text">${escapeHtml(outlet)} · ${escapeHtml(project.dateFull || project.shortDate)} · ${escapeHtml(bylineLabel)}</span>
         </div>
-        <h4 class="article-preview-headline">${escapeHtml(project.title)}</h4>
+        <h4 class="article-preview-headline">${formatInlineEm(project.title)}</h4>
         ${bulletsHtml}
-        ${project.excerpt ? `<p class="article-preview-excerpt">${escapeHtml(project.excerpt)}</p>` : ""}
+        ${project.excerpt ? `<p class="article-preview-excerpt">${formatInlineEm(project.excerpt)}</p>` : ""}
         <div class="article-preview-actions">
           <a href="${escapeHtml(project.rtveUrl)}" target="_blank" rel="noopener noreferrer" class="article-preview-cta">
             <span>Leer artículo en RNE Audio</span>
@@ -3653,16 +3664,16 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
   if (modalSummaryLabel) {
     modalSummaryLabel.textContent = isArticleProject ? "Labor editorial y contexto" : isDesignProject ? "Proceso y contexto" : "Descripción y responsabilidades";
   }
-  modalTitle.textContent = project.title;
-  modalRoleLine.textContent = project.subtitle;
-  modalSummary.textContent = project.description;
+  modalTitle.innerHTML = formatInlineEm(project.title);
+  modalRoleLine.innerHTML = formatInlineEm(project.subtitle);
+  modalSummary.innerHTML = formatInlineEm(project.description);
 
   const toolsList = Array.isArray(project.tools) && project.tools.length
     ? project.tools
     : project.contextPill.split("·").map((t) => t.trim()).filter(Boolean);
 
   modalTechTags.innerHTML = toolsList
-    .map((tool) => `<span class="modal-tech-tag">${escapeHtml(tool)}</span>`)
+    .map((tool) => `<span class="modal-tech-tag">${formatInlineEm(tool)}</span>`)
     .join("");
 
   const railItems = getModalRailPlaylist(project);
