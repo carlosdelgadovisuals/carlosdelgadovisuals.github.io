@@ -13213,26 +13213,50 @@ html.theme-dark {
 
 
 /* ==========================================================================
-   V85 DESIGN SYSTEM — SINGLE-LINE RAIL HEADERS, SHEET CHIPS & RAE ITALICS
+   V86 DESIGN SYSTEM — UX/UI RAIL HEADERS, SINGLE-LINE FIT & RAE ITALICS
    ========================================================================== */
 
-/* Tablet (641px–1024px): mantener jerarquía y legibilidad */
-@media (min-width: 641px) and (max-width: 1024px) {
+/* Escritorio (>1024px): coherente con .card-heading (1.25rem) y tableta */
+@media (min-width: 1025px) {
+  .netflix-rail .rail-title-group {
+    column-gap: 10px !important;
+  }
+
   .netflix-rail .rail-title {
-    font-size: 1.22rem !important;
-    line-height: 1.2 !important;
+    font-size: 1.28125rem !important; /* ~20.5px */
+    line-height: 1.18 !important;
     letter-spacing: -0.018em !important;
   }
 
   .netflix-rail .rail-count {
-    font-size: 0.78rem !important;
+    font-size: 0.8rem !important; /* 12.8px */
     min-height: 25px !important;
-    padding: 4.5px 11px !important;
+    padding: 5px 10.5px !important;
     line-height: 1 !important;
   }
 }
 
-/* V85: Cabecera de raíl estrictamente en UNA sola línea en todos los anchos */
+/* Tableta (641px–1024px): mantener jerarquía y legibilidad */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .netflix-rail .rail-title-group {
+    column-gap: 10px !important;
+  }
+
+  .netflix-rail .rail-title {
+    font-size: 1.35rem !important; /* 21.6px — M3 Title Large / iOS Title 2 */
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .netflix-rail .rail-count {
+    font-size: 0.8125rem !important; /* 13px — iOS Footnote */
+    min-height: 26px !important;
+    padding: 5px 11px !important;
+    line-height: 1 !important;
+  }
+}
+
+/* V86: Cabecera de raíl estrictamente en UNA sola línea en todos los anchos */
 .netflix-rail .rail-header,
 .netflix-rail .rail-title-group {
   display: flex !important;
@@ -13243,7 +13267,7 @@ html.theme-dark {
 
 .netflix-rail .rail-title-group {
   width: 100% !important;
-  column-gap: 8px !important;
+  column-gap: 9px !important;
   row-gap: 0 !important;
 }
 
@@ -13260,43 +13284,50 @@ html.theme-dark {
   flex-shrink: 0 !important;
 }
 
-/* V85: Anglicismo crudo en cabecera de raíl sin romper aria-label */
+/* V86: Anglicismo crudo en cabecera de raíl sin romper aria-label */
 #rail-heading-motion {
   font-style: italic;
 }
 
-/* V85: Evitar quiebres en chips del menú inferior móvil */
+/* V86: Evitar quiebres en chips del menú inferior móvil */
 .sheet-chip {
   white-space: nowrap;
 }
 
+/* Móvil estándar y grande (381px–640px): ~iOS Title 3 / M3 Title Large + Label Medium/Footnote */
 @media (max-width: 640px) {
+  .netflix-rail .rail-title-group {
+    column-gap: 9px !important;
+  }
+
   .netflix-rail .rail-title {
-    font-size: clamp(0.92rem, 4.1vw, 1.14rem) !important;
+    font-size: clamp(1.21875rem, 5.1vw, 1.35rem) !important; /* 19.5px–21.6px */
     letter-spacing: -0.022em !important;
     line-height: 1.18 !important;
   }
 
   .netflix-rail .rail-count {
-    font-size: clamp(0.66rem, 2.9vw, 0.74rem) !important;
-    padding: 3.5px 9px !important;
-    min-height: 22px !important;
+    font-size: clamp(0.75rem, 3.1vw, 0.8125rem) !important; /* 12px–13px */
+    padding: 4.5px 9px !important;
+    min-height: 24px !important;
   }
 }
 
+/* Móvil compacto (341px–380px): p. ej. 360px / 375px */
 @media (max-width: 380px) {
   .netflix-rail .rail-title-group {
-    column-gap: 6px !important;
+    column-gap: 7px !important;
   }
 
   .netflix-rail .rail-title {
-    font-size: clamp(0.86rem, 4vw, 1.02rem) !important;
+    font-size: clamp(1.125rem, 5vw, 1.2rem) !important; /* 18px–19.2px */
+    letter-spacing: -0.024em !important;
   }
 
   .netflix-rail .rail-count {
-    font-size: 0.64rem !important;
-    padding: 3px 7.5px !important;
-    min-height: 21px !important;
+    font-size: clamp(0.71875rem, 3.15vw, 0.75rem) !important; /* 11.5px–12px */
+    padding: 4px 7.5px !important;
+    min-height: 22px !important;
   }
 }
 
@@ -13307,6 +13338,7 @@ html.theme-dark {
   }
 }
 
+/* Móvil ultracompacto (<=340px): p. ej. 320px */
 @media (max-width: 340px) {
   .netflix-rail .rail-title-group {
     flex-wrap: nowrap !important;
@@ -13314,13 +13346,14 @@ html.theme-dark {
   }
 
   .netflix-rail .rail-title {
-    font-size: 0.84rem !important;
+    font-size: 1rem !important; /* 16px */
+    letter-spacing: -0.025em !important;
     white-space: nowrap !important;
   }
 
   .netflix-rail .rail-count {
-    font-size: 0.62rem !important;
-    padding: 2.5px 6.5px !important;
-    min-height: 20px !important;
+    font-size: 0.6875rem !important; /* 11px — suelo iOS Caption 2 / M3 Label Small */
+    padding: 3.5px 6.5px !important;
+    min-height: 21px !important;
   }
 }
