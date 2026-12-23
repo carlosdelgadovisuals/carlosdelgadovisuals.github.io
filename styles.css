@@ -12716,91 +12716,192 @@ html.theme-dark {
 
 
 /* ==========================================================================
-   V78 DESIGN SYSTEM — MOBILE SINGLE-LINE RAIL HEADER & BRAND SHARE ICONS
-   1. Cabecera de carrusel en móvil en una sola línea (sin salto de línea)
-   2. Iconos sociales de COMPARTIR con color de marca real por defecto (UX móvil)
+   V79 DESIGN SYSTEM — EDITORIAL RAIL HEADERS, MOBILE CONTROLS DOCK & ISOLATION
+   1. Layout Grid por raíl (desktop idéntico; móvil: título → carrusel → controles)
+   2. Títulos grandes e íntegros en móvil (sin recorte ni elipsis)
+   3. Cápsula de flechas bajo el carrusel en móvil con área táctil cómoda
+   4. Aislamiento de pintado/composición por sección para eliminar flashes/saltos
+   (Conserva intactos los iconos de marca de la bandeja COMPARTIR de V78)
    ========================================================================== */
 
-/* 1. Móvil: título + pastilla "X vídeos" + flechas en UNA SOLA LÍNEA limpia */
-@media (max-width: 640px) {
-  .rail-header {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    row-gap: 0 !important;
-    margin-bottom: 12px !important;
+/* 1. Estructura CSS Grid por sección (desktop conserva cabecera y flechas en línea) */
+.netflix-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "header controls"
+    "track track";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 12px;
+  isolation: isolate;
+  contain: layout style;
+}
+
+.netflix-rail .rail-header {
+  grid-area: header;
+  margin-bottom: 0 !important;
+  position: relative;
+  z-index: 3;
+}
+
+.netflix-rail .rail-controls {
+  grid-area: controls;
+  justify-self: end;
+  position: relative;
+  z-index: 3;
+}
+
+.netflix-rail .rail-track {
+  grid-area: track;
+}
+
+/* 2. Anular transiciones y capas GPU heredadas de is-mobile-focus en táctil */
+@media (hover: none), (pointer: coarse) {
+  .rail-track:not(.is-filtered-grid) .nf-card,
+  .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus {
+    opacity: 1 !important;
+    z-index: auto !important;
+    transition: none !important;
   }
 
-  .rail-title-group {
+  .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+    transition: none !important;
+  }
+
+  .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface::after {
+    opacity: 0 !important;
+  }
+}
+
+/* 3. Móvil (<= 640px): cabecera editorial limpia con títulos grandes + flechas debajo */
+@media (max-width: 640px) {
+  .netflix-rail {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "header"
+      "track"
+      "controls" !important;
+    row-gap: 12px !important;
+    column-gap: 0 !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    contain: layout style !important;
+    isolation: isolate !important;
+  }
+
+  .netflix-rail .rail-header {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 6px !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    row-gap: 0 !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .netflix-rail .rail-title-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    row-gap: 5px !important;
     min-width: 0 !important;
+    width: 100% !important;
     flex: 1 1 auto !important;
   }
 
-  .rail-title {
-    font-size: clamp(0.96rem, 4.1vw, 1.12rem) !important;
-    line-height: 1.15 !important;
+  .netflix-rail .rail-title {
+    font-size: clamp(1.125rem, 4.7vw, 1.24rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
     letter-spacing: -0.02em !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
     min-width: 0 !important;
+    flex: 0 1 auto !important;
   }
 
-  .rail-count {
-    font-size: 0.67rem !important;
-    padding: 3px 8px !important;
-    min-height: 22px !important;
+  .netflix-rail .rail-count {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    padding: 4px 10px !important;
+    min-height: 23px !important;
+    height: auto !important;
     line-height: 1 !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
   }
 
-  .rail-controls {
-    display: flex !important;
+  .netflix-rail .rail-track:not(.is-filtered-grid) {
+    contain: layout paint style !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y !important;
+  }
+
+  .netflix-rail .rail-controls {
+    grid-area: controls !important;
+    justify-self: end !important;
+    display: inline-flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 3px !important;
-    margin-left: 0 !important;
+    gap: 4px !important;
+    margin: -2px 0 0 auto !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.045) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
     flex-shrink: 0 !important;
   }
 
-  .rail-controls.is-no-overflow {
+  [data-theme="dark"] .netflix-rail .rail-controls,
+  .dark .netflix-rail .rail-controls {
+    background: rgba(255, 255, 255, 0.065) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .netflix-rail .rail-controls.is-no-overflow {
     display: none !important;
   }
 
-  .rail-arrow {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
+  .netflix-rail .rail-arrow {
+    display: inline-flex !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
     padding: 0 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
   }
 
-  .rail-arrow svg {
-    width: 13px !important;
-    height: 13px !important;
+  .netflix-rail .rail-arrow svg {
+    width: 15px !important;
+    height: 15px !important;
   }
 }
 
-/* Pantallas ultra-estrechas (<= 360px): ocultar salto rápido para evitar colisión */
+/* Pantallas ultra-estrechas (<= 360px): botones algo más compactos manteniendo << < > >> */
 @media (max-width: 360px) {
-  .rail-arrow-jump {
-    display: none !important;
+  .netflix-rail .rail-arrow-jump {
+    display: inline-flex !important;
   }
-  .rail-arrow {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
-    min-height: 30px !important;
+  .netflix-rail .rail-arrow {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
   }
-  .rail-controls {
-    gap: 5px !important;
+  .netflix-rail .rail-controls {
+    gap: 3px !important;
+    padding: 3px !important;
   }
 }
 

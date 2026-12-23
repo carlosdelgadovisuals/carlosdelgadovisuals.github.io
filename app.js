@@ -1396,34 +1396,38 @@ function formatInlineEm(str) {
 // ==========================================================================
 // 1. RENDER CLEAN UNIFIED POSTER RAILS (SINGLE PLAY BUTTON PER CARD)
 // ==========================================================================
+function updateRailControls(rail) {
+  if (!rail || rail.hidden) return;
+  const track = rail.querySelector(".rail-track");
+  const controls = rail.querySelector(".rail-controls");
+  if (!track || !controls) return;
+
+  if (track.classList.contains("is-filtered-grid")) {
+    controls.classList.add("is-no-overflow");
+    return;
+  }
+
+  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+  const hasOverflow = maxScroll > 6;
+  controls.classList.toggle("is-no-overflow", !hasOverflow);
+
+  if (hasOverflow) {
+    const prevBtn = controls.querySelector('[data-dir="-1"]');
+    const nextBtn = controls.querySelector('[data-dir="1"]');
+    const startBtn = controls.querySelector('[data-jump="start"]');
+    const endBtn = controls.querySelector('[data-jump="end"]');
+    const atStart = track.scrollLeft <= 4;
+    const atEnd = track.scrollLeft >= maxScroll - 4;
+    if (prevBtn) prevBtn.disabled = atStart;
+    if (startBtn) startBtn.disabled = atStart;
+    if (nextBtn) nextBtn.disabled = atEnd;
+    if (endBtn) endBtn.disabled = atEnd;
+  }
+}
+
 function updateAllRailControls() {
   document.querySelectorAll(".netflix-rail").forEach((rail) => {
-    if (rail.hidden) return;
-    const track = rail.querySelector(".rail-track");
-    const controls = rail.querySelector(".rail-controls");
-    if (!track || !controls) return;
-
-    if (track.classList.contains("is-filtered-grid")) {
-      controls.classList.add("is-no-overflow");
-      return;
-    }
-
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    const hasOverflow = maxScroll > 6;
-    controls.classList.toggle("is-no-overflow", !hasOverflow);
-
-    if (hasOverflow) {
-      const prevBtn = controls.querySelector('[data-dir="-1"]');
-      const nextBtn = controls.querySelector('[data-dir="1"]');
-      const startBtn = controls.querySelector('[data-jump="start"]');
-      const endBtn = controls.querySelector('[data-jump="end"]');
-      const atStart = track.scrollLeft <= 4;
-      const atEnd = track.scrollLeft >= maxScroll - 4;
-      if (prevBtn) prevBtn.disabled = atStart;
-      if (startBtn) startBtn.disabled = atStart;
-      if (nextBtn) nextBtn.disabled = atEnd;
-      if (endBtn) endBtn.disabled = atEnd;
-    }
+    updateRailControls(rail);
   });
 }
 
@@ -1636,45 +1640,45 @@ function renderNetflixRails() {
 
     const countLabel = `${items.length} ${items.length === 1 ? cat.unitSingular : cat.unitPlural}`;
 
+    const controlsHtml = showArrows
+      ? `
+        <div class="rail-controls">
+          ${
+            items.length >= 4
+              ? `<button type="button" class="rail-arrow rail-arrow-jump" data-scroll-rail="track-${cat.id}" data-jump="start" aria-label="Ir al inicio de ${cat.title}" title="Ir al inicio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+          </button>`
+              : ""
+          }
+          <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="-1" aria-label="Desplazar ${cat.title} a la izquierda" title="Anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="1" aria-label="Desplazar ${cat.title} a la derecha" title="Siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          ${
+            items.length >= 4
+              ? `<button type="button" class="rail-arrow rail-arrow-jump" data-scroll-rail="track-${cat.id}" data-jump="end" aria-label="Ir al final de ${cat.title}" title="Ir al final">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+          </button>`
+              : ""
+          }
+        </div>
+      `
+      : "";
+
     return `
-      <section id="rail-${cat.id}" class="netflix-rail" data-rail-category="${cat.id}" aria-labelledby="rail-heading-${cat.id}">
+      <section id="rail-${cat.id}" class="netflix-rail${showArrows ? " has-controls" : ""}" data-rail-category="${cat.id}" aria-labelledby="rail-heading-${cat.id}">
         <div class="rail-header">
           <div class="rail-title-group">
             <h3 id="rail-heading-${cat.id}" class="rail-title">${cat.title}</h3>
             <span class="rail-count">${countLabel}</span>
           </div>
-          ${
-            showArrows
-              ? `
-            <div class="rail-controls">
-              ${
-                items.length >= 4
-                  ? `<button type="button" class="rail-arrow rail-arrow-jump" data-scroll-rail="track-${cat.id}" data-jump="start" aria-label="Ir al inicio de ${cat.title}" title="Ir al inicio">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
-              </button>`
-                  : ""
-              }
-              <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="-1" aria-label="Desplazar ${cat.title} a la izquierda" title="Anterior">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="1" aria-label="Desplazar ${cat.title} a la derecha" title="Siguiente">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-              ${
-                items.length >= 4
-                  ? `<button type="button" class="rail-arrow rail-arrow-jump" data-scroll-rail="track-${cat.id}" data-jump="end" aria-label="Ir al final de ${cat.title}" title="Ir al final">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
-              </button>`
-                  : ""
-              }
-            </div>
-          `
-              : ""
-          }
         </div>
         <div id="track-${cat.id}" class="rail-track">
           ${cardsHtml}
         </div>
+        ${controlsHtml}
       </section>
     `;
   }).join("");
@@ -1750,7 +1754,19 @@ function renderNetflixRails() {
 
   attachNetflixPreviews();
   netflixRails.querySelectorAll(".rail-track").forEach((track) => {
-    track.addEventListener("scroll", updateAllRailControls, { passive: true });
+    const rail = track.closest(".netflix-rail");
+    let ctrlRaf = 0;
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (ctrlRaf) return;
+        ctrlRaf = requestAnimationFrame(() => {
+          ctrlRaf = 0;
+          updateRailControls(rail);
+        });
+      },
+      { passive: true }
+    );
   });
   requestAnimationFrame(updateAllRailControls);
   if (typeof window.__bindMobileRailFocus === "function") {
@@ -2400,12 +2416,89 @@ netflixRails.addEventListener("click", (e) => {
   if (arrow) {
     const track = document.getElementById(arrow.dataset.scrollRail);
     if (track) {
+      const rail = track.closest(".netflix-rail");
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxScroll <= 0) return;
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Cancel any previous snap-suspension cleanup on this track
+      if (typeof track._v79SnapCleanup === "function") {
+        track._v79SnapCleanup();
+      }
+
+      const restoreSnapLater = (delayMs) => {
+        let done = false;
+        let timerId = 0;
+        const restore = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timerId);
+          track.removeEventListener("scrollend", restore);
+          track.style.scrollSnapType = "";
+          track._v79SnapCleanup = null;
+          updateRailControls(rail);
+        };
+        track._v79SnapCleanup = restore;
+        track.addEventListener("scrollend", restore, { once: true });
+        timerId = window.setTimeout(restore, delayMs);
+      };
+
+      const warmEdgeImages = (toEnd) => {
+        const cards = track.querySelectorAll(".nf-card");
+        const total = cards.length;
+        const startIdx = toEnd ? Math.max(0, total - 4) : 0;
+        const endIdx = toEnd ? total : Math.min(total, 4);
+        for (let i = startIdx; i < endIdx; i++) {
+          const img = cards[i].querySelector("img");
+          if (img && img.loading === "lazy") img.loading = "eager";
+        }
+      };
+
       const jump = arrow.dataset.jump;
+      track.style.scrollSnapType = "none";
+
       if (jump === "start" || jump === "end") {
-        track.scrollTo({ left: jump === "start" ? 0 : track.scrollWidth, behavior: "smooth" });
+        const toEnd = jump === "end";
+        const target = toEnd ? maxScroll : 0;
+        const dist = Math.abs(target - track.scrollLeft);
+        warmEdgeImages(toEnd);
+
+        if (dist > track.clientWidth * 1.6 || prefersReduced) {
+          // Instant jump for long rails (e.g. 21 artículos) avoids multi-second snap storms & tile eviction
+          if (track._v79JumpAnim) {
+            track._v79JumpAnim.cancel();
+            track._v79JumpAnim = null;
+          }
+          track.scrollTo({ left: target, behavior: "auto" });
+          if (!prefersReduced && typeof track.animate === "function") {
+            track._v79JumpAnim = track.animate(
+              [{ opacity: 0.62 }, { opacity: 1 }],
+              { duration: 190, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+            );
+          }
+          requestAnimationFrame(() => {
+            track.style.scrollSnapType = "";
+            track._v79SnapCleanup = null;
+            updateRailControls(rail);
+          });
+        } else {
+          track.scrollTo({ left: target, behavior: "smooth" });
+          restoreSnapLater(520);
+        }
       } else {
-        const dir = Number(arrow.dataset.dir);
-        track.scrollBy({ left: dir * (track.clientWidth * 0.78), behavior: "smooth" });
+        const dir = Number(arrow.dataset.dir) || 1;
+        const firstCard = track.querySelector(".nf-card");
+        const gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 12;
+        const cardStep = firstCard ? firstCard.offsetWidth + gap : track.clientWidth * 0.85;
+        const visibleCount = Math.max(1, Math.floor((track.clientWidth + gap) / cardStep));
+        const delta = dir * cardStep * visibleCount;
+        const target = Math.max(0, Math.min(maxScroll, track.scrollLeft + delta));
+        if (dir > 0 && target >= maxScroll - cardStep * 2) warmEdgeImages(true);
+        if (dir < 0 && target <= cardStep * 2) warmEdgeImages(false);
+        track.scrollTo({ left: target, behavior: prefersReduced ? "auto" : "smooth" });
+        restoreSnapLater(prefersReduced ? 40 : 540);
       }
     }
     return;
@@ -5048,8 +5141,9 @@ setActiveSection("inicio", true);
   const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Móvil (!canHover): scroll pasivo con rAF en cada .rail-track -> .is-mobile-focus en la .nf-card más cercana al centro
-  if (!canHover && !reducedMotion) {
+  // 1. Móvil (!canHover): desactivado en V79 — las tarjetas planas (scale 1 / opacity 1) no usan foco dinámico
+  //    evitando lecturas offsetLeft/offsetWidth y flashes de z-index/opacidad en cada frame de scroll.
+  if (false && !canHover && !reducedMotion) {
     const updateTrackFocus = (track) => {
       const cards = track.querySelectorAll(".nf-card");
       if (!cards.length) return;
