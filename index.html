@@ -15,7 +15,7 @@
     (function () {
       if (location.protocol === "http:" || location.protocol === "https:") {
         var b = document.createElement("base");
-        var bp = location.pathname.replace(/\/(inicio|portfolio|trayectoria|herramientas|formacion|formaci%C3%B3n|certificaciones|(?:proyecto|edicion|realizacion-tv|realizacion|motion-graphics|motion|vfx|diseno-grafico|diseno|sonido-y-podcast|sonido|redaccion-digital|redaccion)(?:\/.*)?)\/?$/i, "/");
+        var bp = location.pathname.replace(/\/(inicio|portfolio|trayectoria|herramientas|formacion|formaci%C3%B3n|formación|certificaciones|(?:proyecto|edicion|realizacion-tv|realizacion|motion-graphics|motion|vfx|diseno-grafico|diseno|sonido-y-podcast|sonido|redaccion-digital|redaccion)(?:\/.*)?)\/?$/i, "/");
         if (!bp.endsWith("/")) bp = bp.replace(/[^/]*$/, "");
         b.href = bp || "/";
         document.head.appendChild(b);
@@ -24,27 +24,52 @@
   </script>
   <title>Carlos Delgado</title>
   <meta name="description" content="Portfolio audiovisual de Carlos Delgado (Madrid): edición broadcast, ayudante de realización en directo, motion graphics, VFX, diseño gráfico, producción sonora y redacción digital en RTVE, Globomedia (The Mediapro Studio) y Atresmedia." />
-  <link rel="canonical" href="https://carlosdelgadovisuals.github.io/" />
+  <link rel="canonical" id="canonicalLink" href="https://carlosdelgadovisuals.github.io/" />
+  <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="Carlos Delgado · Editor de vídeo y ayudante de realización" />
   <meta property="og:description" content="Portfolio audiovisual · Montaje narrativo, grafismo broadcast, control preemisión y VFX" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://carlosdelgadovisuals.github.io/" />
+  <meta property="og:url" id="ogUrlMeta" content="https://carlosdelgadovisuals.github.io/" />
+  <meta property="og:image" content="https://carlosdelgadovisuals.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Carlos Delgado · Editor de vídeo y ayudante de realización en Madrid" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carlos Delgado · Editor de vídeo y ayudante de realización" />
+  <meta name="twitter:description" content="Portfolio audiovisual · Montaje narrativo, grafismo broadcast, control preemisión y VFX" />
+  <meta name="twitter:image" content="https://carlosdelgadovisuals.github.io/og-image.png" />
   <meta name="theme-color" content="#F5F5F7" id="metaThemeColor" />
   <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("cd_portfolio_theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var mtc = document.getElementById("metaThemeColor");
+        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#0A0C10" : "#F5F5F7");
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="logo-c.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
   <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+  <link rel="preconnect" href="https://img.rtve.es" crossorigin />
   <link rel="dns-prefetch" href="https://i.ytimg.com" />
   <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
-  <link rel="preconnect" href="https://s.ytimg.com" crossorigin />
+  <link rel="dns-prefetch" href="https://img.rtve.es" />
+  <link rel="dns-prefetch" href="https://s.ytimg.com" />
   <link rel="dns-prefetch" href="https://www.google.com" />
-  <link rel="preconnect" href="https://open.spotify.com" crossorigin />
   <link rel="dns-prefetch" href="https://open.spotify.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=81" />
+  <link rel="stylesheet" href="styles.css?v=83" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -935,6 +960,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=81"></script>
+  <script src="app.js?v=83"></script>
 </body>
 </html>

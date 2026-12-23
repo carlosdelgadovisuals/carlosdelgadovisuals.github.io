@@ -1464,7 +1464,7 @@ function renderNetflixRails() {
     const isFirstRail = catIndex === 0;
 
     const cardsHtml = items
-      .map((project) => {
+      .map((project, cardIdx) => {
         const isAudio = project.mediaType === "audio";
         const isArticle = project.mediaType === "article";
         const isEmbeddedArticle = isArticle && Array.isArray(project.blocks) && project.blocks.length > 0;
@@ -1529,8 +1529,14 @@ function renderNetflixRails() {
         const articleCoverUrl = project.coverUrl || meta.cover || "";
         const articleCoverPos = project.coverPos || meta.coverPos || "50% 35%";
         const articleCoverAlt = stripEm(project.coverAlt || project.title);
+        const articleLoadAttrs =
+          cardIdx < 2
+            ? 'loading="eager" fetchpriority="high" decoding="async"'
+            : cardIdx < 6
+            ? 'loading="eager" decoding="async"'
+            : 'loading="lazy" decoding="async"';
         const articlePhotoHtml = articleCoverUrl
-          ? `<img class="nf-article-photo" src="${escapeHtml(articleCoverUrl)}" alt="${escapeHtml(articleCoverAlt)}" style="object-position: ${escapeHtml(articleCoverPos)};" loading="lazy" decoding="async" /><span class="nf-article-photo-scrim" aria-hidden="true"></span>`
+          ? `<img class="nf-article-photo" src="${escapeHtml(articleCoverUrl)}" alt="${escapeHtml(articleCoverAlt)}" style="object-position: ${escapeHtml(articleCoverPos)};" ${articleLoadAttrs} /><span class="nf-article-photo-scrim" aria-hidden="true"></span>`
           : `<span class="nf-article-orb" aria-hidden="true"></span>`;
 
         const visualSlot = isArticle
@@ -1752,7 +1758,6 @@ function renderNetflixRails() {
     if (img.complete) checkAspect();
   });
 
-  attachNetflixPreviews();
   netflixRails.querySelectorAll(".rail-track").forEach((track) => {
     const rail = track.closest(".netflix-rail");
     let ctrlRaf = 0;
@@ -1775,14 +1780,8 @@ function renderNetflixRails() {
 }
 
 // ==========================================================================
-// 2. FAST HOVER & MOBILE LIVE PREVIEW + 2-SLOT LRU WARM CACHE
+// 2. YOUTUBE MODAL PLAYER COMMAND BRIDGE (v83: stubs de preview retirados)
 // ==========================================================================
-let activePreviewCard = null;
-let hoverDwellTimer = null;
-let previewRevealTimer = null;
-let audioPreviewTicker = null;
-const warmPreviewCache = []; // Keeps up to 2 most-recent preview cards warm for 0ms resume
-
 function sendYtPlayerCommand(iframe, command) {
   if (!iframe || !iframe.contentWindow) return;
   try {
@@ -1791,29 +1790,6 @@ function sendYtPlayerCommand(iframe, command) {
       "https://www.youtube-nocookie.com"
     );
   } catch {}
-}
-
-function registerWarmPreviewCard() { return; }
-
-function purgeAllPreviewIframes() {
-  clearTimeout(hoverDwellTimer);
-  clearTimeout(previewRevealTimer);
-  activePreviewCard = null;
-}
-
-function stopCardPreview() {
-  clearTimeout(hoverDwellTimer);
-  clearTimeout(previewRevealTimer);
-  activePreviewCard = null;
-}
-
-function startCardPreview() {
-  return;
-}
-
-// v54: Vistas previas de vídeo en raíles desactivadas (0 iframes ocultos, 0 timers en hover/scroll)
-function attachNetflixPreviews() {
-  return;
 }
 
 let activePortfolioFilter = "all";
@@ -1859,7 +1835,6 @@ function filterPortfolioRails(catId, options = {}) {
   if (!options.keepSheetCat) {
     activeSheetRailCat = null;
   }
-  if (activePreviewCard) stopCardPreview(activePreviewCard, false);
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -2013,12 +1988,36 @@ const SECTION_TITLES = {
   certificaciones: "Formación · Carlos Delgado"
 };
 
+const CANONICAL_ORIGIN = "https://carlosdelgadovisuals.github.io";
+const canonicalLinkEl = document.getElementById("canonicalLink") || document.querySelector('link[rel="canonical"]');
+const ogUrlMetaEl = document.getElementById("ogUrlMeta") || document.querySelector('meta[property="og:url"]');
+
+function syncCanonicalMeta(routeOrSection, isProject = false) {
+  let absUrl = `${CANONICAL_ORIGIN}/`;
+  if (isProject && routeOrSection) {
+    const catSlug = getProjectCategoryRoute(routeOrSection);
+    const slug = routeOrSection.slug || `proyecto-${Number(routeOrSection.id || 0)}`;
+    absUrl = `${CANONICAL_ORIGIN}/${catSlug}/${encodeURIComponent(slug)}`;
+  } else {
+    const key = routeOrSection && SECTION_TO_ROUTE[routeOrSection] !== undefined ? routeOrSection : "inicio";
+    const seg = SECTION_TO_ROUTE[key];
+    absUrl = seg ? `${CANONICAL_ORIGIN}/${seg}` : `${CANONICAL_ORIGIN}/`;
+  }
+  if (canonicalLinkEl && canonicalLinkEl.getAttribute("href") !== absUrl) {
+    canonicalLinkEl.setAttribute("href", absUrl);
+  }
+  if (ogUrlMetaEl && ogUrlMetaEl.getAttribute("content") !== absUrl) {
+    ogUrlMetaEl.setAttribute("content", absUrl);
+  }
+}
+
 function syncDocumentTitleForSection(sectionId) {
   const key = sectionId && SECTION_TITLES[sectionId] ? sectionId : "inicio";
   const nextTitle = SECTION_TITLES[key];
   if (document.title !== nextTitle) {
     document.title = nextTitle;
   }
+  syncCanonicalMeta(key, false);
 }
 
 function setActiveSection(sectionId, instant = false) {
@@ -2064,7 +2063,7 @@ function setActiveSection(sectionId, instant = false) {
 }
 
 function navigateToSection(sectionId, options = {}) {
-  const { skipHistory = false } = options;
+  const { skipHistory = false, skipScroll = false } = options;
   if (sectionId !== "portfolio") {
     activeSheetRailCat = null;
   }
@@ -2085,6 +2084,8 @@ function navigateToSection(sectionId, options = {}) {
       // Ignore restricted history contexts
     }
   }
+
+  if (skipScroll) return;
 
   isProgrammaticScroll = true;
   clearTimeout(programmaticScrollTimer);
@@ -2185,6 +2186,16 @@ if (navSliderTrack && navSliderThumb && navSliderButtons.length) {
       }, 60);
     }
   });
+
+  window.addEventListener("pointercancel", () => {
+    if (!pointerDown) return;
+    pointerDown = false;
+    hasDragged = false;
+    navSliderTrack.classList.remove("is-dragging");
+    navSliderTrack.dataset.justDragged = "false";
+    const activeBtn = navSliderButtons.find((b) => b.dataset.navTarget === currentActiveSectionId);
+    if (activeBtn) positionNavSliderThumb(activeBtn, false);
+  });
 }
 
 if (mobileDockTrack && amWaterDroplet && mobileDockButtons.length) {
@@ -2273,6 +2284,20 @@ if (mobileDockTrack && amWaterDroplet && mobileDockButtons.length) {
       }, 80);
     }
   });
+
+  window.addEventListener("pointercancel", () => {
+    if (!touchDragging) return;
+    touchDragging = false;
+    hasScrubbed = false;
+    mobileDockTrack.classList.remove("is-scrubbing");
+    mobileDockTrack.dataset.justDragged = "false";
+    mobileDockButtons.forEach((b) => b.classList.remove("is-hovered"));
+    const restoreTab =
+      ios27BottomSheet && !ios27BottomSheet.hidden
+        ? dockMenuBtn
+        : mobileDockTrack.querySelector(".am-tab.is-active");
+    if (restoreTab) positionMobileDroplet(restoreTab, false);
+  });
 }
 
 window.addEventListener("resize", () => {
@@ -2303,6 +2328,15 @@ if (document.fonts && document.fonts.ready) {
 const siteHeader = document.querySelector(".site-header");
 const SECTIONS_ORDER = ["inicio", "portfolio", "trayectoria", "herramientas", "certificaciones"];
 let scrollTicking = false;
+
+const cancelProgrammaticScroll = () => {
+  if (!isProgrammaticScroll) return;
+  isProgrammaticScroll = false;
+  clearTimeout(programmaticScrollTimer);
+};
+window.addEventListener("wheel", cancelProgrammaticScroll, { passive: true });
+window.addEventListener("touchstart", cancelProgrammaticScroll, { passive: true });
+window.addEventListener("scrollend", cancelProgrammaticScroll, { passive: true });
 
 window.addEventListener(
   "scroll",
@@ -2342,75 +2376,9 @@ window.addEventListener(
   { passive: true }
 );
 
-// Sync document.title via IntersectionObserver as user scrolls across sections (when modal is closed)
-if ("IntersectionObserver" in window) {
-  const titleVisibleSections = new Map();
-  const sectionTitleObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const sid = entry.target.dataset.titleSection || entry.target.id || "inicio";
-        if (entry.isIntersecting) {
-          titleVisibleSections.set(sid, entry.intersectionRatio);
-        } else {
-          titleVisibleSections.delete(sid);
-        }
-      });
-      if (isProgrammaticScroll || (typeof modal !== "undefined" && modal && !modal.hidden)) return;
-      if (window.scrollY < 140) {
-        lastKnownSectionId = "inicio";
-        syncDocumentTitleForSection("inicio");
-        return;
-      }
-      const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
-      if (nearBottom) {
-        lastKnownSectionId = "certificaciones";
-        syncDocumentTitleForSection("certificaciones");
-        return;
-      }
-      let bestSection = null;
-      let bestRatio = 0;
-      for (const sid of SECTIONS_ORDER) {
-        const ratio = titleVisibleSections.get(sid) || 0;
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          bestSection = sid;
-        }
-      }
-      if (bestSection) {
-        lastKnownSectionId = bestSection;
-        syncDocumentTitleForSection(bestSection);
-      }
-    },
-    {
-      threshold: [0.15, 0.35, 0.55],
-      rootMargin: "-15% 0px -35% 0px"
-    }
-  );
-  const heroObserveEl = document.querySelector(".hero-card");
-  if (heroObserveEl) {
-    heroObserveEl.dataset.titleSection = "inicio";
-    sectionTitleObserver.observe(heroObserveEl);
-  }
-  ["portfolio", "trayectoria", "herramientas", "certificaciones"].forEach((sid) => {
-    const el = document.getElementById(sid);
-    if (el) {
-      el.dataset.titleSection = sid;
-      sectionTitleObserver.observe(el);
-    }
-  });
-}
-
 // ==========================================================================
 // 4. RAIL ARROWS & DIRECT MEDIA PLAY TRIGGER WITH SPATIAL ORIGIN
 // ==========================================================================
-netflixRails.addEventListener("pointerdown", (e) => {
-  if (e.target.closest(".nf-card")) {
-    clearTimeout(hoverDwellTimer);
-    clearTimeout(previewRevealTimer);
-  }
-}, { passive: true });
-
 netflixRails.addEventListener("click", (e) => {
   const arrow = e.target.closest("[data-scroll-rail]");
   if (arrow) {
@@ -2547,15 +2515,18 @@ document.querySelectorAll(".career-trigger").forEach((trigger) => {
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!canHover || reducedMotion) return;
 
-  const rectCache = new WeakMap();
+  const glassElements = Array.from(document.querySelectorAll(".liquid-glass"));
+  let rectCache = new WeakMap();
   const invalidateAll = () => {
-    document.querySelectorAll(".liquid-glass").forEach((el) => rectCache.delete(el));
+    rectCache = new WeakMap();
   };
   window.addEventListener("scroll", invalidateAll, { passive: true, capture: true });
   window.addEventListener("resize", invalidateAll, { passive: true });
 
-  document.querySelectorAll(".liquid-glass").forEach((glassEl) => {
+  glassElements.forEach((glassEl) => {
     let glassRaf = 0;
+    let lastX = 0;
+    let lastY = 0;
     glassEl.addEventListener(
       "pointerenter",
       () => {
@@ -2567,18 +2538,19 @@ document.querySelectorAll(".career-trigger").forEach((trigger) => {
     glassEl.addEventListener(
       "pointermove",
       (e) => {
-        const clientX = e.clientX;
-        const clientY = e.clientY;
-        cancelAnimationFrame(glassRaf);
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (glassRaf) return;
         glassRaf = requestAnimationFrame(() => {
+          glassRaf = 0;
           let rect = rectCache.get(glassEl);
           if (!rect) {
             rect = glassEl.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
             rectCache.set(glassEl, rect);
           }
-          const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-          const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+          const x = Math.max(0, Math.min(100, ((lastX - rect.left) / rect.width) * 100));
+          const y = Math.max(0, Math.min(100, ((lastY - rect.top) / rect.height) * 100));
           glassEl.style.setProperty("--mx", `${x.toFixed(1)}%`);
           glassEl.style.setProperty("--my", `${y.toFixed(1)}%`);
         });
@@ -2811,10 +2783,10 @@ function buildCopyLinkChipHtml(projectId) {
   const encText = encodeURIComponent(shareText);
   const waHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
   const liHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
-  const xHref = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
-  const threadsHref = `https://www.threads.net/intent/post?text=${encText}&url=${encUrl}`;
-  const redditHref = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+  const xHref = `https://x.com/intent/tweet?text=${encText}&url=${encUrl}`;
   const tgHref = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
+  const threadsHref = `https://www.threads.com/intent/post?text=${encText}&url=${encUrl}`;
+  const redditHref = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
 
   return `
     <div class="share-dock-capsule" role="group" aria-label="Compartir proyecto">
@@ -2832,30 +2804,17 @@ function buildCopyLinkChipHtml(projectId) {
       <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-x" aria-label="Compartir en X" title="X">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
+      <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-tg" aria-label="Compartir en Telegram" title="Telegram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.7 19.6c-.24 1.06-.87 1.32-1.76.82l-4.86-3.58-2.34 2.25c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.08-.54-.61-.2L6.36 13.3 1.56 11.8c-1.04-.33-1.06-1.04.22-1.54L20.5 3.04c.87-.32 1.63.2 1.4 1.36z"/></svg>
+      </a>
       <a href="${threadsHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-threads" aria-label="Compartir en Threads" title="Threads">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
       </a>
       <a href="${redditHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-reddit" aria-label="Compartir en Reddit" title="Reddit">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <defs>
-            <mask id="reddit-snoo-mask-${Number(project.id)}">
-              <rect width="24" height="24" fill="#FFFFFF"/>
-              <circle cx="9.2" cy="13.8" r="1.4" fill="#000000"/>
-              <circle cx="14.8" cy="13.8" r="1.4" fill="#000000"/>
-              <path d="M8.7 16.9c1.2 1.05 5.4 1.05 6.6 0" fill="none" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/>
-            </mask>
-          </defs>
-          <g mask="url(#reddit-snoo-mask-${Number(project.id)})">
-            <path d="M12 9.4l1.6-4.5 3.8.85" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18.3" cy="6.1" r="1.85"/>
-            <circle cx="4.5" cy="12.5" r="2.2"/>
-            <circle cx="19.5" cy="12.5" r="2.2"/>
-            <ellipse cx="12" cy="14.6" rx="7.6" ry="5.5"/>
-          </g>
+          <path fill-rule="evenodd" d="M13.6 4.1a.8.8 0 0 1 .92-.52l3.8.85-.35 1.56-3.03-.68-1.26 3.55c1.54.15 2.97.57 4.16 1.2a2.2 2.2 0 1 1 1.66 3.81 4.9 4.9 0 0 1 .1.93c0 3.04-3.4 5.5-7.6 5.5s-7.6-2.46-7.6-5.5c0-.32.04-.63.11-.93A2.2 2.2 0 1 1 6.16 10.1a9.8 9.8 0 0 1 5.06-1.29l1.39-3.9.99-.81zM9.2 12.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm5.6 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-5.73 4.02a.68.68 0 0 0-.74 1.13c1.38.9 5.96.9 7.34 0a.68.68 0 0 0-.74-1.13c-1.05.68-4.81.68-5.86 0z"/>
+          <circle cx="18.3" cy="5.7" r="1.75"/>
         </svg>
-      </a>
-      <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-tg" aria-label="Compartir en Telegram" title="Telegram">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.7 19.6c-.24 1.06-.87 1.32-1.76.82l-4.86-3.58-2.34 2.25c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.08-.54-.61-.2L6.36 13.3 1.56 11.8c-1.04-.33-1.06-1.04.22-1.54L20.5 3.04c.87-.32 1.63.2 1.4 1.36z"/></svg>
       </a>
     </div>
   `;
@@ -3147,11 +3106,14 @@ function preloadProjectAssets(project, shouldDecode = false) {
 function preloadCriticalLocalAssets() {
   const queue = [
     "assets/diseno/rb-magazine-p60.jpg",
+    "assets/diseno/rb-magazine-p61.jpg",
     "assets/diseno/restauracion-antes.jpg",
-    "assets/diseno/restauracion-despues.jpg"
+    "assets/diseno/restauracion-despues.jpg",
+    "assets/elekaese/dailos-reconocimiento.jpg",
+    "assets/elekaese/dellafuente-reconocimiento.jpg"
   ];
   queue.forEach((url, idx) => {
-    setTimeout(() => preloadAssetUrl(url, false), idx * 350);
+    setTimeout(() => preloadAssetUrl(url, false), idx * 80);
   });
 }
 
@@ -3809,14 +3771,16 @@ function renderArticlePreview(project) {
     const isContainHero = project.heroFit === "contain";
     const heroHtml = project.coverUrl
       ? `
-          <figure class="article-reader-hero${isContainHero ? " is-contain" : ""}"${isContainHero ? ` style="--hero-blur-bg: url('${escapeHtml(project.coverUrl)}')"` : ""}>
-            <img
-              class="article-reader-hero-img"
-              src="${escapeHtml(project.coverUrl)}"
-              alt="${escapeHtml(stripEm(project.coverAlt || project.title))}"
-              style="object-position: ${escapeHtml(project.coverPos || "50% 35%")};"
-              decoding="async"
-            />
+          <figure class="article-reader-figure">
+            <div class="article-reader-hero${isContainHero ? " is-contain" : ""}"${isContainHero ? ` style="--hero-blur-bg: url('${escapeHtml(project.coverUrl)}')"` : ""}>
+              <img
+                class="article-reader-hero-img"
+                src="${escapeHtml(project.coverUrl)}"
+                alt="${escapeHtml(stripEm(project.coverAlt || project.title))}"
+                style="object-position: ${escapeHtml(project.coverPos || "50% 35%")};"
+                decoding="async"
+              />
+            </div>
             ${project.photoCredit ? `<figcaption class="article-reader-credit">${escapeHtml(project.photoCredit)}</figcaption>` : ""}
           </figure>
         `
@@ -4100,6 +4064,7 @@ function syncHistoryOnOverlayOpen(overlayType, projectId = null, replace = false
   try {
     if (overlayType === "project" && project) {
       document.title = `${stripEm(project.title)} · Carlos Delgado`;
+      syncCanonicalMeta(project, true);
     }
     if (replace || window.history.state?.cdOverlay === overlayType) {
       window.history.replaceState(statePayload, "", targetUrl);
@@ -4111,6 +4076,9 @@ function syncHistoryOnOverlayOpen(overlayType, projectId = null, replace = false
   }
 }
 
+let suppressNextPopstateScroll = false;
+let suppressPopstateScrollTimer = 0;
+
 function syncHistoryOnOverlayClose(overlayType, fromPopstate = false) {
   const restoreSection =
     window.history.state?.returnSection || lastKnownSectionId || currentActiveSectionId || "inicio";
@@ -4121,8 +4089,15 @@ function syncHistoryOnOverlayClose(overlayType, fromPopstate = false) {
   const fallbackUrl = getSectionRoutePath(restoreSection);
   if (window.history.state?.cdOverlay === overlayType) {
     try {
+      suppressNextPopstateScroll = true;
+      clearTimeout(suppressPopstateScrollTimer);
+      suppressPopstateScrollTimer = setTimeout(() => {
+        suppressNextPopstateScroll = false;
+      }, 400);
       window.history.back();
     } catch (_) {
+      suppressNextPopstateScroll = false;
+      clearTimeout(suppressPopstateScrollTimer);
       try {
         window.history.replaceState(
           { cdSection: restoreSection },
@@ -4170,7 +4145,6 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
   }
   currentModalProject = project;
 
-  purgeAllPreviewIframes();
 
   const catObj = CATEGORIES.find((c) => c.id === project.category);
   syncModalDockPlacement();
@@ -4234,7 +4208,6 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
   }
 
   const copyLinkChipHtml = buildCopyLinkChipHtml(project.id);
-  const linksDividerHtml = `<div class="modal-links-divider" aria-hidden="true"></div>`;
   modalExternalLinks.hidden = false;
   if (isAudioProject) {
     modalExternalLinks.innerHTML = `
@@ -4356,22 +4329,27 @@ let suppressBackdropClickUntil = 0;
 
 function bindInstant(el, handler) {
   if (!el) return;
-  let lastDown = 0;
+  let handledPointerDown = false;
   el.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    lastDown = performance.now();
+    handledPointerDown = true;
     modalPointerDownOnBackdrop = false;
-    suppressBackdropClickUntil = lastDown + 550;
+    suppressBackdropClickUntil = performance.now() + 550;
     e.preventDefault();
     e.stopPropagation();
     handler(e);
   });
+  el.addEventListener("pointercancel", () => {
+    handledPointerDown = false;
+  });
   el.addEventListener("click", (e) => {
-    if (performance.now() - lastDown < 600) {
+    if (handledPointerDown && e.detail !== 0) {
+      handledPointerDown = false;
       e.preventDefault();
       e.stopPropagation();
       return;
     }
+    handledPointerDown = false;
     modalPointerDownOnBackdrop = false;
     suppressBackdropClickUntil = performance.now() + 250;
     e.stopPropagation();
@@ -4491,6 +4469,8 @@ if (modalCard) {
   let currentDx = 0;
   let currentDy = 0;
   let gestureMode = null; // "down" | "lateral-dismiss" | "tab-switch" | null
+  let gestureIgnored = false;
+  let tabStageTransitionTimer = 0;
   let isEdgeOrigin = false;
   let isHeaderOrigin = false;
   let canPullDownBody = false;
@@ -4498,8 +4478,18 @@ if (modalCard) {
   modalCard.addEventListener(
     "touchstart",
     (e) => {
-      if (e.touches.length !== 1 || isClosingModal) return;
-      if (e.target.closest("button, a, input, textarea, select, [data-no-modal-swipe], .design-compare-stage, .design-compare-range, .design-snap-row")) return;
+      if (e.touches.length !== 1 || isClosingModal) {
+        gestureIgnored = true;
+        gestureMode = null;
+        return;
+      }
+      if (e.target.closest("button, a, input, textarea, select, [data-no-modal-swipe], .design-compare-stage, .design-compare-range, .design-snap-row")) {
+        gestureIgnored = true;
+        gestureMode = null;
+        return;
+      }
+      gestureIgnored = false;
+      clearTimeout(tabStageTransitionTimer);
 
       const t = e.touches[0];
       dragStartX = t.clientX;
@@ -4534,7 +4524,7 @@ if (modalCard) {
   modalCard.addEventListener(
     "touchmove",
     (e) => {
-      if (e.touches.length !== 1 || isClosingModal) return;
+      if (gestureIgnored || e.touches.length !== 1 || isClosingModal) return;
       const t = e.touches[0];
       const rawDx = t.clientX - dragStartX;
       const rawDy = t.clientY - dragStartY;
@@ -4604,6 +4594,11 @@ if (modalCard) {
   );
 
   const finishModalGesture = () => {
+    if (gestureIgnored) {
+      gestureIgnored = false;
+      gestureMode = null;
+      return;
+    }
     if (!gestureMode || gestureMode === "scroll") {
       gestureMode = null;
       return;
@@ -4632,7 +4627,8 @@ if (modalCard) {
       if (modalViewsStage) {
         modalViewsStage.style.transition = "transform 0.26s var(--spring-snappy)";
         modalViewsStage.style.transform = "";
-        setTimeout(() => {
+        clearTimeout(tabStageTransitionTimer);
+        tabStageTransitionTimer = setTimeout(() => {
           modalViewsStage.style.transition = "";
         }, 270);
       }
@@ -4870,6 +4866,9 @@ ios27SheetBackdrop?.addEventListener("click", () => closeBottomSheet());
 
 // Synchronize Browser History API (Back button / iOS & HyperOS edge-back) with Modals & Bottom Sheet
 window.addEventListener("popstate", (e) => {
+  const skipScrollOnPop = suppressNextPopstateScroll;
+  suppressNextPopstateScroll = false;
+  clearTimeout(suppressPopstateScrollTimer);
   const targetOverlay = e.state?.cdOverlay || null;
   if (mediaLightbox && !mediaLightbox.hidden && targetOverlay !== "lightbox") {
     closeMediaLightbox(true);
@@ -4894,7 +4893,7 @@ window.addEventListener("popstate", (e) => {
   if (ios27BottomSheet && !ios27BottomSheet.hidden) {
     closeBottomSheet(true);
   }
-  handleRouteNavigation();
+  handleRouteNavigation(skipScrollOnPop);
   if (modal.hidden) {
     syncDocumentTitleForSection(lastKnownSectionId || currentActiveSectionId || "inicio");
   }
@@ -4904,18 +4903,28 @@ function trapFocusInContainer(e, container) {
   if (!container) return;
   const focusables = Array.from(
     container.querySelectorAll(
-      'button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])'
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [contenteditable]:not([contenteditable="false"]), [tabindex]:not([tabindex="-1"])'
     )
-  ).filter((el) => !el.closest("[inert]") && el.offsetParent !== null);
+  ).filter(
+    (el) =>
+      !el.closest("[inert], [hidden], [aria-hidden='true']") &&
+      el.offsetParent !== null
+  );
 
   if (!focusables.length) return;
   const first = focusables[0];
   const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
 
-  if (e.shiftKey && document.activeElement === first) {
+  if (!container.contains(active)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+    return;
+  }
+  if (e.shiftKey && active === first) {
     e.preventDefault();
     last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
+  } else if (!e.shiftKey && active === last) {
     e.preventDefault();
     first.focus();
   }
@@ -4960,11 +4969,16 @@ function applyTheme(theme, persist = true) {
     metaThemeColor.setAttribute("content", theme === "dark" ? "#0A0C10" : "#F5F5F7");
   }
   if (persist) {
-    localStorage.setItem("cd_portfolio_theme", theme);
+    try {
+      localStorage.setItem("cd_portfolio_theme", theme);
+    } catch (_) {}
   }
 }
 
-const savedTheme = localStorage.getItem("cd_portfolio_theme");
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("cd_portfolio_theme");
+} catch (_) {}
 if (savedTheme === "dark" || savedTheme === "light") {
   applyTheme(savedTheme, false);
 } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -5287,7 +5301,7 @@ function resolveProjectFromToken(token) {
   return PROJECT_BY_SLUG.get(decoded.toLowerCase()) || null;
 }
 
-function handleRouteNavigation() {
+function handleRouteNavigation(skipScroll = false) {
   const rawHash = window.location.hash || "";
   if (rawHash === "#menu") {
     if (!modal.hidden) closeProjectModal(null, true);
@@ -5318,6 +5332,7 @@ function handleRouteNavigation() {
       const triggerCard = document.querySelector(`.nf-card[data-id="${project.id}"]`);
       openProjectModal(project.id, "media", triggerCard, { skipHistory: true });
       document.title = `${stripEm(project.title)} · Carlos Delgado`;
+      syncCanonicalMeta(project, true);
       return;
     }
   }
@@ -5360,6 +5375,7 @@ function handleRouteNavigation() {
         const triggerCard = document.querySelector(`.nf-card[data-id="${project.id}"]`);
         openProjectModal(project.id, "media", triggerCard, { skipHistory: true });
         document.title = `${stripEm(project.title)} · Carlos Delgado`;
+        syncCanonicalMeta(project, true);
         return;
       }
     }
@@ -5368,7 +5384,7 @@ function handleRouteNavigation() {
       const secId = ROUTE_TO_SECTION[cleanRel];
       if (!modal.hidden) closeProjectModal(null, true);
       if (ios27BottomSheet && !ios27BottomSheet.hidden) closeBottomSheet(true);
-      navigateToSection(secId, { skipHistory: true });
+      navigateToSection(secId, { skipHistory: true, skipScroll });
       return;
     }
   }
@@ -5379,7 +5395,7 @@ function handleRouteNavigation() {
     const mappedSection = ROUTE_TO_SECTION[rawSection] || rawSection;
     if (!modal.hidden) closeProjectModal(null, true);
     if (ios27BottomSheet && !ios27BottomSheet.hidden) closeBottomSheet(true);
-    navigateToSection(mappedSection, { skipHistory: true });
+    navigateToSection(mappedSection, { skipHistory: true, skipScroll });
     return;
   }
 
@@ -5392,5 +5408,5 @@ function handleRouteNavigation() {
   }
 }
 
-window.addEventListener("hashchange", handleRouteNavigation);
+window.addEventListener("hashchange", () => handleRouteNavigation(false));
 handleRouteNavigation();
