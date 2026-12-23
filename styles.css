@@ -13357,3 +13357,49 @@ html.theme-dark {
     min-height: 21px !important;
   }
 }
+
+
+/* ==========================================================================
+   V87 PATCH — EVITAR RECORTE DE CURSIVA EN "MOTION GRAPHICS" (.rail-title)
+   ========================================================================== */
+
+/* Holgura vertical simétrica (mantiene centrado óptico) para descendentes y tildes */
+.netflix-rail .rail-title {
+  padding-block: 0.1em !important;
+  margin-block: -0.1em !important;
+}
+
+/* Holgura horizontal en #rail-heading-motion: evita el recorte del vuelo de la
+   cursiva (especialmente la "s" final y la inclinación oblicua sintética) dentro
+   de overflow: hidden sin alterar la alineación izquierda ni saturar el contador */
+#rail-heading-motion {
+  font-style: italic;
+  padding-inline: 0.06em 0.3em !important;
+  margin-inline: -0.06em -0.16em !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+@media (max-width: 340px) {
+  #rail-heading-motion {
+    padding-inline: 0.04em 0.24em !important;
+    margin-inline: -0.04em -0.12em !important;
+  }
+}
+
+/* Evitar salto huérfano antes del guion/semirraya en .year-badge en pantallas estrechas */
+.career-item .year-badge,
+.edu-item .year-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   V88 — ESPACIADO TIPOGRÁFICO DE INTERVALOS DE FECHAS (.year-badge)
+   Garantiza separación óptica estable en semirrayas (–) y &nbsp; internos
+   ========================================================================== */
+.career-item .year-badge,
+.edu-item .year-badge {
+  word-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
