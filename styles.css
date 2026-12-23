@@ -3164,9 +3164,7 @@ body.has-sheet-open .app-stage {
     font-size: 0.79rem;
   }
 
-  .rail-controls {
-    display: none;
-  }
+  /* V77: .rail-controls visible en móvil (ver bloque V77 al final) */
 
   .rail-track {
     grid-auto-columns: 86%;
@@ -5657,7 +5655,7 @@ main[id] {
   white-space: nowrap;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  transform: translateY(1px);
+  transform: none;
   border: 1px solid rgba(0, 87, 255, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
@@ -11749,10 +11747,10 @@ html.theme-dark {
   --v76-pod-scrim: linear-gradient(135deg, rgba(20, 20, 24, 0.80) 0%, rgba(20, 20, 24, 0.66) 55%, rgba(16, 18, 24, 0.86) 100%);
 }
 
-/* 1. Magnific SVG en #herramientas (paridad visual con Runway) */
+/* 1. Tamaño original 52x52 unificado para todos los squircles en #herramientas (V77) */
 .tool-logo-slot .tool-svg-square {
-  width: 34px;
-  height: 34px;
+  width: 52px;
+  height: 52px;
   display: block;
 }
 
@@ -11800,23 +11798,7 @@ html.theme-dark {
   outline: none;
 }
 
-/* Jerarquía primaria: primer enlace de plataforma (RNE Audio / YouTube / artículo fuente / antes) */
-#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
-[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
-.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
-  background: var(--v76-accent) !important;
-  color: #ffffff !important;
-  border-color: transparent !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(10, 88, 255, 0.24) !important;
-}
-
-#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
-[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
-.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover {
-  background: var(--v76-accent) !important;
-  border-color: transparent !important;
-  filter: brightness(1.06);
-}
+/* V77: Eliminado botón primario azul sólido — todos los enlaces usan Liquid Glass uniforme */
 
 /* 3. Cápsula COMPARTIR unificada (WCAG 2.2 SC 2.5.8 + cohesión Gestalt) */
 .modal-actions-bar .share-dock-capsule,
@@ -12158,5 +12140,576 @@ html.theme-dark {
     -webkit-backdrop-filter: none !important;
     background: Canvas !important;
     color: CanvasText !important;
+  }
+}
+
+
+/* ==========================================================================
+   V77 DESIGN SYSTEM — APPLE / NETFLIX LIQUID GLASS REFINEMENT
+   1. Squircles 52x52 unificados (Runway y Magnific en caja)
+   2. Alineación óptica vertical de pastillas azules (fechas y contadores)
+   3. Portadas "Sonido y pódcast" con fondo difuminado con zoom (Apple TV / Podcasts)
+   4. Botones "Ver / Reproducir / Escuchar en" Liquid Glass (sin negro ni azul sólido)
+   5. Bandeja "Compartir" con medallones circulares Liquid Glass + iconos afinados
+   6. Flechas de carrusel en móvil + salto rápido al inicio y al final
+   ========================================================================== */
+
+/* 1. Squircles 52×52 unificados en #herramientas */
+.tool-logo-slot .tool-svg-square {
+  width: 52px !important;
+  height: 52px !important;
+}
+
+/* 2. Alineación óptica vertical de pastillas azules (fechas y contadores) */
+.rail-title-group,
+.career-top,
+.edu-top {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.rail-title,
+.career-org,
+.edu-org {
+  margin: 0 !important;
+  line-height: 1.18 !important;
+  align-self: center !important;
+}
+
+.rail-count,
+.career-item .year-badge,
+.edu-item .year-badge,
+[data-theme="dark"] .career-item .year-badge,
+[data-theme="dark"] .edu-item .year-badge,
+.dark .career-item .year-badge,
+.dark .edu-item .year-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 24px !important;
+  padding: 5px 10px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  transform: none !important;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+@media (max-width: 520px) {
+  .career-item .year-badge,
+  .edu-item .year-badge {
+    text-box-trim: none;
+    line-height: 1.25 !important;
+    padding: 5px 10px !important;
+  }
+}
+
+/* 3. Fondo difuminado con zoom en "Sonido y pódcast" (estilo Apple TV / Apple Podcasts / Netflix) */
+:root .nf-audio-cover-wrap,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-cover-wrap,
+[data-theme="light"] .nf-audio-cover-wrap,
+[data-theme="dark"] .nf-audio-cover-wrap,
+.dark .nf-audio-cover-wrap {
+  position: absolute !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background-color: #141216 !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.18) !important;
+}
+
+:root .nf-audio-cover-wrap::before,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-cover-wrap::before,
+[data-theme="light"] .nf-audio-cover-wrap::before,
+[data-theme="dark"] .nf-audio-cover-wrap::before,
+.dark .nf-audio-cover-wrap::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: -32px !important;
+  z-index: -2 !important;
+  background-image: var(--pod-art, var(--cover-bg, none)) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  filter: blur(22px) saturate(165%) brightness(0.72) contrast(1.06) !important;
+  transform: scale(1.26) !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.nf-card:hover .nf-audio-cover-wrap::before,
+.nf-card:focus-visible .nf-audio-cover-wrap::before {
+  transform: scale(1.32) !important;
+}
+
+:root .nf-audio-cover-wrap::after,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-cover-wrap::after,
+[data-theme="light"] .nf-audio-cover-wrap::after,
+[data-theme="dark"] .nf-audio-cover-wrap::after,
+.dark .nf-audio-cover-wrap::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 14, 18, 0.32) 0%,
+    rgba(18, 15, 20, 0.48) 55%,
+    rgba(12, 12, 18, 0.64) 100%
+  ) !important;
+  pointer-events: none !important;
+}
+
+:root .nf-audio-art-frame,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-art-frame,
+[data-theme="light"] .nf-audio-art-frame,
+[data-theme="dark"] .nf-audio-art-frame,
+.dark .nf-audio-art-frame {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+:root .nf-audio-kicker,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-kicker,
+[data-theme="light"] .nf-audio-kicker,
+[data-theme="dark"] .nf-audio-kicker,
+.dark .nf-audio-kicker {
+  color: rgba(255, 255, 255, 0.82) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.48) !important;
+}
+
+:root .nf-audio-title,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-title,
+[data-theme="light"] .nf-audio-title,
+[data-theme="dark"] .nf-audio-title,
+.dark .nf-audio-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.52) !important;
+}
+
+:root .nf-audio-duration-badge,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-duration-badge,
+[data-theme="light"] .nf-audio-duration-badge,
+[data-theme="dark"] .nf-audio-duration-badge,
+.dark .nf-audio-duration-badge {
+  background: rgba(16, 18, 26, 0.56) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+}
+
+:root .nf-audio-meta .nf-info-btn,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-meta .nf-info-btn,
+[data-theme="light"] .nf-audio-meta .nf-info-btn,
+[data-theme="dark"] .nf-audio-meta .nf-info-btn,
+.dark .nf-audio-meta .nf-info-btn {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.24) !important;
+}
+
+:root .nf-audio-meta .nf-play-btn,
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-meta .nf-play-btn,
+[data-theme="light"] .nf-audio-meta .nf-play-btn,
+[data-theme="dark"] .nf-audio-meta .nf-play-btn,
+.dark .nf-audio-meta .nf-play-btn {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #111318 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* 4. "Ver / Reproducir / Escuchar en" — Cápsulas Apple Liquid Glass (cero negro, cero azul sólido) */
+.modal-actions-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+
+.modal-actions-bar > .modal-platforms-row::before,
+.modal-actions-bar .modal-platforms-label {
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--v76-ink-muted) !important;
+  line-height: 1 !important;
+}
+
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 18px 0 14px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 246, 251, 0.90) 100%) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+    0 4px 12px -4px rgba(15, 23, 42, 0.10),
+    0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  font-size: 0.855rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em !important;
+  text-decoration: none !important;
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 190ms ease,
+    border-color 190ms ease,
+    box-shadow 190ms ease !important;
+}
+
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn) svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible {
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(248, 250, 254, 0.96) 100%) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 8px 20px -6px rgba(15, 23, 42, 0.16),
+    0 2px 5px rgba(15, 23, 42, 0.06) !important;
+  transform: translateY(-1.5px) !important;
+  filter: none !important;
+  outline: none !important;
+}
+
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):active {
+  transform: scale(0.97) !important;
+}
+
+[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 6px 18px -4px rgba(0, 0, 0, 0.42) !important;
+}
+
+[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
+[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
+[data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible,
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 24px -6px rgba(0, 0, 0, 0.50) !important;
+  transform: translateY(-1.5px) !important;
+  filter: none !important;
+}
+
+/* 5. Nivel 2: Bandeja COMPARTIR + Medallones circulares Liquid Glass */
+.modal-actions-bar .share-dock-capsule {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  row-gap: 10px !important;
+  width: 100% !important;
+  padding: 13px 16px !important;
+  border-radius: 20px !important;
+  background: rgba(15, 23, 42, 0.032) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-dock-capsule,
+.dark .modal-actions-bar .share-dock-capsule {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+}
+
+.modal-actions-bar .share-dock-capsule::before {
+  content: "COMPARTIR";
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  margin-bottom: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  color: var(--v76-ink-muted);
+}
+
+.modal-actions-bar .share-copy-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 246, 251, 0.92) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  color: #0f172a !important;
+  font-size: 0.83rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  cursor: pointer;
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 170ms ease,
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    color 170ms ease !important;
+}
+
+.modal-actions-bar .share-copy-btn:hover,
+.modal-actions-bar .share-copy-btn:focus-visible {
+  background: #FFFFFF !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 5px 12px -4px rgba(15, 23, 42, 0.14) !important;
+  transform: translateY(-1px) !important;
+  outline: none;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-copy-btn,
+.dark .modal-actions-bar .share-copy-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #f8fafc !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 3px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-copy-btn:hover,
+[data-theme="dark"] .modal-actions-bar .share-copy-btn:focus-visible,
+.dark .modal-actions-bar .share-copy-btn:hover,
+.dark .modal-actions-bar .share-copy-btn:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+.modal-actions-bar .share-copy-btn.is-copied,
+[data-theme="dark"] .modal-actions-bar .share-copy-btn.is-copied,
+.dark .modal-actions-bar .share-copy-btn.is-copied {
+  background: rgba(22, 163, 74, 0.14) !important;
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.34) !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-copy-btn.is-copied,
+.dark .modal-actions-bar .share-copy-btn.is-copied {
+  color: #4ade80 !important;
+}
+
+.modal-actions-bar .share-divider,
+[data-theme="dark"] .modal-actions-bar .share-divider,
+.dark .modal-actions-bar .share-divider {
+  width: 1px !important;
+  height: 22px !important;
+  margin: 0 4px !important;
+  background: rgba(15, 23, 42, 0.14) !important;
+  flex-shrink: 0 !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-divider,
+.dark .modal-actions-bar .share-divider {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Medallones circulares Apple Liquid Glass para cada red social */
+.modal-actions-bar .share-icon-btn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  flex: 0 0 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 246, 251, 0.92) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #334155 !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 170ms ease,
+    border-color 170ms ease,
+    color 170ms ease,
+    box-shadow 170ms ease !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-icon-btn,
+.dark .modal-actions-bar .share-icon-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #e2e8f0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.30) !important;
+}
+
+.modal-actions-bar .share-icon-btn svg {
+  color: inherit !important;
+  display: block;
+}
+
+.modal-actions-bar .share-icon-btn:hover,
+.modal-actions-bar .share-icon-btn:focus-visible {
+  transform: translateY(-1.5px) scale(1.06) !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+  background: #FFFFFF !important;
+  color: #0f172a !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 14px -4px rgba(15, 23, 42, 0.16) !important;
+  outline: none !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-icon-btn:hover,
+[data-theme="dark"] .modal-actions-bar .share-icon-btn:focus-visible,
+.dark .modal-actions-bar .share-icon-btn:hover,
+.dark .modal-actions-bar .share-icon-btn:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 6px 16px -4px rgba(0, 0, 0, 0.46) !important;
+}
+
+.modal-actions-bar .share-icon-btn:active {
+  transform: scale(0.94) !important;
+}
+
+.modal-actions-bar .share-btn-wa:hover,
+[data-theme="dark"] .modal-actions-bar .share-btn-wa:hover,
+.dark .modal-actions-bar .share-btn-wa:hover {
+  color: #16a34a !important;
+  background: rgba(37, 211, 102, 0.14) !important;
+  border-color: rgba(22, 163, 74, 0.34) !important;
+}
+
+.modal-actions-bar .share-btn-li:hover,
+[data-theme="dark"] .modal-actions-bar .share-btn-li:hover,
+.dark .modal-actions-bar .share-btn-li:hover {
+  color: #0a66c2 !important;
+  background: rgba(10, 102, 194, 0.14) !important;
+  border-color: rgba(10, 102, 194, 0.34) !important;
+}
+
+.modal-actions-bar .share-btn-reddit:hover,
+[data-theme="dark"] .modal-actions-bar .share-btn-reddit:hover,
+.dark .modal-actions-bar .share-btn-reddit:hover {
+  color: #ff4500 !important;
+  background: rgba(255, 69, 0, 0.14) !important;
+  border-color: rgba(255, 69, 0, 0.34) !important;
+}
+
+.modal-actions-bar .share-btn-tg:hover,
+[data-theme="dark"] .modal-actions-bar .share-btn-tg:hover,
+.dark .modal-actions-bar .share-btn-tg:hover {
+  color: #0284c7 !important;
+  background: rgba(38, 165, 228, 0.14) !important;
+  border-color: rgba(2, 132, 199, 0.34) !important;
+}
+
+@media (max-width: 520px) {
+  .modal-actions-bar .modal-platforms-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+  #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
+    height: auto !important;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    text-align: center !important;
+  }
+  .modal-actions-bar .modal-platforms-row a:only-child {
+    grid-column: 1 / -1;
+  }
+  .modal-actions-bar .share-divider {
+    display: none !important;
+  }
+  .modal-actions-bar .share-dock-capsule {
+    column-gap: 7px !important;
+    padding: 12px 13px !important;
+  }
+}
+
+/* 6. Flechas de carruseles visibles en móvil + salto rápido al inicio/final */
+@media (max-width: 640px) {
+  .rail-header {
+    flex-wrap: wrap !important;
+    row-gap: 8px !important;
+  }
+  .rail-controls {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-left: auto !important;
+  }
+  .rail-controls.is-no-overflow {
+    display: none !important;
+  }
+  .rail-arrow {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-card:hover .nf-audio-cover-wrap::before,
+  .nf-card:focus-visible .nf-audio-cover-wrap::before,
+  #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+  .modal-actions-bar .share-copy-btn,
+  .modal-actions-bar .share-icon-btn {
+    transition: none !important;
+    transform: none !important;
   }
 }

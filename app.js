@@ -1415,8 +1415,14 @@ function updateAllRailControls() {
     if (hasOverflow) {
       const prevBtn = controls.querySelector('[data-dir="-1"]');
       const nextBtn = controls.querySelector('[data-dir="1"]');
-      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
-      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+      const startBtn = controls.querySelector('[data-jump="start"]');
+      const endBtn = controls.querySelector('[data-jump="end"]');
+      const atStart = track.scrollLeft <= 4;
+      const atEnd = track.scrollLeft >= maxScroll - 4;
+      if (prevBtn) prevBtn.disabled = atStart;
+      if (startBtn) startBtn.disabled = atStart;
+      if (nextBtn) nextBtn.disabled = atEnd;
+      if (endBtn) endBtn.disabled = atEnd;
     }
   });
 }
@@ -1641,12 +1647,26 @@ function renderNetflixRails() {
             showArrows
               ? `
             <div class="rail-controls">
-              <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="-1" aria-label="Desplazar ${cat.title} a la izquierda">
+              ${
+                items.length >= 4
+                  ? `<button type="button" class="rail-arrow rail-arrow-jump" data-scroll-rail="track-${cat.id}" data-jump="start" aria-label="Ir al inicio de ${cat.title}" title="Ir al inicio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+              </button>`
+                  : ""
+              }
+              <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="-1" aria-label="Desplazar ${cat.title} a la izquierda" title="Anterior">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               </button>
-              <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="1" aria-label="Desplazar ${cat.title} a la derecha">
+              <button type="button" class="rail-arrow" data-scroll-rail="track-${cat.id}" data-dir="1" aria-label="Desplazar ${cat.title} a la derecha" title="Siguiente">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
               </button>
+              ${
+                items.length >= 4
+                  ? `<button type="button" class="rail-arrow rail-arrow-jump" data-scroll-rail="track-${cat.id}" data-jump="end" aria-label="Ir al final de ${cat.title}" title="Ir al final">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+              </button>`
+                  : ""
+              }
             </div>
           `
               : ""
@@ -1698,10 +1718,13 @@ function renderNetflixRails() {
         if (wrap) {
           if (ratio > 0.85) {
             wrap.classList.add("is-square-cover");
-            wrap.style.setProperty("--cover-bg", `url("${img.currentSrc || img.src}")`);
+            const resolvedArtUrl = `url("${img.currentSrc || img.src}")`;
+            wrap.style.setProperty("--cover-bg", resolvedArtUrl);
+            wrap.style.setProperty("--pod-art", resolvedArtUrl);
           } else {
             wrap.classList.remove("is-square-cover");
             wrap.style.removeProperty("--cover-bg");
+            wrap.style.removeProperty("--pod-art");
           }
         }
       }
@@ -2376,9 +2399,14 @@ netflixRails.addEventListener("click", (e) => {
   const arrow = e.target.closest("[data-scroll-rail]");
   if (arrow) {
     const track = document.getElementById(arrow.dataset.scrollRail);
-    const dir = Number(arrow.dataset.dir);
     if (track) {
-      track.scrollBy({ left: dir * (track.clientWidth * 0.78), behavior: "smooth" });
+      const jump = arrow.dataset.jump;
+      if (jump === "start" || jump === "end") {
+        track.scrollTo({ left: jump === "start" ? 0 : track.scrollWidth, behavior: "smooth" });
+      } else {
+        const dir = Number(arrow.dataset.dir);
+        track.scrollBy({ left: dir * (track.clientWidth * 0.78), behavior: "smooth" });
+      }
     }
     return;
   }
@@ -2703,38 +2731,38 @@ function buildCopyLinkChipHtml(projectId) {
       </button>
       <span class="share-divider" aria-hidden="true"></span>
       <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-wa" aria-label="Compartir en WhatsApp" title="WhatsApp">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
       </a>
       <a href="${liHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-li" aria-label="Compartir en LinkedIn" title="LinkedIn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.06 8.22C14.14 8.22 13.17 9.27 12.68 10.05V8.5H9.31C9.35 9.48 9.31 19.5 9.31 19.5H12.68V13.36C12.68 13.02 12.71 12.69 12.81 12.45C13.08 11.78 13.68 11.09 14.71 11.09C16.06 11.09 16.65 12.11 16.65 13.62V19.5H20.02L20.44 13.02Z"/></svg>
       </a>
       <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-x" aria-label="Compartir en X" title="X">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
       <a href="${threadsHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-threads" aria-label="Compartir en Threads" title="Threads">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.94 11.12c-.1-.05-.21-.1-.31-.14-.18-3.36-2.01-5.28-5.08-5.3h-.05c-1.84 0-3.37.78-4.31 2.2l1.69 1.16c.7-1.06 1.81-1.29 2.62-1.29h.03c1.01.01 1.77.3 2.27.87.36.41.61.99.73 1.72-.9-.15-1.87-.2-2.91-.14-2.92.17-4.8 1.87-4.67 4.24.06 1.2.66 2.24 1.69 2.91.87.57 1.98.85 3.14.79 1.53-.08 2.73-.67 3.57-1.74.64-.81 1.04-1.86 1.22-3.17.73.44 1.27 1.02 1.57 1.72.51 1.19.54 3.14-1.06 4.74-1.4 1.4-3.09 2.01-5.64 2.03-2.83-.02-4.96-.93-6.35-2.69-1.3-1.66-1.97-4.05-2-7.11.03-3.06.7-5.45 2-7.11 1.39-1.76 3.52-2.67 6.35-2.69 2.85.02 5.02.93 6.45 2.71.7.87 1.23 1.97 1.58 3.25l1.98-.53c-.43-1.58-1.09-2.94-1.98-4.04C17.56 1.43 14.87.32 11.45.3h-.01C8.03.32 5.38 1.43 3.55 3.74 1.93 5.79 1.09 8.63 1.06 12v.02c.03 3.37.87 6.21 2.49 8.26 1.83 2.31 4.48 3.42 7.89 3.44h.01c3.09-.02 5.27-.83 7.07-2.63 2.34-2.34 2.27-5.27 1.5-7.07-.55-1.29-1.61-2.33-3.08-2.9zm-5.45 5.95c-1.28.07-2.61-.5-2.68-1.73-.05-.91.65-1.93 2.75-2.05.24-.01.48-.02.71-.02.76 0 1.48.07 2.13.21-.24 3.04-1.66 3.52-2.91 3.59z"/></svg>
       </a>
       <a href="${redditHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-reddit" aria-label="Compartir en Reddit" title="Reddit">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
           <defs>
             <mask id="reddit-snoo-mask-${Number(project.id)}">
               <rect width="24" height="24" fill="#FFFFFF"/>
-              <circle cx="9.2" cy="13.4" r="1.35" fill="#000000"/>
-              <circle cx="14.8" cy="13.4" r="1.35" fill="#000000"/>
-              <path d="M8.8 16.5c1.1 1.05 5.3 1.05 6.4 0" fill="none" stroke="#000000" stroke-width="1.25" stroke-linecap="round"/>
+              <circle cx="9.2" cy="13.8" r="1.4" fill="#000000"/>
+              <circle cx="14.8" cy="13.8" r="1.4" fill="#000000"/>
+              <path d="M8.7 16.9c1.2 1.05 5.4 1.05 6.6 0" fill="none" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/>
             </mask>
           </defs>
           <g mask="url(#reddit-snoo-mask-${Number(project.id)})">
-            <path d="M12 9.4l1.5-4.3 3.7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18.3" cy="6.1" r="1.75"/>
-            <circle cx="4.5" cy="12.2" r="2.1"/>
-            <circle cx="19.5" cy="12.2" r="2.1"/>
-            <ellipse cx="12" cy="14.3" rx="7.6" ry="5.5"/>
+            <path d="M12 9.4l1.6-4.5 3.8.85" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18.3" cy="6.1" r="1.85"/>
+            <circle cx="4.5" cy="12.5" r="2.2"/>
+            <circle cx="19.5" cy="12.5" r="2.2"/>
+            <ellipse cx="12" cy="14.6" rx="7.6" ry="5.5"/>
           </g>
         </svg>
       </a>
       <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="share-icon-btn share-btn-tg" aria-label="Compartir en Telegram" title="Telegram">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.7 19.6c-.24 1.06-.87 1.32-1.76.82l-4.86-3.58-2.34 2.25c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.08-.54-.61-.2L6.36 13.3 1.56 11.8c-1.04-.33-1.06-1.04.22-1.54L20.5 3.04c.87-.32 1.63.2 1.4 1.36z"/></svg>
       </a>
     </div>
   `;
@@ -3652,18 +3680,12 @@ function buildDesignExternalHtml(project) {
   const iconSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
   if (project.designLayout === "compare") {
     return `
-      <div class="modal-platforms-row">
-        <a href="${escapeHtml(project.beforeImage)}" data-lightbox-src="${escapeHtml(project.beforeImage)}" data-lightbox-title="Restauración fotográfica · Original (antes)" data-lightbox-alt="${escapeHtml(project.beforeAlt || "Antes")}" target="_blank" rel="noopener noreferrer" class="platform-chip">${iconSvg}<span>Abrir original (antes)</span></a>
-        <a href="${escapeHtml(project.afterImage)}" data-lightbox-src="${escapeHtml(project.afterImage)}" data-lightbox-title="Restauración fotográfica · Restaurada (después)" data-lightbox-alt="${escapeHtml(project.afterAlt || "Después")}" target="_blank" rel="noopener noreferrer" class="platform-chip">${iconSvg}<span>Abrir restaurada (después)</span></a>
-      </div>
+      <a href="${escapeHtml(project.beforeImage)}" data-lightbox-src="${escapeHtml(project.beforeImage)}" data-lightbox-title="Restauración fotográfica · Original (antes)" data-lightbox-alt="${escapeHtml(project.beforeAlt || "Antes")}" target="_blank" rel="noopener noreferrer" class="platform-chip">${iconSvg}<span>Abrir original (antes)</span></a>
+      <a href="${escapeHtml(project.afterImage)}" data-lightbox-src="${escapeHtml(project.afterImage)}" data-lightbox-title="Restauración fotográfica · Restaurada (después)" data-lightbox-alt="${escapeHtml(project.afterAlt || "Después")}" target="_blank" rel="noopener noreferrer" class="platform-chip">${iconSvg}<span>Abrir restaurada (después)</span></a>
     `;
   }
   const pages = Array.isArray(project.pages) ? project.pages : [];
-  return `
-    <div class="modal-platforms-row">
-      ${pages.map((pg) => `<a href="${escapeHtml(pg.src)}" data-lightbox-src="${escapeHtml(pg.src)}" data-lightbox-title="${escapeHtml(project.sourceOutlet || "Diseño editorial")} · ${escapeHtml(pg.label)}" data-lightbox-alt="${escapeHtml(pg.alt || pg.label)}" target="_blank" rel="noopener noreferrer" class="platform-chip">${iconSvg}<span>Abrir ${escapeHtml(pg.label.toLowerCase())}</span></a>`).join("")}
-    </div>
-  `;
+  return pages.map((pg) => `<a href="${escapeHtml(pg.src)}" data-lightbox-src="${escapeHtml(pg.src)}" data-lightbox-title="${escapeHtml(project.sourceOutlet || "Diseño editorial")} · ${escapeHtml(pg.label)}" data-lightbox-alt="${escapeHtml(pg.alt || pg.label)}" target="_blank" rel="noopener noreferrer" class="platform-chip">${iconSvg}<span>Abrir ${escapeHtml(pg.label.toLowerCase())}</span></a>`).join("");
 }
 
 function renderArticlePreview(project) {
