@@ -12716,7 +12716,8 @@ html.theme-dark {
 
 
 /* ==========================================================================
-   V80 DESIGN SYSTEM — NO MOBILE RAIL ARROWS + RESTORED V66 SMOOTH CAROUSEL
+   V81 DESIGN SYSTEM — FULL-BLEED ALIGNED MOBILE RAILS, SINGLE-LINE HEADERS,
+   OPTICALLY ALIGNED PODCAST COVERS & CRISP SINGLE-LINE CARD PILLS
    ========================================================================== */
 
 /* 1. Escritorio: mantiene cabecera y flechas en línea */
@@ -12751,7 +12752,13 @@ html.theme-dark {
   grid-area: track;
 }
 
-/* 2. Táctil: restaurar efecto V66 de escalado suave, centrado y borde óptico */
+/* Escritorio y general: alinear barra superior de pódcast con el padding de .nf-audio-editorial (16px) */
+.nf-card[data-media-type="audio"] .nf-top-bar {
+  left: 16px;
+  right: 16px;
+}
+
+/* 2. Táctil: conservar efecto V66 de escalado suave, centrado y borde óptico */
 @media (hover: none), (pointer: coarse) {
   .netflix-rail .rail-track:not(.is-filtered-grid) {
     scroll-behavior: auto !important;
@@ -12794,8 +12801,20 @@ html.theme-dark {
   }
 }
 
-/* 3. Móvil (<= 640px): eliminar flechas, sin hueco inferior ni recorte lateral */
+/* 3. Móvil (<= 640px):
+      - Sin flechas ni recortes laterales en el padding interno de .portfolio-section
+      - Carril sangrado de borde a borde dentro de la tarjeta contenedora (padding 20px)
+      - Primera tarjeta alineada al píxel con el titular + vista previa de la siguiente
+      - Tarjetas intermedias centradas dejando ver la anterior y la siguiente (efecto smooth V66)
+      - Última tarjeta alineada al borde derecho dejando ver la anterior
+      - "Diseño gráfico y editorial" + "2 proyectos" en UNA sola línea (incluso en 360px)
+      - Píldoras de Redacción digital y demás en una sola línea, holgadas frente a la curva
+      - Carátula, kicker, título y botones de Sonido y pódcast alineados a la misma altura */
 @media (max-width: 640px) {
+  .portfolio-section {
+    overflow: clip !important;
+  }
+
   .netflix-rail {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
@@ -12818,25 +12837,27 @@ html.theme-dark {
     row-gap: 0 !important;
     min-height: 0 !important;
     margin-bottom: 0 !important;
+    min-width: 0 !important;
   }
 
   .netflix-rail .rail-title-group {
     display: flex !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     column-gap: 8px !important;
-    row-gap: 5px !important;
+    row-gap: 0 !important;
     min-width: 0 !important;
     width: 100% !important;
     flex: 1 1 auto !important;
   }
 
   .netflix-rail .rail-title {
-    font-size: clamp(1.125rem, 4.7vw, 1.24rem) !important;
+    font-size: clamp(0.90rem, 3.9vw, 1.14rem) !important;
     font-weight: 800 !important;
     line-height: 1.18 !important;
-    letter-spacing: -0.02em !important;
-    white-space: normal !important;
+    letter-spacing: -0.025em !important;
+    white-space: nowrap !important;
     overflow: visible !important;
     text-overflow: clip !important;
     min-width: 0 !important;
@@ -12844,12 +12865,13 @@ html.theme-dark {
   }
 
   .netflix-rail .rail-count {
-    font-size: 0.72rem !important;
+    font-size: 0.68rem !important;
     font-weight: 700 !important;
-    padding: 4px 10px !important;
-    min-height: 23px !important;
+    padding: 3.5px 9px !important;
+    min-height: 22px !important;
     height: auto !important;
     line-height: 1 !important;
+    letter-spacing: 0 !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
   }
@@ -12858,13 +12880,217 @@ html.theme-dark {
     display: none !important;
   }
 
+  /* Carril full-bleed dentro de .portfolio-section (.section-card tiene padding 0 20px) */
   .netflix-rail .rail-track:not(.is-filtered-grid) {
-    grid-auto-columns: 84% !important;
+    box-sizing: border-box !important;
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    margin: -12px -20px -20px !important;
+    padding: 12px 20px 20px !important;
+    scroll-padding-inline: 20px !important;
     gap: 12px !important;
-    padding: 12px 8% 20px !important;
-    margin: -12px 0 -20px !important;
-    scroll-padding-inline: 8% !important;
+    /* Contenido = W_sec - 40px -> tarjeta = W_sec - 76px:
+       Card 1 (start): izq=20px (alineada con titular), peek dcha=44px
+       Cards 2..N-1 (center): izq/dcha=38px, peek ant/sig=26px a cada lado
+       Last card (end): dcha=20px, peek izq=44px */
+    grid-auto-columns: calc(100% - 36px) !important;
+    overflow-x: auto !important;
     overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+  }
+
+  /* Raíl de 1 sola tarjeta (p. ej. VFX): ancho completo alineado a ambos bordes */
+  .netflix-rail:not(.has-controls) .rail-track:not(.is-filtered-grid) {
+    grid-auto-columns: 100% !important;
+    scroll-snap-type: none !important;
+  }
+
+  /* Primera tarjeta alineada con el titular; intermedias centradas con peek ant+sig; última al final */
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card {
+    scroll-snap-align: center !important;
+    scroll-snap-stop: normal !important;
+  }
+
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card:first-child {
+    scroll-snap-align: start !important;
+  }
+
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card:last-child {
+    scroll-snap-align: end !important;
+  }
+
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card:only-child {
+    scroll-snap-align: start !important;
+  }
+
+  /* Píldoras superiores e inferiores en una sola línea, holgadas frente al radio de 20px */
+  .netflix-rail .nf-top-bar {
+    top: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    gap: 6px !important;
+    align-items: center !important;
+  }
+
+  .netflix-rail .nf-context-pill {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 4px 9px !important;
+    font-size: 0.58rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.025em !important;
+    text-align: left !important;
+  }
+
+  .netflix-rail .nf-article-date-badge,
+  .netflix-rail .nf-audio-duration-badge,
+  .netflix-rail .nf-live-indicator {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 4px 8px !important;
+    font-size: 0.58rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .netflix-rail .nf-overlay-bottom {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+  }
+
+  /* Redacción digital: barra superior y bloque editorial en la misma retícula de 12px */
+  .nf-card[data-media-type="article"] .nf-top-bar {
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    padding: 12px 12px 0 !important;
+    z-index: 4 !important;
+  }
+
+  .nf-card[data-media-type="article"] .nf-article-editorial,
+  .nf-card[data-media-type="article"] .nf-article-cover-wrap.has-photo .nf-article-editorial {
+    padding: 6px 12px 12px !important;
+    gap: 6px !important;
+  }
+
+  /* Sonido y pódcast: misma altura exacta en carátula cuadrada y bloque de texto/botones,
+     y misma retícula horizontal (14px) que la barra superior */
+  .nf-card[data-media-type="audio"] {
+    --pod-art-size: clamp(104px, 29vw, 120px);
+  }
+
+  .nf-card[data-media-type="audio"] .nf-top-bar {
+    top: 12px !important;
+    left: 14px !important;
+    right: 14px !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-editorial {
+    padding: 44px 14px 14px !important;
+    gap: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-art-frame {
+    flex: 0 0 auto !important;
+    width: var(--pod-art-size) !important;
+    height: var(--pod-art-size) !important;
+    max-width: none !important;
+    max-height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    align-self: center !important;
+    border-radius: 12px !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-meta {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: var(--pod-art-size) !important;
+    max-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-self: center !important;
+    padding: 0 !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-text-block {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-kicker {
+    font-size: 0.61rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.075em !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-title {
+    font-size: clamp(0.84rem, 3.55vw, 0.92rem) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .nf-card[data-media-type="audio"] .nf-audio-meta .nf-card-actions {
+    align-self: flex-end !important;
+    margin-top: auto !important;
+  }
+}
+
+/* Ajuste fino para móviles compactos (341px–380px) para garantizar una sola línea incluso con fuentes anchas */
+@media (max-width: 380px) {
+  .netflix-rail .rail-title-group {
+    column-gap: 6px !important;
+  }
+
+  .netflix-rail .rail-count {
+    font-size: 0.64rem !important;
+    padding: 3px 7px !important;
+  }
+
+  .netflix-rail .nf-context-pill {
+    font-size: 0.54rem !important;
+    padding: 3.5px 7px !important;
+  }
+
+  .netflix-rail .nf-article-date-badge,
+  .netflix-rail .nf-audio-duration-badge,
+  .netflix-rail .nf-live-indicator {
+    font-size: 0.54rem !important;
+    padding: 3.5px 6px !important;
+  }
+}
+
+/* Fallback defensivo para pantallas ultra estrechas (<= 340px) */
+@media (max-width: 340px) {
+  .netflix-rail .rail-title-group {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+  }
+
+  .netflix-rail .rail-title {
+    white-space: normal !important;
   }
 }
 

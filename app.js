@@ -5141,25 +5141,32 @@ setActiveSection("inicio", true);
   const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Móvil (!canHover): reactivado en V80 — foco dinámico suave al desplazar tarjetas
+  // 1. Móvil (!canHover): V81 — foco dinámico suave con anclaje limpio en primera y última tarjeta
   if (!canHover && !reducedMotion) {
     const updateTrackFocus = (track) => {
       const cards = track.querySelectorAll(".nf-card");
-      if (!cards.length) return;
+      if (!cards.length || !track.clientWidth) return;
       if (track.classList.contains("is-filtered-grid")) {
         cards.forEach((c) => c.classList.remove("is-mobile-focus"));
         return;
       }
-      const centerX = track.scrollLeft + track.clientWidth / 2;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       let closestCard = null;
-      let closestDist = Infinity;
-      cards.forEach((card) => {
-        const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - centerX);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestCard = card;
-        }
-      });
+      if (cards.length === 1 || track.scrollLeft <= 6) {
+        closestCard = cards[0];
+      } else if (maxScroll > 0 && track.scrollLeft >= maxScroll - 6) {
+        closestCard = cards[cards.length - 1];
+      } else {
+        const centerX = track.scrollLeft + track.clientWidth / 2;
+        let closestDist = Infinity;
+        cards.forEach((card) => {
+          const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - centerX);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestCard = card;
+          }
+        });
+      }
       cards.forEach((card) => {
         card.classList.toggle("is-mobile-focus", card === closestCard);
       });
