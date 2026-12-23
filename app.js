@@ -5141,9 +5141,8 @@ setActiveSection("inicio", true);
   const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Móvil (!canHover): desactivado en V79 — las tarjetas planas (scale 1 / opacity 1) no usan foco dinámico
-  //    evitando lecturas offsetLeft/offsetWidth y flashes de z-index/opacidad en cada frame de scroll.
-  if (false && !canHover && !reducedMotion) {
+  // 1. Móvil (!canHover): reactivado en V80 — foco dinámico suave al desplazar tarjetas
+  if (!canHover && !reducedMotion) {
     const updateTrackFocus = (track) => {
       const cards = track.querySelectorAll(".nf-card");
       if (!cards.length) return;

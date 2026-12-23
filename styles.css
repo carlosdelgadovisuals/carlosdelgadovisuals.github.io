@@ -12716,15 +12716,10 @@ html.theme-dark {
 
 
 /* ==========================================================================
-   V79 DESIGN SYSTEM — EDITORIAL RAIL HEADERS, MOBILE CONTROLS DOCK & ISOLATION
-   1. Layout Grid por raíl (desktop idéntico; móvil: título → carrusel → controles)
-   2. Títulos grandes e íntegros en móvil (sin recorte ni elipsis)
-   3. Cápsula de flechas bajo el carrusel en móvil con área táctil cómoda
-   4. Aislamiento de pintado/composición por sección para eliminar flashes/saltos
-   (Conserva intactos los iconos de marca de la bandeja COMPARTIR de V78)
+   V80 DESIGN SYSTEM — NO MOBILE RAIL ARROWS + RESTORED V66 SMOOTH CAROUSEL
    ========================================================================== */
 
-/* 1. Estructura CSS Grid por sección (desktop conserva cabecera y flechas en línea) */
+/* 1. Escritorio: mantiene cabecera y flechas en línea */
 .netflix-rail {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -12756,41 +12751,60 @@ html.theme-dark {
   grid-area: track;
 }
 
-/* 2. Anular transiciones y capas GPU heredadas de is-mobile-focus en táctil */
+/* 2. Táctil: restaurar efecto V66 de escalado suave, centrado y borde óptico */
 @media (hover: none), (pointer: coarse) {
-  .rail-track:not(.is-filtered-grid) .nf-card,
-  .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus {
-    opacity: 1 !important;
-    z-index: auto !important;
-    transition: none !important;
+  .netflix-rail .rail-track:not(.is-filtered-grid) {
+    scroll-behavior: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y !important;
   }
 
-  .rail-track:not(.is-filtered-grid) .nf-card-surface,
-  .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface {
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card {
+    scroll-snap-align: center !important;
+    scroll-snap-stop: normal !important;
+    opacity: 1 !important;
     transform: none !important;
-    opacity: 1 !important;
-    will-change: auto !important;
-    transition: none !important;
   }
 
-  .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface::after {
-    opacity: 0 !important;
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus {
+    z-index: 6 !important;
+    transform: none !important; /* evita doble elevación con .nf-card-surface */
+  }
+
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface {
+    transform: translate3d(0, 0, 0) scale(0.955) !important;
+    opacity: 0.80 !important;
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease !important;
+    will-change: transform, opacity;
+  }
+
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface {
+    transform: translate3d(0, -2px, 0) scale(1) !important;
+    opacity: 1 !important;
+  }
+
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface::after,
+  [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface::after,
+  .dark .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface::after {
+    background: var(--lg-rim-media-hover) !important;
+    opacity: 1 !important;
   }
 }
 
-/* 3. Móvil (<= 640px): cabecera editorial limpia con títulos grandes + flechas debajo */
+/* 3. Móvil (<= 640px): eliminar flechas, sin hueco inferior ni recorte lateral */
 @media (max-width: 640px) {
   .netflix-rail {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-areas:
       "header"
-      "track"
-      "controls" !important;
+      "track" !important;
     row-gap: 12px !important;
     column-gap: 0 !important;
-    overflow-x: clip !important;
-    overflow-y: visible !important;
+    overflow: visible !important;
     contain: layout style !important;
     isolation: isolate !important;
   }
@@ -12840,68 +12854,27 @@ html.theme-dark {
     flex-shrink: 0 !important;
   }
 
-  .netflix-rail .rail-track:not(.is-filtered-grid) {
-    contain: layout paint style !important;
-    overflow-y: hidden !important;
-    -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-x pan-y !important;
-  }
-
   .netflix-rail .rail-controls {
-    grid-area: controls !important;
-    justify-self: end !important;
-    display: inline-flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 4px !important;
-    margin: -2px 0 0 auto !important;
-    padding: 3px !important;
-    border-radius: 999px !important;
-    background: rgba(15, 23, 42, 0.045) !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    flex-shrink: 0 !important;
-  }
-
-  [data-theme="dark"] .netflix-rail .rail-controls,
-  .dark .netflix-rail .rail-controls {
-    background: rgba(255, 255, 255, 0.065) !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
-  }
-
-  .netflix-rail .rail-controls.is-no-overflow {
     display: none !important;
   }
 
-  .netflix-rail .rail-arrow {
-    display: inline-flex !important;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
-  }
-
-  .netflix-rail .rail-arrow svg {
-    width: 15px !important;
-    height: 15px !important;
+  .netflix-rail .rail-track:not(.is-filtered-grid) {
+    grid-auto-columns: 84% !important;
+    gap: 12px !important;
+    padding: 12px 8% 20px !important;
+    margin: -12px 0 -20px !important;
+    scroll-padding-inline: 8% !important;
+    overflow-y: hidden !important;
   }
 }
 
-/* Pantallas ultra-estrechas (<= 360px): botones algo más compactos manteniendo << < > >> */
-@media (max-width: 360px) {
-  .netflix-rail .rail-arrow-jump {
-    display: inline-flex !important;
-  }
-  .netflix-rail .rail-arrow {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    min-height: 34px !important;
-  }
-  .netflix-rail .rail-controls {
-    gap: 3px !important;
-    padding: 3px !important;
+@media (prefers-reduced-motion: reduce) {
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 }
 
