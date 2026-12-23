@@ -12713,3 +12713,138 @@ html.theme-dark {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   V78 DESIGN SYSTEM — MOBILE SINGLE-LINE RAIL HEADER & BRAND SHARE ICONS
+   1. Cabecera de carrusel en móvil en una sola línea (sin salto de línea)
+   2. Iconos sociales de COMPARTIR con color de marca real por defecto (UX móvil)
+   ========================================================================== */
+
+/* 1. Móvil: título + pastilla "X vídeos" + flechas en UNA SOLA LÍNEA limpia */
+@media (max-width: 640px) {
+  .rail-header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    row-gap: 0 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .rail-title-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  .rail-title {
+    font-size: clamp(0.96rem, 4.1vw, 1.12rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+  }
+
+  .rail-count {
+    font-size: 0.67rem !important;
+    padding: 3px 8px !important;
+    min-height: 22px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  .rail-controls {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 3px !important;
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .rail-controls.is-no-overflow {
+    display: none !important;
+  }
+
+  .rail-arrow {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+  }
+
+  .rail-arrow svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+
+/* Pantallas ultra-estrechas (<= 360px): ocultar salto rápido para evitar colisión */
+@media (max-width: 360px) {
+  .rail-arrow-jump {
+    display: none !important;
+  }
+  .rail-arrow {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+  }
+  .rail-controls {
+    gap: 5px !important;
+  }
+}
+
+/* 2. Bandeja COMPARTIR: iconos con su color de marca real desde el primer instante
+      (crítico en móvil/táctil donde no existe hover) */
+.modal-actions-bar .share-btn-wa {
+  color: #16a34a !important;
+}
+[data-theme="dark"] .modal-actions-bar .share-btn-wa,
+.dark .modal-actions-bar .share-btn-wa {
+  color: #4ade80 !important;
+}
+
+.modal-actions-bar .share-btn-li {
+  color: #0a66c2 !important;
+}
+[data-theme="dark"] .modal-actions-bar .share-btn-li,
+.dark .modal-actions-bar .share-btn-li {
+  color: #60a5fa !important;
+}
+
+.modal-actions-bar .share-btn-x,
+.modal-actions-bar .share-btn-threads {
+  color: #0f172a !important;
+}
+[data-theme="dark"] .modal-actions-bar .share-btn-x,
+[data-theme="dark"] .modal-actions-bar .share-btn-threads,
+.dark .modal-actions-bar .share-btn-x,
+.dark .modal-actions-bar .share-btn-threads {
+  color: #f8fafc !important;
+}
+
+.modal-actions-bar .share-btn-reddit {
+  color: #ff4500 !important;
+}
+[data-theme="dark"] .modal-actions-bar .share-btn-reddit,
+.dark .modal-actions-bar .share-btn-reddit {
+  color: #fb7144 !important;
+}
+
+.modal-actions-bar .share-btn-tg {
+  color: #0284c7 !important;
+}
+[data-theme="dark"] .modal-actions-bar .share-btn-tg,
+.dark .modal-actions-bar .share-btn-tg {
+  color: #38bdf8 !important;
+}
