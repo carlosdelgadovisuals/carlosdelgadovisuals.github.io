@@ -2818,11 +2818,11 @@ function syncModalDockPlacement() {
     if (modalTopLeft.parentElement !== modalDragHeader) {
       modalDragHeader.prepend(modalTopLeft);
     }
-    if (modalSegTrack && modalSegTrack.parentElement !== modalDockBar) {
-      modalDockBar.prepend(modalSegTrack);
+    if (modalRailNav && (modalRailNav.parentElement !== modalDockBar || modalDockBar.firstElementChild !== modalRailNav)) {
+      modalDockBar.prepend(modalRailNav);
     }
-    if (modalRailNav && modalRailNav.parentElement !== modalDockBar) {
-      modalDockBar.appendChild(modalRailNav);
+    if (modalSegTrack && modalSegTrack.parentElement !== modalDockBar) {
+      modalDockBar.appendChild(modalSegTrack);
     }
     if (closeModalBtn && closeModalBtn.parentElement !== modalMobileDock) {
       modalMobileDock.appendChild(closeModalBtn);
@@ -4124,11 +4124,15 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
     `;
   } else if (isArticleProject) {
     if (Array.isArray(project.blocks) && project.blocks.length > 0) {
-      modalExternalLinks.innerHTML = `<div class="modal-share-row">${copyLinkChipHtml}</div>`;
+      modalExternalLinks.innerHTML = `
+        <div class="modal-actions-bar">
+          ${copyLinkChipHtml}
+        </div>
+      `;
     } else {
       modalExternalLinks.innerHTML = `
         <div class="modal-actions-bar">
-          <div class="modal-platforms-row">
+          <div class="modal-platforms-row is-article-links">
             ${buildArticleExternalHtml(project)}
           </div>
           ${copyLinkChipHtml}
@@ -4138,7 +4142,9 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
   } else if (isDesignProject) {
     modalExternalLinks.innerHTML = `
       <div class="modal-actions-bar">
-        ${buildDesignExternalHtml(project)}
+        <div class="modal-platforms-row is-design-links">
+          ${buildDesignExternalHtml(project)}
+        </div>
         ${copyLinkChipHtml}
       </div>
     `;

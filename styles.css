@@ -11257,3 +11257,458 @@ button.platform-chip.platform-chip-copy:hover {
     height: 34px !important;
   }
 }
+
+/* ===== V74 PATCH ===== */
+
+/* 1. Pódcast (RNE Audio): fondo frosted ambiental suave en modo claro (aislado sin filtrar a oscuro) y alto contraste cinematográfico en oscuro */
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-cover-wrap,
+[data-theme="light"] .nf-audio-cover-wrap {
+  background-color: #F8F9FB !important;
+  background-image: none !important;
+  border: 1px solid rgba(17, 19, 24, 0.08) !important;
+}
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-cover-wrap::before,
+[data-theme="light"] .nf-audio-cover-wrap::before {
+  display: block !important;
+  content: "" !important;
+  filter: blur(52px) saturate(1.20) brightness(1.14) !important;
+  transform: scale(1.52) !important;
+  opacity: 0.45 !important;
+}
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-cover-wrap::after,
+[data-theme="light"] .nf-audio-cover-wrap::after {
+  display: block !important;
+  content: "" !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(248, 250, 253, 0.86) 100%
+  ) !important;
+}
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-art-frame,
+[data-theme="light"] .nf-audio-art-frame {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow:
+    0 12px 24px -8px rgba(17, 19, 24, 0.22),
+    0 2px 6px -1px rgba(17, 19, 24, 0.08) !important;
+}
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-kicker,
+[data-theme="light"] .nf-audio-kicker {
+  color: rgba(17, 19, 24, 0.66) !important;
+  text-shadow: none !important;
+}
+:root:not([data-theme="dark"]):not(.dark) .nf-audio-title,
+[data-theme="light"] .nf-audio-title {
+  color: #111318 !important;
+  text-shadow: none !important;
+}
+
+[data-theme="dark"] .nf-audio-cover-wrap,
+.dark .nf-audio-cover-wrap {
+  background-color: #0D111A !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+[data-theme="dark"] .nf-audio-cover-wrap::before,
+.dark .nf-audio-cover-wrap::before {
+  display: block !important;
+  content: "" !important;
+  filter: blur(48px) saturate(1.25) brightness(0.45) !important;
+  transform: scale(1.52) !important;
+  opacity: 0.90 !important;
+}
+[data-theme="dark"] .nf-audio-cover-wrap::after,
+.dark .nf-audio-cover-wrap::after {
+  display: block !important;
+  content: "" !important;
+  background: linear-gradient(
+    145deg,
+    rgba(8, 12, 22, 0.42) 0%,
+    rgba(7, 10, 18, 0.64) 55%,
+    rgba(5, 8, 14, 0.82) 100%
+  ) !important;
+}
+[data-theme="dark"] .nf-audio-kicker,
+.dark .nf-audio-kicker {
+  color: rgba(226, 232, 240, 0.90) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+}
+[data-theme="dark"] .nf-audio-title,
+.dark .nf-audio-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+}
+[data-theme="dark"] .nf-audio-duration-badge,
+.dark .nf-audio-duration-badge {
+  background: rgba(12, 16, 26, 0.72) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+[data-theme="dark"] .nf-audio-meta .nf-info-btn,
+.dark .nf-audio-meta .nf-info-btn {
+  background: rgba(12, 16, 26, 0.76) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+[data-theme="dark"] .nf-audio-meta .nf-play-btn,
+.dark .nf-audio-meta .nf-play-btn {
+  background: #FFFFFF !important;
+  color: #111318 !important;
+}
+
+/* 2. Redacción digital: evitar solapamientos entre píldoras, titular y pie */
+.nf-article-cover-wrap,
+.nf-article-cover-wrap.has-photo {
+  overflow: hidden !important;
+}
+.nf-article-editorial,
+.nf-article-cover-wrap.has-photo .nf-article-editorial {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: 48px 14px 12px !important;
+  gap: 8px !important;
+}
+.nf-article-copy {
+  min-width: 0;
+  overflow: hidden;
+}
+.nf-article-title,
+.nf-article-cover-wrap.has-photo .nf-article-title {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: clamp(0.84rem, 1vw, 0.96rem) !important;
+  line-height: 1.22 !important;
+}
+.nf-article-footer {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+@media (max-width: 640px) {
+  .nf-article-editorial,
+  .nf-article-cover-wrap.has-photo .nf-article-editorial {
+    padding: 46px 12px 11px !important;
+    gap: 6px !important;
+  }
+}
+
+/* 3. Tamaño uniforme y alineación exacta con el título en PC, tablet y móvil */
+.nf-card,
+.nf-card[data-media-type="article"],
+.nf-card[data-media-type="audio"] {
+  aspect-ratio: 16 / 9 !important;
+  min-height: 0 !important;
+}
+.rail-track:not(.is-filtered-grid) {
+  padding: 16px 16px 24px !important;
+  margin: -16px -16px -24px !important;
+  scroll-padding-inline: 16px !important;
+}
+.rail-track:not(.is-filtered-grid) .nf-card {
+  scroll-snap-align: start !important;
+}
+.rail-track:not(.is-filtered-grid) .nf-card-surface {
+  transform: none !important;
+  opacity: 1 !important;
+}
+@media (max-width: 1024px) {
+  .rail-track:not(.is-filtered-grid) {
+    grid-auto-columns: calc((100% - 16px) / 2.15) !important;
+    gap: 16px !important;
+  }
+  .nf-card,
+  .nf-card[data-media-type="article"],
+  .nf-card[data-media-type="audio"] {
+    aspect-ratio: 16 / 10 !important;
+  }
+}
+@media (max-width: 640px) {
+  .rail-track:not(.is-filtered-grid) {
+    grid-auto-columns: 88% !important;
+    gap: 12px !important;
+    padding: 12px 16px 20px !important;
+    margin: -12px -16px -20px !important;
+    scroll-padding-inline: 16px !important;
+  }
+  .nf-card,
+  .nf-card[data-media-type="article"],
+  .nf-card[data-media-type="audio"] {
+    aspect-ratio: 16 / 10 !important;
+    min-height: 204px !important;
+  }
+  .nf-audio-cover-wrap,
+  .nf-article-cover-wrap {
+    min-height: 204px !important;
+  }
+}
+
+/* 4. Ficha técnica: separar reproducción/plataforma de copiar enlace y compartir */
+.modal-actions-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+.modal-actions-bar .modal-platforms-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.modal-actions-bar > .modal-platforms-row::before {
+  content: "VER / REPRODUCIR EN";
+  display: block;
+  width: 100%;
+  grid-column: 1 / -1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.modal-actions-bar .platform-chip {
+  background: #111318 !important;
+  color: #FFFFFF !important;
+  border-color: #111318 !important;
+}
+[data-theme="dark"] .modal-actions-bar .platform-chip,
+.dark .modal-actions-bar .platform-chip {
+  background: #FFFFFF !important;
+  color: #111318 !important;
+  border-color: #FFFFFF !important;
+}
+.modal-actions-bar .share-dock-capsule {
+  position: relative;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 14px !important;
+  margin-top: 2px !important;
+  border-radius: 16px !important;
+  background: rgba(17, 19, 24, 0.04) !important;
+  border: 1px solid rgba(17, 19, 24, 0.10) !important;
+}
+[data-theme="dark"] .modal-actions-bar .share-dock-capsule,
+.dark .modal-actions-bar .share-dock-capsule {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.modal-actions-bar .share-dock-capsule::before {
+  content: "COMPARTIR";
+  display: block;
+  width: 100%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* 5. Dock inferior del modal: eliminar línea izquierda, separar cápsulas y ampliar tamaño */
+@media (max-width: 768px) {
+  #modalMobileDock .modal-dock-bar {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    height: auto !important;
+    max-width: calc(100% - 60px) !important;
+  }
+  #modalMobileDock .modal-rail-nav::before {
+    display: none !important;
+    content: none !important;
+  }
+  #modalMobileDock .modal-rail-nav {
+    margin-left: 0 !important;
+    padding: 4px 6px !important;
+    height: 52px !important;
+    border-radius: 999px !important;
+    background: var(--mdock-glass-bg) !important;
+    border: 1px solid var(--mdock-glass-border) !important;
+    box-shadow: var(--mdock-glass-shadow) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    gap: 2px !important;
+  }
+  #modalMobileDock .modal-segmented-tabs {
+    height: 52px !important;
+    padding: 4px !important;
+    border-radius: 999px !important;
+    background: var(--mdock-glass-bg) !important;
+    border: 1px solid var(--mdock-glass-border) !important;
+    box-shadow: var(--mdock-glass-shadow) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  }
+  #modalMobileDock .modal-step-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  #modalMobileDock .modal-step-btn svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  #modalMobileDock .modal-counter {
+    min-width: 40px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+  }
+  #modalMobileDock .modal-seg-btn {
+    font-size: 0.83rem !important;
+    padding: 0 14px !important;
+    gap: 6px !important;
+  }
+  #modalMobileDock .modal-seg-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  #modalMobileDock .modal-close {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    height: 52px !important;
+  }
+}
+@media (max-width: 375px) {
+  #modalMobileDock .modal-rail-nav,
+  #modalMobileDock .modal-segmented-tabs { height: 48px !important; }
+  #modalMobileDock .modal-step-btn { width: 28px !important; height: 28px !important; }
+  #modalMobileDock .modal-counter { min-width: 34px !important; font-size: 0.76rem !important; }
+  #modalMobileDock .modal-seg-btn { font-size: 0.77rem !important; padding: 0 9px !important; }
+  #modalMobileDock .modal-close { flex: 0 0 46px !important; width: 46px !important; height: 46px !important; }
+}
+@media (min-width: 769px) {
+  .modal-top .modal-rail-nav { height: 40px; padding: 3px 6px; }
+  .modal-top .modal-step-btn { width: 32px; height: 32px; }
+  .modal-top .modal-counter { font-size: 0.82rem; min-width: 42px; color: var(--text-primary); }
+  .modal-top .modal-seg-btn { font-size: 0.84rem; padding: 8px 16px; }
+}
+
+/* 6. Adaptación de los SVG monocromo (Runway y Magnific) en claro/oscuro */
+.tool-svg-mono {
+  color: #0D0F14;
+}
+[data-theme="dark"] .tool-svg-mono,
+.dark .tool-svg-mono {
+  color: #FFFFFF;
+}
+.tool-svg-wordmark {
+  width: auto !important;
+  max-width: 124px !important;
+  height: 22px !important;
+  display: block;
+}
+
+
+/* =====================================================================
+   v75 PATCH — Correcciones de los 4 puntos pendientes de v74
+   ===================================================================== */
+
+/* 1. Redacción digital: .nf-top-bar en flujo normal para evitar solapamientos */
+.nf-card[data-media-type="article"] .nf-article-cover-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+}
+.nf-card[data-media-type="article"] .nf-top-bar {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: 0 0 auto !important;
+  padding: 10px 12px 0 !important;
+  z-index: 2;
+}
+.nf-card[data-media-type="article"] .nf-article-editorial,
+.nf-card[data-media-type="article"] .nf-article-cover-wrap.has-photo .nf-article-editorial {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: 6px 14px 12px !important;
+  gap: 6px !important;
+}
+@media (max-width: 640px) {
+  .nf-card[data-media-type="article"] .nf-top-bar {
+    padding: 8px 10px 0 !important;
+  }
+  .nf-card[data-media-type="article"] .nf-article-editorial,
+  .nf-card[data-media-type="article"] .nf-article-cover-wrap.has-photo .nf-article-editorial {
+    padding: 6px 12px 10px !important;
+    gap: 5px !important;
+  }
+}
+
+/* 2. Pantallas táctiles >1024px (iPad Pro horizontal / portátiles táctiles) */
+@media (min-width: 1025px) and (hover: none), (min-width: 1025px) and (pointer: coarse) {
+  .rail-track:not(.is-filtered-grid) {
+    grid-auto-columns: calc((100% - 36px) / 3) !important;
+    padding: 16px 16px 24px !important;
+    scroll-padding-inline: 16px !important;
+  }
+}
+
+/* 3. Ficha técnica: rótulos correctos por tipo de proyecto */
+.modal-actions-bar > .modal-platforms-row.is-article-links::before {
+  content: "LEER EN" !important;
+}
+.modal-actions-bar > .modal-platforms-row.is-design-links::before {
+  content: "ARCHIVOS / VER EN" !important;
+}
+.modal-actions-bar > .modal-platforms-row.is-design-links > .modal-platforms-row::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 4. Dock inferior en pantallas <=375px: evitar desborde entre 1/6 y pestañas */
+@media (max-width: 375px) {
+  #modalMobileDock .modal-dock-bar {
+    gap: 6px !important;
+    max-width: calc(100% - 52px) !important;
+  }
+  #modalMobileDock .modal-rail-nav {
+    padding: 3px 4px !important;
+    height: 46px !important;
+    gap: 1px !important;
+  }
+  #modalMobileDock .modal-segmented-tabs {
+    height: 46px !important;
+    padding: 3px !important;
+  }
+  #modalMobileDock .modal-step-btn {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #modalMobileDock .modal-counter {
+    min-width: 30px !important;
+    font-size: 0.74rem !important;
+  }
+  #modalMobileDock .modal-seg-btn {
+    font-size: 0.75rem !important;
+    padding: 0 10px !important;
+    gap: 0 !important;
+  }
+  #modalMobileDock .modal-seg-btn svg {
+    display: none !important;
+  }
+  #modalMobileDock .modal-close {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
