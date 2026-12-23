@@ -12974,12 +12974,13 @@ html.theme-dark {
 /* Fallback defensivo para pantallas ultra estrechas (<= 340px) */
 @media (max-width: 340px) {
   .netflix-rail .rail-title-group {
-    flex-wrap: wrap !important;
-    row-gap: 4px !important;
+    flex-wrap: nowrap !important;
+    column-gap: 5px !important;
+    row-gap: 0 !important;
   }
 
   .netflix-rail .rail-title {
-    white-space: normal !important;
+    white-space: nowrap !important;
   }
 }
 
@@ -13207,5 +13208,119 @@ html.theme-dark {
     opacity: 1 !important;
     transition: none !important;
     will-change: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   V85 DESIGN SYSTEM — SINGLE-LINE RAIL HEADERS, SHEET CHIPS & RAE ITALICS
+   ========================================================================== */
+
+/* Tablet (641px–1024px): mantener jerarquía y legibilidad */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .netflix-rail .rail-title {
+    font-size: 1.22rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.018em !important;
+  }
+
+  .netflix-rail .rail-count {
+    font-size: 0.78rem !important;
+    min-height: 25px !important;
+    padding: 4.5px 11px !important;
+    line-height: 1 !important;
+  }
+}
+
+/* V85: Cabecera de raíl estrictamente en UNA sola línea en todos los anchos */
+.netflix-rail .rail-header,
+.netflix-rail .rail-title-group {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+
+.netflix-rail .rail-title-group {
+  width: 100% !important;
+  column-gap: 8px !important;
+  row-gap: 0 !important;
+}
+
+.netflix-rail .rail-title {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+  flex: 0 1 auto !important;
+}
+
+.netflix-rail .rail-count {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* V85: Anglicismo crudo en cabecera de raíl sin romper aria-label */
+#rail-heading-motion {
+  font-style: italic;
+}
+
+/* V85: Evitar quiebres en chips del menú inferior móvil */
+.sheet-chip {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .netflix-rail .rail-title {
+    font-size: clamp(0.92rem, 4.1vw, 1.14rem) !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.18 !important;
+  }
+
+  .netflix-rail .rail-count {
+    font-size: clamp(0.66rem, 2.9vw, 0.74rem) !important;
+    padding: 3.5px 9px !important;
+    min-height: 22px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .netflix-rail .rail-title-group {
+    column-gap: 6px !important;
+  }
+
+  .netflix-rail .rail-title {
+    font-size: clamp(0.86rem, 4vw, 1.02rem) !important;
+  }
+
+  .netflix-rail .rail-count {
+    font-size: 0.64rem !important;
+    padding: 3px 7.5px !important;
+    min-height: 21px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .sheet-chip {
+    font-size: clamp(0.76rem, 3.4vw, 0.85rem);
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .netflix-rail .rail-title-group {
+    flex-wrap: nowrap !important;
+    column-gap: 5px !important;
+  }
+
+  .netflix-rail .rail-title {
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+
+  .netflix-rail .rail-count {
+    font-size: 0.62rem !important;
+    padding: 2.5px 6.5px !important;
+    min-height: 20px !important;
   }
 }
