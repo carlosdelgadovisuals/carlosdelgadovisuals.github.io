@@ -13148,3 +13148,175 @@ html.theme-dark {
 .dark .modal-actions-bar .share-btn-tg {
   color: #38bdf8 !important;
 }
+
+
+/* ==========================================================================
+   V82 DESIGN SYSTEM — FILTER VISIBILITY FIX, PERFECT 7-CIRCLE SHARE DOCK
+   & ENHANCED DARK-MODE CAROUSEL FOCUS DEPTH
+   ========================================================================== */
+
+/* 1. Portfolio: ocultar SIEMPRE los raíles filtrados ([hidden]) en móvil y escritorio
+      (corrige la colisión con .netflix-rail { display: grid !important } en <= 640px) */
+.netflix-rail[hidden],
+.netflix-rail[aria-hidden="true"] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .netflix-rail .rail-track.is-filtered-grid {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4px 0 8px !important;
+    grid-auto-flow: row !important;
+    grid-auto-columns: unset !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+  }
+
+  .netflix-rail .rail-track.is-filtered-grid .nf-card,
+  .netflix-rail .rail-track.is-filtered-grid .nf-card-surface {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* 2. Bandeja COMPARTIR: círculos 1:1 exactos en todos los tamaños,
+      sin óvalo en "Copiar enlace", sin sombra alargada y las 7 opciones en 1 sola fila en móvil */
+.modal-actions-bar .share-icon-btn,
+[data-theme="dark"] .modal-actions-bar .share-icon-btn,
+.dark .modal-actions-bar .share-icon-btn {
+  box-sizing: border-box !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  flex: 0 0 36px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+[data-theme="dark"] .modal-actions-bar .share-icon-btn,
+.dark .modal-actions-bar .share-icon-btn,
+[data-theme="dark"] .modal-actions-bar .share-copy-btn,
+.dark .modal-actions-bar .share-copy-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 1px 4px rgba(0, 0, 0, 0.24) !important;
+}
+
+.modal-actions-bar .share-copy-btn {
+  box-sizing: border-box !important;
+}
+
+.modal-actions-bar .share-copy-btn svg,
+.modal-actions-bar .share-icon-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* Móvil (<= 640px): fila única simétrica de 7 círculos perfectos (Copiar + 6 redes), sin Telegram suelto */
+@media (max-width: 640px) {
+  .modal-actions-bar .share-dock-capsule {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    justify-items: center !important;
+    column-gap: 4px !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+    padding: 12px 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .modal-actions-bar .share-dock-capsule::before {
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .modal-actions-bar .share-divider {
+    display: none !important;
+  }
+
+  .modal-actions-bar .share-copy-label {
+    display: none !important;
+  }
+
+  .modal-actions-bar .share-copy-btn,
+  [data-theme="dark"] .modal-actions-bar .share-copy-btn,
+  .dark .modal-actions-bar .share-copy-btn,
+  .modal-actions-bar .share-icon-btn,
+  [data-theme="dark"] .modal-actions-bar .share-icon-btn,
+  .dark .modal-actions-bar .share-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex: 0 0 34px !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    border-radius: 50% !important;
+    line-height: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 340px) {
+  .modal-actions-bar .share-dock-capsule {
+    column-gap: 3px !important;
+    padding: 11px 9px !important;
+  }
+
+  .modal-actions-bar .share-copy-btn,
+  [data-theme="dark"] .modal-actions-bar .share-copy-btn,
+  .dark .modal-actions-bar .share-copy-btn,
+  .modal-actions-bar .share-icon-btn,
+  [data-theme="dark"] .modal-actions-bar .share-icon-btn,
+  .dark .modal-actions-bar .share-icon-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 30px !important;
+  }
+}
+
+/* 3. Modo oscuro en carrusel táctil: reforzar contraste de opacidad en las tarjetas
+      anterior y siguiente para igualar la profundidad visual del modo claro */
+@media (hover: none), (pointer: coarse) {
+  [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  .dark .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface {
+    opacity: 0.56 !important;
+  }
+
+  [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface,
+  .dark .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  .dark .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface,
+  .dark .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
