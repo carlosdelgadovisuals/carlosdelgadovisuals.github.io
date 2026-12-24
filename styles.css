@@ -4024,7 +4024,10 @@ main[id] {
 
 /* Card cover photography */
 .nf-article-cover-wrap.has-photo {
-  background: #090C12;
+  background:
+    radial-gradient(85% 75% at 88% 12%, var(--art-spot-1) 0%, transparent 62%),
+    radial-gradient(75% 70% at 10% 95%, var(--art-spot-2) 0%, transparent 64%),
+    linear-gradient(155deg, var(--art-base-1) 0%, var(--art-base-2) 100%);
 }
 
 .nf-article-photo {
@@ -4037,6 +4040,22 @@ main[id] {
   z-index: 0;
   transform: none;
   transition: opacity 0.26s ease;
+}
+
+.nf-article-photo.is-pending {
+  opacity: 0;
+}
+
+.nf-article-photo.is-loaded {
+  opacity: 1;
+}
+
+.nf-article-photo[hidden] {
+  display: none !important;
+}
+
+.nf-article-cover-wrap.is-photo-error .nf-article-photo-scrim {
+  display: none !important;
 }
 
 .nf-card[data-media-type="article"]:hover .nf-article-photo,
@@ -4624,19 +4643,6 @@ main[id] {
    - Borde dibujado como anillo interior en ::after (sin sangrado oscuro)
    - Hover sin scale fraccional en la tarjeta (evita fallos de borde en hover)
    ========================================================================== */
-.nf-card,
-[data-theme="dark"] .nf-card {
-  border: 0;
-  outline: none;
-  box-shadow: none;
-  background-clip: padding-box;
-  border-radius: var(--radius-poster);
-  overflow: hidden;
-  overflow: clip;
-  clip-path: inset(0 round var(--radius-poster));
-  transform: none;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 .nf-card {
   background: var(--bg-tinted);
@@ -4709,7 +4715,10 @@ main[id] {
 }
 
 .nf-article-cover-wrap.has-photo {
-  background: #0B0F1A;
+  background:
+    radial-gradient(85% 75% at 88% 12%, var(--art-spot-1) 0%, transparent 62%),
+    radial-gradient(75% 70% at 10% 95%, var(--art-spot-2) 0%, transparent 64%),
+    linear-gradient(155deg, var(--art-base-1) 0%, var(--art-base-2) 100%);
   background-clip: padding-box;
 }
 
@@ -4924,27 +4933,6 @@ main[id] {
 }
 
 /* Apple 27 layered glass depth + rounded corner cleanliness */
-.nf-card,
-[data-theme="dark"] .nf-card {
-  position: relative;
-  border: 0;
-  outline: none;
-  border-radius: var(--radius-poster);
-  overflow: hidden;
-  overflow: clip;
-  isolation: isolate;
-  background-clip: padding-box;
-  /* Remove harsh clip-path so outer ambient 3D shadows render cleanly */
-  clip-path: none;
-  transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
-  box-shadow:
-    0 18px 34px -14px rgba(15, 23, 42, 0.30),
-    0 7px 14px -6px rgba(15, 23, 42, 0.18),
-    0 1px 3px rgba(15, 23, 42, 0.12);
-  transition:
-    transform 0.28s var(--spring-smooth),
-    box-shadow 0.28s var(--spring-smooth);
-}
 
 [data-theme="dark"] .nf-card {
   box-shadow:
@@ -5888,19 +5876,6 @@ main[id] {
   display: none !important;
 }
 
-.nf-card,
-.nf-card:hover,
-.nf-card:focus-visible,
-.nf-card.is-tilting,
-.nf-card:not(.is-tilting):hover,
-.nf-card:not(.is-tilting):focus-visible,
-[data-theme="dark"] .nf-card,
-[data-theme="dark"] .nf-card:hover,
-[data-theme="dark"] .nf-card:focus-visible {
-  transform: none !important;
-  transition: none !important;
-  will-change: auto !important;
-}
 
 .nf-card:hover .nf-thumb,
 .nf-card:hover .nf-audio-thumb,
@@ -6074,17 +6049,6 @@ main[id] {
 }
 
 /* 4. Restored & Upgraded Card Hover: Netflix Zoom + Apple tvOS 26 Spatial Depth + Light Beams */
-.nf-card,
-[data-theme="dark"] .nf-card {
-  overflow: hidden !important;
-  overflow: clip !important;
-  isolation: isolate !important;
-  transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale(1) !important;
-  transition:
-    transform 190ms var(--v55-netflix-ease),
-    box-shadow 190ms var(--v55-apple-ease) !important;
-  will-change: auto;
-}
 
 .nf-card::before {
   content: "";
@@ -6160,27 +6124,7 @@ main[id] {
     outline: none;
   }
 
-  .nf-card:not(.is-tilting):hover,
-  .nf-card:not(.is-tilting):focus-visible,
-  [data-theme="dark"] .nf-card:not(.is-tilting):hover,
-  [data-theme="dark"] .nf-card:not(.is-tilting):focus-visible {
-    transform: perspective(1100px) translate3d(0, -6px, 0) scale(1.044) !important;
-  }
 
-  .nf-card.is-tilting,
-  [data-theme="dark"] .nf-card.is-tilting {
-    transition:
-      transform 60ms cubic-bezier(0.2, 0, 0, 1),
-      box-shadow 170ms var(--v55-apple-ease) !important;
-    transform:
-      perspective(1100px)
-      rotateX(var(--tilt-x, 0deg))
-      rotateY(var(--tilt-y, 0deg))
-      translate3d(0, -7px, 0)
-      scale(1.048) !important;
-    will-change: transform !important;
-    z-index: 8 !important;
-  }
 
   .nf-card:hover::before,
   .nf-card:focus-visible::before,
@@ -6270,11 +6214,6 @@ main[id] {
 }
 
 /* Tactile press feedback on cards & action buttons (light-response compression) */
-.nf-card:active,
-[data-theme="dark"] .nf-card:active {
-  transform: perspective(1100px) translate3d(0, -1px, 0) scale(0.976) !important;
-  transition: transform 55ms var(--v54-micro-ease), box-shadow 80ms ease !important;
-}
 
 .nf-circle-btn:active {
   transform: scale(0.90) !important;
@@ -6557,17 +6496,6 @@ button, a, .nf-card, .hw-pill, .career-item {
 
 /* 3. Tarjetas Portfolio estilo Netflix / Apple TV+ 2026:
       Contenedor estable (sin pop-up ni tilt 3D), zoom interno sedoso y HAZ DE LUZ activo */
-.nf-card,
-[data-theme="dark"] .nf-card {
-  overflow: hidden !important;
-  overflow: clip !important;
-  isolation: isolate !important;
-  transform: translate3d(0, 0, 0) !important;
-  transition:
-    transform var(--t-card) var(--ease-ui),
-    box-shadow var(--t-card) var(--ease-ui) !important;
-  will-change: auto;
-}
 
 .nf-card::before {
   content: "";
@@ -6637,19 +6565,6 @@ button, a, .nf-card, .hw-pill, .career-item {
 
 @media (hover: hover) and (pointer: fine) {
   /* Elevación mínima de precisión (2px): adiós al salto/pop-up exagerado y al tilt 3D */
-  .nf-card:hover,
-  .nf-card:focus-visible,
-  .nf-card.is-tilting,
-  [data-theme="dark"] .nf-card:hover,
-  [data-theme="dark"] .nf-card:focus-visible,
-  [data-theme="dark"] .nf-card.is-tilting {
-    transform: translate3d(0, -2px, 0) !important;
-    z-index: 4 !important;
-    box-shadow:
-      0 18px 36px -14px rgba(15, 23, 42, 0.28),
-      0 4px 12px -4px rgba(0, 87, 255, 0.14) !important;
-    outline: none;
-  }
 
   [data-theme="dark"] .nf-card:hover,
   [data-theme="dark"] .nf-card:focus-visible,
@@ -7401,15 +7316,6 @@ button, a, .nf-card, .hw-pill, .career-item {
 /* --------------------------------------------------------------------------
    2. ANIMACIÓN DE TARJETAS MÁS SEDOSA (Netflix / Apple TV+)
    -------------------------------------------------------------------------- */
-.nf-card,
-[data-theme="dark"] .nf-card {
-  transform: translate3d(0, 0, 0) scale(1) !important;
-  transition:
-    transform 440ms var(--ease-silk),
-    box-shadow 440ms var(--ease-silk),
-    border-color 440ms var(--ease-silk) !important;
-  will-change: auto !important;
-}
 
 /* Sin will-change permanente en reposo */
 .nf-thumb,
@@ -7460,16 +7366,6 @@ button, a, .nf-card, .hw-pill, .career-item {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nf-card:hover,
-  .nf-card:focus-visible,
-  .nf-card.is-tilting,
-  [data-theme="dark"] .nf-card:hover,
-  [data-theme="dark"] .nf-card:focus-visible,
-  [data-theme="dark"] .nf-card.is-tilting {
-    transform: translate3d(0, -4px, 0) scale(1.034) !important;
-    box-shadow: var(--card-halo) !important;
-    z-index: 6 !important;
-  }
 
   .nf-card:hover .nf-light-beam,
   .nf-card:focus-visible .nf-light-beam {
@@ -7502,10 +7398,6 @@ button, a, .nf-card, .hw-pill, .career-item {
   }
 }
 
-.nf-card:active,
-[data-theme="dark"] .nf-card:active {
-  transform: translate3d(0, -1px, 0) scale(0.99) !important;
-}
 
 /* Foco suave en carruseles táctiles */
 @media (hover: none), (pointer: coarse) {
@@ -7592,9 +7484,7 @@ button, a, .nf-card, .hw-pill, .career-item {
 
   /* Anular el posicionamiento fixed de v58 dentro del dock */
   .modal-mobile-dock .modal-top-left,
-  .modal-mobile-dock .modal-top-right,
-  [data-theme="dark"] .modal-mobile-dock .modal-top-left,
-  [data-theme="dark"] .modal-mobile-dock .modal-top-right {
+  [data-theme="dark"] .modal-mobile-dock .modal-top-left {
     position: static !important;
     top: auto !important;
     right: auto !important;
@@ -7724,8 +7614,7 @@ button, a, .nf-card, .hw-pill, .career-item {
     gap: 6px;
   }
 
-  .modal-mobile-dock .modal-top-left,
-  .modal-mobile-dock .modal-top-right {
+  .modal-mobile-dock .modal-top-left {
     gap: 6px !important;
   }
 
@@ -7842,16 +7731,6 @@ button, a, .nf-card, .hw-pill, .career-item {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nf-card:hover,
-  .nf-card:focus-visible,
-  .nf-card.is-tilting,
-  [data-theme="dark"] .nf-card:hover,
-  [data-theme="dark"] .nf-card:focus-visible,
-  [data-theme="dark"] .nf-card.is-tilting {
-    transform: translateY(-4px) !important;
-    box-shadow: var(--card-halo) !important;
-    z-index: 6 !important;
-  }
 
   /* Reflejo especular algo más sutil para preservar el contraste de la foto */
   .nf-card:hover::before,
@@ -7876,10 +7755,6 @@ button, a, .nf-card, .hw-pill, .career-item {
   }
 }
 
-.nf-card:active,
-[data-theme="dark"] .nf-card:active {
-  transform: translateY(-1px) !important;
-}
 
 @media (hover: none), (pointer: coarse) {
   .nf-card {
@@ -8163,7 +8038,10 @@ button, a, .nf-card, .hw-pill, .career-item {
 }
 
 .nf-article-cover-wrap.has-photo {
-  background: transparent !important;
+  background:
+    radial-gradient(85% 75% at 88% 12%, var(--art-spot-1) 0%, transparent 62%),
+    radial-gradient(75% 70% at 10% 95%, var(--art-spot-2) 0%, transparent 64%),
+    linear-gradient(155deg, var(--art-base-1) 0%, var(--art-base-2) 100%) !important;
   background-clip: padding-box !important;
 }
 
@@ -8265,8 +8143,8 @@ button, a, .nf-card, .hw-pill, .career-item {
 .nf-card:focus-visible .nf-audio-thumb,
 .nf-card:hover .nf-design-thumb,
 .nf-card:focus-visible .nf-design-thumb,
-.nf-card[data-media-type="article"]:hover .nf-article-photo,
-.nf-card[data-media-type="article"]:focus-visible .nf-article-photo {
+.nf-card[data-media-type="article"]:hover .nf-article-photo:not(.is-pending),
+.nf-card[data-media-type="article"]:focus-visible .nf-article-photo:not(.is-pending) {
   transform: none !important;
   filter: none !important;
   backdrop-filter: none !important;
@@ -9222,11 +9100,6 @@ button, a, .nf-card, .hw-pill, .career-item {
     min-width: 0 !important;
   }
 
-  .modal-mobile-dock .modal-top-right {
-    order: 3;
-    flex: 0 0 auto !important;
-    gap: 6px !important;
-  }
 
   .modal-mobile-dock .modal-badge {
     height: 36px !important;
@@ -11688,109 +11561,6 @@ html.theme-dark {
 /* V77: Eliminado botón primario azul sólido — todos los enlaces usan Liquid Glass uniforme */
 
 /* 3. Cápsula COMPARTIR unificada (WCAG 2.2 SC 2.5.8 + cohesión Gestalt) */
-.modal-actions-bar .share-dock-capsule,
-[data-theme="dark"] .modal-actions-bar .share-dock-capsule,
-.dark .modal-actions-bar .share-dock-capsule {
-  display: inline-flex !important;
-  align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 6px !important;
-  padding: 12px 14px !important;
-  border-radius: 20px !important;
-  background: var(--v76-glass-bg) !important;
-  border: 1px solid var(--v76-glass-border) !important;
-  box-shadow: var(--v76-glass-specular) !important;
-  backdrop-filter: blur(14px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
-}
-
-.modal-actions-bar .share-copy-btn,
-[data-theme="dark"] .modal-actions-bar .share-copy-btn,
-.dark .modal-actions-bar .share-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px !important;
-  height: 40px !important;
-  padding: 0 14px !important;
-  border-radius: 999px !important;
-  background: rgba(128, 128, 140, 0.12) !important;
-  color: var(--v76-ink) !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-  font-weight: 600 !important;
-  font-size: 0.85rem !important;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
-}
-
-.modal-actions-bar .share-copy-btn:hover,
-.modal-actions-bar .share-copy-btn:focus-visible,
-[data-theme="dark"] .modal-actions-bar .share-copy-btn:hover,
-[data-theme="dark"] .modal-actions-bar .share-copy-btn:focus-visible,
-.dark .modal-actions-bar .share-copy-btn:hover,
-.dark .modal-actions-bar .share-copy-btn:focus-visible {
-  background: var(--v76-accent-soft) !important;
-  color: var(--v76-accent) !important;
-  border-color: var(--v76-accent-border) !important;
-  transform: none;
-  outline: none;
-}
-
-.modal-actions-bar .share-copy-btn.is-copied,
-[data-theme="dark"] .modal-actions-bar .share-copy-btn.is-copied,
-.dark .modal-actions-bar .share-copy-btn.is-copied {
-  background: rgba(22, 163, 74, 0.16) !important;
-  color: #16a34a !important;
-  border-color: rgba(22, 163, 74, 0.30) !important;
-}
-
-.modal-actions-bar .share-divider,
-[data-theme="dark"] .modal-actions-bar .share-divider,
-.dark .modal-actions-bar .share-divider {
-  width: 1px;
-  height: 22px;
-  margin: 0 4px;
-  background: var(--v76-glass-border) !important;
-  flex-shrink: 0;
-}
-
-.modal-actions-bar .share-icon-btn,
-[data-theme="dark"] .modal-actions-bar .share-icon-btn,
-.dark .modal-actions-bar .share-icon-btn {
-  width: 40px !important;
-  height: 40px !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50% !important;
-  border: 1px solid transparent !important;
-  color: var(--v76-ink-muted) !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease !important;
-}
-
-.modal-actions-bar .share-icon-btn svg,
-[data-theme="dark"] .modal-actions-bar .share-icon-btn svg,
-.dark .modal-actions-bar .share-icon-btn svg {
-  color: inherit !important;
-  display: block;
-}
-
-.modal-actions-bar .share-icon-btn:hover,
-.modal-actions-bar .share-icon-btn:focus-visible,
-[data-theme="dark"] .modal-actions-bar .share-icon-btn:hover,
-[data-theme="dark"] .modal-actions-bar .share-icon-btn:focus-visible,
-.dark .modal-actions-bar .share-icon-btn:hover,
-.dark .modal-actions-bar .share-icon-btn:focus-visible {
-  color: var(--v76-ink) !important;
-  background: rgba(128, 128, 140, 0.14) !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  transform: translateY(-1px) !important;
-  outline: none;
-}
 
 .modal-actions-bar .share-btn-wa:hover,
 [data-theme="dark"] .modal-actions-bar .share-btn-wa:hover,
@@ -11894,11 +11664,7 @@ html.theme-dark {
 }
 
 .career-item .year-badge,
-.edu-item .year-badge,
-[data-theme="dark"] .career-item .year-badge,
-[data-theme="dark"] .edu-item .year-badge,
-.dark .career-item .year-badge,
-.dark .edu-item .year-badge {
+.edu-item .year-badge {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -12065,11 +11831,7 @@ html.theme-dark {
 
 .rail-count,
 .career-item .year-badge,
-.edu-item .year-badge,
-[data-theme="dark"] .career-item .year-badge,
-[data-theme="dark"] .edu-item .year-badge,
-.dark .career-item .year-badge,
-.dark .edu-item .year-badge {
+.edu-item .year-badge {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -12359,6 +12121,7 @@ html.theme-dark {
 }
 
 .modal-actions-bar .share-copy-btn {
+  box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -12430,9 +12193,7 @@ html.theme-dark {
   color: #4ade80 !important;
 }
 
-.modal-actions-bar .share-divider,
-[data-theme="dark"] .modal-actions-bar .share-divider,
-.dark .modal-actions-bar .share-divider {
+.modal-actions-bar .share-divider {
   width: 1px !important;
   height: 22px !important;
   margin: 0 4px !important;
@@ -12447,11 +12208,16 @@ html.theme-dark {
 
 /* Medallones circulares Apple Liquid Glass para cada red social */
 .modal-actions-bar .share-icon-btn {
+  box-sizing: border-box !important;
   width: 36px !important;
   height: 36px !important;
   min-width: 36px !important;
   min-height: 36px !important;
   flex: 0 0 36px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -12481,9 +12247,11 @@ html.theme-dark {
     0 4px 10px rgba(0, 0, 0, 0.30) !important;
 }
 
+.modal-actions-bar .share-copy-btn svg,
 .modal-actions-bar .share-icon-btn svg {
   color: inherit !important;
-  display: block;
+  display: block !important;
+  flex-shrink: 0 !important;
 }
 
 .modal-actions-bar .share-icon-btn:hover,
@@ -13076,24 +12844,6 @@ html.theme-dark {
 
 /* 2. Bandeja COMPARTIR: círculos 1:1 exactos en todos los tamaños,
       sin óvalo en "Copiar enlace", sin sombra alargada y las 7 opciones en 1 sola fila en móvil */
-.modal-actions-bar .share-icon-btn,
-[data-theme="dark"] .modal-actions-bar .share-icon-btn,
-.dark .modal-actions-bar .share-icon-btn {
-  box-sizing: border-box !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  min-height: 36px !important;
-  flex: 0 0 36px !important;
-  aspect-ratio: 1 / 1 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  line-height: 0 !important;
-  border-radius: 50% !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
 
 [data-theme="dark"] .modal-actions-bar .share-icon-btn,
 .dark .modal-actions-bar .share-icon-btn,
@@ -13104,15 +12854,6 @@ html.theme-dark {
     0 1px 4px rgba(0, 0, 0, 0.24) !important;
 }
 
-.modal-actions-bar .share-copy-btn {
-  box-sizing: border-box !important;
-}
-
-.modal-actions-bar .share-copy-btn svg,
-.modal-actions-bar .share-icon-btn svg {
-  display: block !important;
-  flex-shrink: 0 !important;
-}
 
 /* Móvil (<= 640px): fila única simétrica de 7 círculos perfectos (Copiar + 6 redes), sin Telegram suelto */
 @media (max-width: 640px) {
@@ -13144,11 +12885,7 @@ html.theme-dark {
   }
 
   .modal-actions-bar .share-copy-btn,
-  [data-theme="dark"] .modal-actions-bar .share-copy-btn,
-  .dark .modal-actions-bar .share-copy-btn,
-  .modal-actions-bar .share-icon-btn,
-  [data-theme="dark"] .modal-actions-bar .share-icon-btn,
-  .dark .modal-actions-bar .share-icon-btn {
+  .modal-actions-bar .share-icon-btn {
     width: 36px !important;
     height: 36px !important;
     min-width: 36px !important;
@@ -13172,11 +12909,7 @@ html.theme-dark {
   }
 
   .modal-actions-bar .share-copy-btn,
-  [data-theme="dark"] .modal-actions-bar .share-copy-btn,
-  .dark .modal-actions-bar .share-copy-btn,
-  .modal-actions-bar .share-icon-btn,
-  [data-theme="dark"] .modal-actions-bar .share-icon-btn,
-  .dark .modal-actions-bar .share-icon-btn {
+  .modal-actions-bar .share-icon-btn {
     width: 30px !important;
     height: 30px !important;
     min-width: 30px !important;

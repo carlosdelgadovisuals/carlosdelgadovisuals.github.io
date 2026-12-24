@@ -69,7 +69,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=88" />
+  <link rel="stylesheet" href="styles.css?v=89" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,7 +132,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button type="button" id="themeToggle" class="icon-btn glass-chip" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+        <button type="button" id="themeToggle" class="icon-btn glass-chip" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
           <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
@@ -288,7 +288,7 @@
           </button>
           <div class="career-details" aria-hidden="true"><div class="career-details-inner"><ul class="career-bullets">
               <li>Montaje de vídeo diario en <strong>Premiere Pro</strong> y grafismo en <strong>After Effects</strong> y <strong>Photoshop</strong> ajustado al ritmo de emisión en <em>prime time</em>.</li>
-              <li>Ingesta, marcaje y gestión de carpetas hacia servidores <strong>EVS LSM XT</strong> mediante <strong>IP Director</strong> para su lanzamiento en directo.</li>
+              <li>Ingesta, marcaje y gestión de carpetas hacia servidores <strong>EVS LSM XT</strong> mediante <strong>IPDirector</strong> para su lanzamiento en directo.</li>
               <li>Soporte preemisión en control y tituladora <strong>HRC Playout CG</strong> (sistema de grafismo de Videoreport), memorias en mezclador <strong>GV Kahuna Maverik</strong> y seguimiento de escaleta.</li>
               <li>Integración de herramientas de IA generativa (<strong>Runway</strong>, <strong>Adobe Firefly</strong> y <strong>Magnific</strong>) en el flujo real de producción televisiva para apoyo visual, ampliación y acabado de recursos gráficos.</li>
             </ul></div></div>
@@ -619,7 +619,7 @@
       <div class="hw-console">
         <div class="hardware-pills" role="tablist" aria-label="Sistemas y equipamiento broadcast">
           <button type="button" role="tab" aria-selected="true" class="hw-pill is-active" data-tooltip="Ingesta, marcaje y lanzamiento de piezas en servidor de emisión · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Ingesta, marcaje y lanzamiento de piezas en servidor &lt;em&gt;broadcast&lt;/em&gt; · El Intermedio (Globomedia – The Mediapro Studio)">EVS LSM XT</button>
-          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Gestión de media, carpetas y listas de emisión para EVS · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Gestión de media, carpetas y listas de emisión para EVS · El Intermedio (Globomedia – The Mediapro Studio)">IP Director</button>
+          <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Gestión de media, carpetas y listas de emisión para EVS · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Gestión de media, carpetas y listas de emisión para EVS · El Intermedio (Globomedia – The Mediapro Studio)">IPDirector</button>
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Configuración de mezclador, gafas DVE, memorias DMEM y macros en M/E 2 · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Configuración de mezclador, gafas DVE, memorias DMEM y macros en M/E 2 · El Intermedio (Globomedia – The Mediapro Studio)">GV Kahuna Maverik</button>
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Operación en directo de rotulación FILL 1/2 y fondos de retroproyección (Videoreport) · El Intermedio (Globomedia – The Mediapro Studio)" data-desc="Operación en directo de rotulación FILL 1/2 y fondos de retroproyección (Videoreport) · El Intermedio (Globomedia – The Mediapro Studio)">HRC Playout CG</button>
           <button type="button" role="tab" aria-selected="false" class="hw-pill" data-tooltip="Producción, edición sonora multicapa y mezcla de emisión · Llevas dos cafés de más (RNE Audio · RTVE)" data-desc="Producción, edición sonora multicapa y mezcla &lt;em&gt;broadcast&lt;/em&gt; · Llevas dos cafés de más (RNE Audio · RTVE)">Dalet</button>
@@ -798,7 +798,7 @@
       </button>
     </nav>
 
-    <button type="button" id="dockThemeToggle" class="am-orb liquid-glass" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+    <button type="button" id="dockThemeToggle" class="am-orb liquid-glass" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
       </svg>
@@ -888,7 +888,7 @@
             <button type="button" id="modalPrevBtn" class="modal-step-btn" aria-label="Proyecto anterior del raíl" title="Anterior (←)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-            <span id="modalCounter" class="modal-counter" aria-live="polite">1 / 3</span>
+            <span id="modalCounter" class="modal-counter" aria-live="polite"></span>
             <button type="button" id="modalNextBtn" class="modal-step-btn" aria-label="Proyecto siguiente del raíl" title="Siguiente (→)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
@@ -960,6 +960,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=88"></script>
+  <script src="app.js?v=89"></script>
 </body>
 </html>
