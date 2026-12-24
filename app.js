@@ -51,7 +51,7 @@ const PROJECTS = [
     title: "<em>El Intermedio</em> · «¿Quién es Felipe González?»",
     subtitle: "Montaje narrativo diario en <em>prime time</em> · Globomedia",
     description:
-      "Edité y monté para su emisión en <em>prime time</em> (laSexta / Globomedia – The Mediapro Studio) esta pieza de la sección «¿Quién es Felipe González?», el concurso callejero conducido por Isma Juárez donde jóvenes compiten respondiendo preguntas de cultura general y actualidad política. Trabajé el ritmo cómico, la inserción de recursos visuales y grafismo de concurso, y el acabado de audio e imagen en Premiere Pro y After Effects."
+      "Edité y monté para su emisión en <em>prime time</em> (laSexta · Globomedia – The Mediapro Studio) esta pieza de la sección «¿Quién es Felipe González?», el concurso callejero conducido por Isma Juárez donde jóvenes compiten respondiendo preguntas de cultura general y actualidad política. Trabajé el ritmo cómico, la inserción de recursos visuales y grafismo de concurso, y el acabado de audio e imagen en Premiere Pro y After Effects."
   },
   {
     id: 4,
@@ -71,7 +71,7 @@ const PROJECTS = [
     youtubeId: "QjWBroJ1U2E",
     category: "realizacion",
     contextPill: "GV Kahuna Maverik",
-    tools: ["GV Kahuna Maverik", "Memorias DMEM / DVE Mem", "Macros M/E"],
+    tools: ["GV Kahuna Maverik", "Memorias DMEM/DVE Mem", "Macros M/E"],
     title: "<em>El Intermedio</em> · Mezclador y memorias DVE",
     subtitle: "Configuración de gafas DVE, memorias DMEM y macros en M/E 2",
     description:
@@ -87,7 +87,7 @@ const PROJECTS = [
     title: "<em>El Intermedio</em> · Tituladora y grafismo en directo",
     subtitle: "Operación de rotulación FILL 1/2, precarga y respaldo en vivo",
     description:
-      "Operé en directo la tituladora del programa mediante HRC Playout CG (sistema de grafismo de Videoreport) y botonera física X-keys (XK-24). Me encargué de preparar, revisar y lanzar en sincronía con el directo las capas de grafismo (FILL 1: faldones, <em>catch</em>, cartelas y sobreimpresiones) y los fondos de retroproyección (FILL 2), realizando la precarga en previo, el disparo de transiciones (<em>Push-Up / Push-Down</em>) y el respaldo con servidor espejo."
+      "Operé en directo la tituladora del programa mediante HRC Playout CG (sistema de grafismo de Videoreport) y botonera física X-keys (XK-24). Me encargué de preparar, revisar y lanzar en sincronía con el directo las capas de grafismo (FILL 1: faldones, <em>catch</em>, cartelas y sobreimpresiones) y los fondos de retroproyección (FILL 2), realizando la precarga en previo, el disparo de transiciones (<em>Push-Up</em> y <em>Push-Down</em>) y el respaldo con servidor espejo."
   },
   {
     id: 7,
@@ -1530,9 +1530,11 @@ function renderNetflixRails() {
         const articleCoverPos = project.coverPos || meta.coverPos || "50% 35%";
         const articleCoverAlt = stripEm(project.coverAlt || project.title);
         const articleLoadAttrs =
-          cardIdx < 2
+          cardIdx < 3
             ? 'loading="eager" fetchpriority="high" decoding="async"'
-            : 'loading="lazy" decoding="async"';
+            : cardIdx <= 6
+            ? 'loading="eager" fetchpriority="auto" decoding="async"'
+            : 'loading="eager" fetchpriority="low" decoding="async"';
         const articlePhotoHtml = articleCoverUrl
           ? `<img class="nf-article-photo is-pending" src="${escapeHtml(articleCoverUrl)}" alt="${escapeHtml(articleCoverAlt)}" style="object-position: ${escapeHtml(articleCoverPos)};" ${articleLoadAttrs} /><span class="nf-article-photo-scrim" aria-hidden="true"></span>`
           : `<span class="nf-article-orb" aria-hidden="true"></span>`;
@@ -1565,6 +1567,8 @@ function renderNetflixRails() {
                       class="nf-thumb nf-audio-thumb"
                       src="${project.coverUrl}"
                       alt="Portada oficial: ${safeTitle} · Llevas dos cafés de más"
+                      loading="eager"
+                      fetchpriority="low"
                       decoding="async"
                     />
                   </div>
@@ -1584,6 +1588,8 @@ function renderNetflixRails() {
                 class="nf-thumb nf-design-thumb"
                 src="${escapeHtml(project.coverUrl)}"
                 alt="${escapeHtml(stripEm(project.coverAlt || project.title))}"
+                loading="eager"
+                fetchpriority="low"
                 decoding="async"
               />
             `
@@ -1594,7 +1600,7 @@ function renderNetflixRails() {
                 data-yt-thumb-id="${project.youtubeId}"
                 data-fallback-src="https://i.ytimg.com/vi/${project.youtubeId}/sddefault.jpg"
                 alt="${safeTitle}"
-                ${isFirstRail ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}
+                ${isFirstRail ? 'fetchpriority="high" decoding="async"' : 'loading="eager" fetchpriority="low" decoding="async"'}
               />
 
             `;
@@ -1760,15 +1766,16 @@ function renderNetflixRails() {
     const wrap = img.closest(".nf-article-cover-wrap");
     const markLoaded = () => {
       img.hidden = false;
-      img.classList.remove("is-pending");
+      img.classList.remove("is-pending", "is-broken");
       img.classList.add("is-loaded");
       wrap?.classList.remove("is-photo-error");
-      wrap?.classList.add("has-photo");
+      wrap?.classList.add("has-photo", "has-loaded");
     };
     const markError = () => {
       img.hidden = true;
       img.classList.remove("is-pending", "is-loaded");
-      wrap?.classList.remove("has-photo");
+      img.classList.add("is-broken");
+      wrap?.classList.remove("has-photo", "has-loaded");
       wrap?.classList.add("is-photo-error");
     };
 
@@ -1799,32 +1806,40 @@ function renderNetflixRails() {
     window.__redaccionPreloadObserver = null;
   }
   const redaccionRail = netflixRails.querySelector('.netflix-rail[data-rail-category="redaccion"]');
-  if (redaccionRail && "IntersectionObserver" in window) {
+  if (redaccionRail) {
+    const redaccionTrack = redaccionRail.querySelector(".rail-track");
     let preloadedRedaccion = false;
     const triggerRedaccionPreload = () => {
       if (preloadedRedaccion) return;
       preloadedRedaccion = true;
-      const schedule =
-        typeof window.requestIdleCallback === "function"
-          ? (cb, delay) => window.requestIdleCallback(cb, { timeout: delay + 250 })
-          : (cb, delay) => window.setTimeout(cb, delay);
-      PROJECTS.filter((p) => p.category === "redaccion").forEach((proj, i) => {
-        const coverUrl = proj.coverUrl || COVER_META[proj.id]?.cover;
-        if (!coverUrl) return;
-        schedule(() => preloadAssetUrl(coverUrl, false), i * 35);
-      });
+      if (window.__redaccionPreloadObserver) {
+        window.__redaccionPreloadObserver.disconnect();
+        window.__redaccionPreloadObserver = null;
+      }
+      redaccionRail.removeEventListener("pointerenter", triggerRedaccionPreload);
+      redaccionRail.removeEventListener("touchstart", triggerRedaccionPreload);
+      redaccionTrack?.removeEventListener("scroll", triggerRedaccionPreload);
+      const urls = PROJECTS.filter((p) => p.category === "redaccion")
+        .map((proj) => proj.coverUrl || COVER_META[proj.id]?.cover)
+        .filter(Boolean);
+      enqueueAssetPreload(urls, true);
     };
-    window.__redaccionPreloadObserver = new IntersectionObserver(
-      (entries, obs) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          triggerRedaccionPreload();
-          obs.disconnect();
-          window.__redaccionPreloadObserver = null;
-        }
-      },
-      { rootMargin: "400px 0px" }
-    );
-    window.__redaccionPreloadObserver.observe(redaccionRail);
+    redaccionRail.addEventListener("pointerenter", triggerRedaccionPreload, { passive: true, once: true });
+    redaccionRail.addEventListener("touchstart", triggerRedaccionPreload, { passive: true, once: true });
+    redaccionTrack?.addEventListener("scroll", triggerRedaccionPreload, { passive: true, once: true });
+    if ("IntersectionObserver" in window) {
+      window.__redaccionPreloadObserver = new IntersectionObserver(
+        (entries, obs) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            triggerRedaccionPreload();
+            obs.disconnect();
+            window.__redaccionPreloadObserver = null;
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      window.__redaccionPreloadObserver.observe(redaccionRail);
+    }
   }
 
   netflixRails.querySelectorAll(".rail-track").forEach((track) => {
@@ -3060,18 +3075,92 @@ let lastFocusedBeforeLightbox = null;
 let lightboxCloseTimer = null;
 let isClosingLightbox = false;
 
-// Smart deduplicated asset preloader for zero-lag modal opening & scroll jumps
+// Smart deduplicated concurrent asset preloader (max 4) with .decode() bitmap cache
+const ASSET_PRELOAD_CONCURRENCY = 4;
 const preloadedAssetUrls = new Set();
-function preloadAssetUrl(url, shouldDecode = false) {
-  if (!url || preloadedAssetUrls.has(url)) return;
-  preloadedAssetUrls.add(url);
+const decodedAssetCache = new Map();
+const assetPreloadQueued = new Set();
+const assetPreloadQueue = [];
+let activeAssetPreloads = 0;
+
+function runAssetPreloadTask(task) {
+  const { url, shouldDecode } = task;
+  if (!url || decodedAssetCache.has(url)) {
+    activeAssetPreloads = Math.max(0, activeAssetPreloads - 1);
+    pumpAssetPreloadQueue();
+    return;
+  }
   const img = new Image();
   img.decoding = "async";
-  img.onerror = () => preloadedAssetUrls.delete(url);
+  let settled = false;
+  const finish = (ok) => {
+    if (settled) return;
+    settled = true;
+    if (ok) {
+      decodedAssetCache.set(url, img);
+    } else {
+      preloadedAssetUrls.delete(url);
+    }
+    activeAssetPreloads = Math.max(0, activeAssetPreloads - 1);
+    pumpAssetPreloadQueue();
+  };
+
+  img.addEventListener(
+    "load",
+    () => {
+      if (shouldDecode && typeof img.decode === "function") {
+        img.decode().then(() => finish(true), () => finish(true));
+      } else {
+        finish(true);
+      }
+    },
+    { once: true }
+  );
+  img.addEventListener("error", () => finish(false), { once: true });
   img.src = url;
-  if (shouldDecode && typeof img.decode === "function") {
-    img.decode().catch(() => {});
+
+  if (img.complete && img.naturalWidth > 0) {
+    if (shouldDecode && typeof img.decode === "function") {
+      img.decode().then(() => finish(true), () => finish(true));
+    } else {
+      finish(true);
+    }
+  } else if (shouldDecode && typeof img.decode === "function") {
+    img.decode().then(() => finish(true), () => {});
   }
+}
+
+function pumpAssetPreloadQueue() {
+  while (activeAssetPreloads < ASSET_PRELOAD_CONCURRENCY && assetPreloadQueue.length > 0) {
+    const task = assetPreloadQueue.shift();
+    assetPreloadQueued.delete(task.url);
+    if (decodedAssetCache.has(task.url)) continue;
+    activeAssetPreloads += 1;
+    runAssetPreloadTask(task);
+  }
+}
+
+function enqueueAssetPreload(urls, priority = false, shouldDecode = true) {
+  if (!Array.isArray(urls) || urls.length === 0) return;
+  const list = priority ? [...urls].reverse() : urls;
+  list.forEach((url) => {
+    if (!url || decodedAssetCache.has(url)) return;
+    if (preloadedAssetUrls.has(url) || assetPreloadQueued.has(url)) return;
+    preloadedAssetUrls.add(url);
+    assetPreloadQueued.add(url);
+    const task = { url, shouldDecode };
+    if (priority) {
+      assetPreloadQueue.unshift(task);
+    } else {
+      assetPreloadQueue.push(task);
+    }
+  });
+  pumpAssetPreloadQueue();
+}
+
+function preloadAssetUrl(url, shouldDecode = true) {
+  if (!url || decodedAssetCache.has(url) || preloadedAssetUrls.has(url) || assetPreloadQueued.has(url)) return;
+  enqueueAssetPreload([url], false, shouldDecode);
 }
 
 /* v64: Caché y validación de miniaturas reales de YouTube (>120px) para evitar
@@ -3173,7 +3262,10 @@ function preloadProjectAssets(project, shouldDecode = false) {
 }
 
 function preloadCriticalLocalAssets() {
-  const queue = [
+  const articleUrls = PROJECTS.filter((p) => p.category === "redaccion")
+    .map((proj) => proj.coverUrl || COVER_META[proj.id]?.cover)
+    .filter(Boolean);
+  const localUrls = [
     "assets/diseno/rb-magazine-p60.jpg",
     "assets/diseno/rb-magazine-p61.jpg",
     "assets/diseno/restauracion-antes.jpg",
@@ -3181,9 +3273,7 @@ function preloadCriticalLocalAssets() {
     "assets/elekaese/dailos-reconocimiento.jpg",
     "assets/elekaese/dellafuente-reconocimiento.jpg"
   ];
-  queue.forEach((url, idx) => {
-    setTimeout(() => preloadAssetUrl(url, false), idx * 80);
-  });
+  enqueueAssetPreload([...articleUrls, ...localUrls], false, true);
 }
 
 function openMediaLightbox(src, title = "Vista ampliada", alt = "") {
@@ -3662,7 +3752,7 @@ function renderDesignPreview(project) {
               aria-label="Deslizar hacia la derecha para ver el antes y hacia la izquierda para ver el después"
             />
           </div>
-          <p class="design-viewer-hint">Arrastra sobre la imagen o usa ← / → (derecha: antes · izquierda: después)</p>
+          <p class="design-viewer-hint">Arrastra sobre la imagen o usa ← y → (derecha: antes · izquierda: después)</p>
         </div>
       </article>
     `;
@@ -3947,7 +4037,9 @@ function renderArticlePreview(project) {
         ${bulletsHtml}
         ${project.excerpt ? `<p class="article-preview-excerpt">${formatInlineEm(project.excerpt)}</p>` : ""}
         <div class="article-preview-actions">
-          <span class="article-preview-source">Fuente original · RNE Audio</span>
+          <div class="modal-platforms-row is-article-links">
+            ${buildArticleExternalHtml(project)}
+          </div>
         </div>
       </div>
     </article>
@@ -3958,7 +4050,7 @@ function buildArticleExternalHtml(project) {
   return `
     <a href="${escapeHtml(project.rtveUrl)}" target="_blank" rel="noopener noreferrer" class="platform-chip" aria-label="Leer artículo en RNE Audio">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5A717" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 8h6M9 12h6M9 16h4" stroke="#111318" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-      <span>RNE Audio</span>
+      <span>Leer en RNE Audio</span>
     </a>
   `;
 }
@@ -3966,7 +4058,7 @@ function buildArticleExternalHtml(project) {
 function buildAudioPlatformsHtml(project) {
   return `
     <div class="modal-platforms-group" aria-label="Escuchar este capítulo en plataformas">
-      <span class="modal-platforms-label">Escuchar capítulo en</span>
+      <span class="modal-platforms-label">Escuchar en</span>
       <div class="modal-platforms-row">
         <a href="${project.rtveUrl}" target="_blank" rel="noopener noreferrer" class="platform-chip">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5A717" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="#111318"/></svg>
@@ -4250,7 +4342,7 @@ function openProjectModal(projectId, initialTab = "media", triggerEl = null, opt
       const prevItem = railItems[(idx - 1 + railItems.length) % railItems.length];
       const nextItem = railItems[(idx + 1) % railItems.length];
       if (modalCounter) {
-        modalCounter.textContent = `${idx + 1} / ${railItems.length}`;
+        modalCounter.textContent = `${idx + 1}/${railItems.length}`;
       }
       modalPrevBtn?.setAttribute(
         "aria-label",
@@ -5349,11 +5441,11 @@ setActiveSection("inicio", true);
   }
 })();
 
-// Idle background preload for local magazine, before/after & recognition proof assets
+// Idle background preload for article covers, local magazine, before/after & recognition proof assets
 if ("requestIdleCallback" in window) {
-  window.requestIdleCallback(preloadCriticalLocalAssets, { timeout: 1400 });
+  window.requestIdleCallback(preloadCriticalLocalAssets, { timeout: 450 });
 } else {
-  setTimeout(preloadCriticalLocalAssets, 650);
+  setTimeout(preloadCriticalLocalAssets, 450);
 }
 
 // Deep-link support for clean routes (/portfolio, /trayectoria, /herramientas, /formacion, /proyecto/<slug>),

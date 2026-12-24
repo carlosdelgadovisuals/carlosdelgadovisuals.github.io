@@ -10246,7 +10246,6 @@ button.platform-chip.platform-chip-copy:hover {
 [data-theme="dark"] .nf-audio-cover-wrap::before,
 .dark .nf-audio-cover-wrap::before {
   filter: blur(22px) brightness(0.52) saturate(1.18) !important;
-  transform: scale(1.18);
 }
 
 [data-theme="dark"] .nf-audio-cover-wrap::after,
@@ -10473,13 +10472,6 @@ button.platform-chip.platform-chip-copy:hover {
 .dark .nf-audio-cover-wrap {
   background: #141822 !important;
   background-image: none !important;
-}
-[data-theme="dark"] .nf-audio-cover-wrap::before,
-.dark .nf-audio-cover-wrap::before,
-[data-theme="dark"] .nf-audio-cover-wrap::after,
-.dark .nf-audio-cover-wrap::after {
-  display: none !important;
-  content: none !important;
 }
 
 /* 2. Fechas en Trayectoria y Formación */
@@ -10728,28 +10720,15 @@ button.platform-chip.platform-chip-copy:hover {
 
 [data-theme="dark"] .nf-audio-cover-wrap::before,
 .dark .nf-audio-cover-wrap::before {
-  display: block !important;
-  content: "" !important;
-  position: absolute !important;
-  inset: -28px !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
   background-image: var(--cover-bg, none) !important;
   background-size: cover !important;
   background-position: center !important;
   filter: blur(46px) saturate(1.42) brightness(0.56) !important;
-  transform: scale(1.48) !important;
   opacity: 1 !important;
 }
 
 [data-theme="dark"] .nf-audio-cover-wrap::after,
 .dark .nf-audio-cover-wrap::after {
-  display: block !important;
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
   background: linear-gradient(
     140deg,
     rgba(8, 12, 22, 0.28) 0%,
@@ -11074,16 +11053,11 @@ button.platform-chip.platform-chip-copy:hover {
 }
 [data-theme="dark"] .nf-audio-cover-wrap::before,
 .dark .nf-audio-cover-wrap::before {
-  display: block !important;
-  content: "" !important;
   filter: blur(48px) saturate(1.25) brightness(0.45) !important;
-  transform: scale(1.52) !important;
   opacity: 0.90 !important;
 }
 [data-theme="dark"] .nf-audio-cover-wrap::after,
 .dark .nf-audio-cover-wrap::after {
-  display: block !important;
-  content: "" !important;
   background: linear-gradient(
     145deg,
     rgba(8, 12, 22, 0.42) 0%,
@@ -11227,7 +11201,7 @@ button.platform-chip.platform-chip-copy:hover {
   gap: 8px;
 }
 .modal-actions-bar > .modal-platforms-row::before {
-  content: "VER / REPRODUCIR EN";
+  content: "REPRODUCIR EN";
   display: block;
   width: 100%;
   grid-column: 1 / -1;
@@ -11427,10 +11401,11 @@ button.platform-chip.platform-chip-copy:hover {
 
 /* 3. Ficha técnica: rótulos correctos por tipo de proyecto */
 .modal-actions-bar > .modal-platforms-row.is-article-links::before {
-  content: "LEER EN" !important;
+  content: none !important;
+  display: none !important;
 }
 .modal-actions-bar > .modal-platforms-row.is-design-links::before {
-  content: "ARCHIVOS / VER EN" !important;
+  content: "ARCHIVOS" !important;
 }
 
 /* 4. Dock inferior en pantallas <=375px: evitar desborde entre 1/6 y pestañas */
@@ -11521,8 +11496,11 @@ html.theme-dark {
 /* 2. Botones de plataforma dentro de #modalExternalLinks ("Escuchar en", "Ver en YouTube", "Leer en RNE Audio")
       Sustituye las pastillas negras (claro) y blancas cegadoras (oscuro) por cristal tonal */
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
-.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn) {
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -11548,10 +11526,16 @@ html.theme-dark {
 
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):hover,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):focus-visible,
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):hover,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):focus-visible,
 .dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
-.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible {
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):hover,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):focus-visible {
   background: var(--v76-glass-bg-hover) !important;
   border-color: var(--v76-accent-border) !important;
   transform: translateY(-1px);
@@ -11779,6 +11763,7 @@ html.theme-dark {
 /* 7. Salvaguardas de accesibilidad (Apple HIG 2026 & Axess Lab) */
 @media (prefers-reduced-motion: reduce) {
   #modalExternalLinks a,
+  .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
   .modal-actions-bar .share-copy-btn,
   .modal-actions-bar .share-icon-btn {
     transition: none !important;
@@ -11788,6 +11773,7 @@ html.theme-dark {
 
 @media (prefers-reduced-transparency: reduce) {
   #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+  .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
   .modal-actions-bar .share-dock-capsule {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -11997,7 +11983,9 @@ html.theme-dark {
 }
 
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
-#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -12029,7 +12017,8 @@ html.theme-dark {
     box-shadow 190ms ease !important;
 }
 
-#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn) svg {
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn) svg,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn) svg {
   flex-shrink: 0;
   display: block;
 }
@@ -12037,7 +12026,11 @@ html.theme-dark {
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
 #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
-#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible {
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):hover,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible {
   background: linear-gradient(180deg, #FFFFFF 0%, rgba(248, 250, 254, 0.96) 100%) !important;
   border-color: rgba(15, 23, 42, 0.22) !important;
   box-shadow:
@@ -12049,14 +12042,19 @@ html.theme-dark {
   outline: none !important;
 }
 
-#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):active {
+#modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):active,
+.article-preview-actions .modal-platforms-row a:not(.share-icon-btn):active {
   transform: scale(0.97) !important;
 }
 
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type,
 .dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
-.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
   color: #f8fafc !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -12070,10 +12068,18 @@ html.theme-dark {
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
 [data-theme="dark"] #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):hover,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
+[data-theme="dark"] .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible,
 .dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):hover,
 .dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):focus-visible,
 .dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
-.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible {
+.dark #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):hover,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):focus-visible,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type:hover,
+.dark .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type:focus-visible {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
   border-color: rgba(255, 255, 255, 0.30) !important;
   box-shadow:
@@ -12321,7 +12327,9 @@ html.theme-dark {
     gap: 8px !important;
   }
   #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
-  #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type {
+  #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn):first-of-type,
+  .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
+  .article-preview-actions .modal-platforms-row a:not(.share-icon-btn):first-of-type {
     height: auto !important;
     min-height: 44px !important;
     min-width: 0 !important;
@@ -12364,6 +12372,7 @@ html.theme-dark {
   .nf-card:hover .nf-audio-cover-wrap::before,
   .nf-card:focus-visible .nf-audio-cover-wrap::before,
   #modalExternalLinks .modal-platforms-row a:not(.share-icon-btn),
+  .article-preview-actions .modal-platforms-row a:not(.share-icon-btn),
   .modal-actions-bar .share-copy-btn,
   .modal-actions-bar .share-icon-btn {
     transition: none !important;
@@ -12933,6 +12942,10 @@ html.theme-dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface,
+  [data-theme="light"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
+  [data-theme="light"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface,
   [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
   .dark .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card-surface,
   [data-theme="dark"] .netflix-rail .rail-track:not(.is-filtered-grid) .nf-card.is-mobile-focus .nf-card-surface,
@@ -13135,4 +13148,52 @@ html.theme-dark {
 .edu-item .year-badge {
   word-spacing: normal;
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   V90 PATCH — SHIMMER DE CARÁTULAS, .is-broken Y PASTILLA EN ARTÍCULO
+   ========================================================================== */
+.article-preview-actions .modal-platforms-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nf-article-photo.is-broken {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+@keyframes nfArticleShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.nf-article-cover-wrap.has-photo:not(.has-loaded):not(.is-photo-error)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  background-size: 200% 100%;
+  animation: nfArticleShimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-article-cover-wrap.has-photo:not(.has-loaded):not(.is-photo-error)::after {
+    animation: none !important;
+    background: none !important;
+  }
 }
